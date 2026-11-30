@@ -8,9 +8,11 @@
      The three FIRST-opening rows can be edited freely. -->
 <div class="app-welcome" id="appWelcome" role="dialog" aria-modal="true" aria-labelledby="appWelcomeTitle" hidden>
   <div class="app-welcome__glow" aria-hidden="true"></div>
+  <div class="app-welcome__aurora" aria-hidden="true"><i></i><i></i></div>
   <div class="app-welcome__inner">
     <div class="app-welcome__mark" aria-hidden="true">
       <svg class="app-welcome__orbit" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle class="app-welcome__dot" cx="100" cy="8" r="5"/><circle class="app-welcome__dot app-welcome__dot--soft" cx="100" cy="192" r="3.5"/></svg>
+      <span class="app-welcome__ripple" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="app-welcome__logo"><svg viewBox="0 0 40 40"><g class="app-welcome__cap"><path d="M20 9 7 15.5 20 22l13-6.5L20 9Z"/><path d="M12 19.2V24c0 2.2 3.6 4 8 4s8-1.8 8-4v-4.8L20 24.4l-8-5.2Z" opacity=".92"/></g><path d="M33 16v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="33" cy="25" r="1.9"/></svg></span>
     </div>
     <p class="app-welcome__hello" data-welcome-hello>Welcome to</p>
@@ -34,7 +36,9 @@
 <script>(function(){var h=document.documentElement,w=document.getElementById('appWelcome');if(!w||!h.classList.contains('app-launch'))return;
 /* SPLASH HAND-OFF: Android first shows its own splash (the app icon in the middle of navy). This screen starts in exactly
    that pose (only the logo, centred), so there is no jump; js/push.js then lets it unfold (logo glides up, text rises in). */
-w.classList.add('is-splash');var m=w.querySelector('.app-welcome__mark');if(m){var b=m.getBoundingClientRect();m.style.transform='translateY('+Math.round(innerHeight/2-(b.top+b.height/2))+'px) scale(1.12)'}
+w.classList.add('is-splash');
+/* the name rises in letter by letter: MATHURA white, OVERSEAS pale blue (screen readers still read "Mathura Overseas") */
+var ti=w.querySelector('.app-welcome__title');if(ti){var k=0;ti.setAttribute('aria-label',ti.textContent);ti.innerHTML=ti.textContent.split(' ').map(function(wd,j){return '<span class="app-welcome__word'+(j?' app-welcome__word--2':'')+'" aria-hidden="true">'+wd.split('').map(function(c){return '<span class="app-welcome__ch" style="--i:'+(k++)+'">'+c+'</span>'}).join('')+'</span>'}).join(' ')}var m=w.querySelector('.app-welcome__mark');if(m){var b=m.getBoundingClientRect();m.style.transform='translateY('+Math.round(innerHeight/2-(b.top+b.height/2))+'px) scale(1.12)'}
 setTimeout(function(){if(w.classList.contains('is-splash')&&window.MO_unfold)window.MO_unfold()},2600);   /* safety net */
 var first=true;try{first=!localStorage.getItem('mo-welcome')}catch(e){}if(first)return;w.classList.add('is-launch');var r=new Date().getHours();w.querySelector('[data-welcome-hello]').textContent=r<12?'Good morning':r<17?'Good afternoon':'Good evening';w.querySelector('[data-welcome-lead]').textContent='Here\u2019s what\u2019s new today.'})();
 window.MO_unfold=function(){var w=document.getElementById('appWelcome');if(!w||!w.classList.contains('is-splash'))return;var m=w.querySelector('.app-welcome__mark');w.classList.add('is-unfolding');requestAnimationFrame(function(){w.classList.remove('is-splash');if(m)m.style.transform=''})};</script>

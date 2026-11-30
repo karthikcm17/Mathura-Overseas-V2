@@ -17,11 +17,13 @@
   --color-wash-deep:      #E1E9FA;
   --color-night:          #0C1D4E;
   --color-active:         #14B8A6;   /* active nav item */
-  /* Teal status: tool results that guide the visitor (eligibility gap, valid number tick).
-     Calm on purpose: a student short of the cutoff should feel guided, not rejected. */
-  --color-status:         #0E9F92;
+  /* Results in the planners (and the valid-number tick): ABOVE the requirement = teal, SHORT of it = red.
+     Text colour and gauges/bars only, never tinted boxes. */
+  --color-status:         #0E9F92;   /* teal fills: gauges, bars, ticks */
   --color-status-ink:     #0A7A70;   /* teal text on white (passes contrast) */
   --color-status-wash:    #E4F6F3;
+  --color-short:          #F43F5E;   /* red fills: gauges, bars, dots */
+  --color-short-ink:      #E11D48;   /* red text on white */
 
   /* India flag: the +91 chip in mobile number fields only */
   --flag-saffron: #FF9933; --flag-white: #FFFFFF; --flag-green: #138808; --flag-chakra: #000080;

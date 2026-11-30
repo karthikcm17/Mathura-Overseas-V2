@@ -157,32 +157,46 @@ document.addEventListener('DOMContentLoaded', function () {
       steps.forEach(function (st, i) { if (focus === -1 && !st.done) focus = i; });
       var li = steps.map(function (st, i) {
         var cls = st.done ? 'is-done' : i === focus ? (st.live ? 'is-live' : 'is-next') : '';
-        return '<li class="' + cls + '"><span class="upd-track__dot"></span><span>' + esc(st.label) + '</span><time>' + esc(rangeText(st)) + '</time></li>';
+        return '<li class="' + cls + '"><span class="upd-track__dot"></span><span>' + esc(st.label) + (cls === 'is-live' ? ' <em>Now</em>' : '') + '</span><time>' + esc(rangeText(st)) + '</time></li>';
       }).join('');
       var chip;
-      if (focus === -1) chip = '<span class="upd-track__state is-done">All rounds complete</span>';
-      else if (steps[focus].live) chip = '<span class="upd-track__state is-live">Live: ' + esc(steps[focus].label) + '</span>';
-      else chip = '<span class="upd-track__state">Next: ' + esc(steps[focus].label) + (steps[focus].s ? ' · ' + short(steps[focus].raw[1]) : '') + '</span>';
-      return '<div class="upd-track"><div class="upd-track__head"><div><h3>' + esc(tr.name) + '</h3><p class="upd-track__sub">' + esc(tr.sub || '') + '</p></div></div>' +
-        '<ul class="upd-track__steps">' + li + '</ul><div>' + chip + '</div></div>';
+      if (focus === -1) chip = '<span class="upd-track__state is-done">' + '<svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Complete</span>';
+      else if (steps[focus].live) chip = '<span class="upd-track__state is-live"><i aria-hidden="true"></i>Live</span>';
+      else chip = '<span class="upd-track__state">Next' + (steps[focus].s ? ' · ' + short(steps[focus].raw[1]) : '') + '</span>';
+      // progress: one segment per round (done = navy, happening now = teal, still to come = light)
+      var doneN = steps.filter(function (st) { return st.done; }).length;
+      var segs = steps.map(function (st, i) { return '<i class="' + (st.done ? 'is-done' : i === focus && st.live ? 'is-live' : '') + '"></i>'; }).join('');
+      var phase = focus === -1 ? 'is-complete' : steps[focus].live ? 'is-live' : 'is-next';
+      return '<article class="upd-track ' + phase + '"><div class="upd-track__head"><div><h3>' + esc(tr.name) + '</h3><p class="upd-track__sub">' + esc(tr.sub || '') + '</p></div>' + chip + '</div>' +
+        '<div class="upd-track__progress"><div class="upd-track__segs" aria-hidden="true">' + segs + '</div><span>' + doneN + ' of ' + steps.length + ' rounds done</span></div>' +
+        '<ul class="upd-track__steps">' + li + '</ul></article>';
+    }).join('');
+    $('updTrackerDots').innerHTML = tracker.tracks.map(function (tr, i) {
+      return '<button type="button" data-i="' + i + '" aria-label="' + esc(tr.name) + '"></button>';
     }).join('');
     box.hidden = false;
     syncArrows();
   }
 
-  // Arrow buttons: scroll the tracker row by about one card; they only show when the row overflows
+  // Arrows, the "2 / 6" counter and the dots under the cards. They only show when the cards don't all fit.
+  function cardStep() { var row = $('updTrackerRow'), c = row.querySelector('.upd-track'); return c ? c.offsetWidth + parseFloat(getComputedStyle(row).columnGap || 12) : 280; }
   function syncArrows() {
-    var row = $('updTrackerRow'), nav = $('updTrackerNav'), max = row.scrollWidth - row.clientWidth;
-    nav.hidden = max <= 4;
+    var row = $('updTrackerRow'), nav = $('updTrackerNav'), dots = $('updTrackerDots'), max = row.scrollWidth - row.clientWidth;
+    var cards = row.querySelectorAll('.upd-track').length;
+    nav.hidden = max <= 4; dots.hidden = max <= 4;
     $('updTrackerPrev').disabled = row.scrollLeft <= 4;
     $('updTrackerNext').disabled = row.scrollLeft >= max - 4;
+    var i = row.scrollLeft >= max - 4 ? cards - 1 : Math.round(row.scrollLeft / cardStep());
+    var perView = Math.max(1, Math.round(row.clientWidth / cardStep()));
+    var first = Math.min(i, cards - perView);
+    $('updTrackerCount').textContent = perView > 1 ? (first + 1) + '–' + Math.min(cards, first + perView) + ' / ' + cards : (Math.min(i, cards - 1) + 1) + ' / ' + cards;
+    dots.querySelectorAll('button').forEach(function (d, k) { var on = k >= first && k < first + perView; d.classList.toggle('is-on', on); d.setAttribute('aria-current', on && k === first ? 'true' : 'false'); });
   }
-  function nudge(dir) {
-    var row = $('updTrackerRow'), card = row.querySelector('.upd-track');
-    row.scrollBy({ left: dir * (card ? card.offsetWidth + 12 : 280), behavior: 'smooth' });
-  }
+  function goCard(k) { var row = $('updTrackerRow'); row.scrollTo({ left: k * cardStep(), behavior: 'smooth' }); }
+  function nudge(dir) { $('updTrackerRow').scrollBy({ left: dir * cardStep(), behavior: 'smooth' }); }
   $('updTrackerPrev').addEventListener('click', function () { nudge(-1); });
   $('updTrackerNext').addEventListener('click', function () { nudge(1); });
+  $('updTrackerDots').addEventListener('click', function (e) { var d = e.target.closest('button'); if (d) goCard(+d.dataset.i); });
   $('updTrackerRow').addEventListener('scroll', syncArrows, { passive: true });
   window.addEventListener('resize', syncArrows);
 

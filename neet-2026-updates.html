@@ -43,12 +43,15 @@ active: updates   # highlighted menu item: home, countries, planner, updates, gu
       <div class="card upd-tracker__panel">
         <div class="upd-tracker__head">
           <div><h2>Counselling tracker</h2><p id="updTrackerNote">Start to last date of reporting</p></div>
+          <!-- previous · "2 / 6" · next. Phones show one counselling per swipe; computers show several. -->
           <div class="upd-tracker__nav" id="updTrackerNav" hidden>
-            <button type="button" class="upd-arrow upd-arrow--prev" id="updTrackerPrev" aria-label="Previous tracks"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
-            <button type="button" class="upd-arrow upd-arrow--next" id="updTrackerNext" aria-label="More tracks"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+            <button type="button" class="upd-arrow upd-arrow--prev" id="updTrackerPrev" aria-label="Previous counselling"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+            <span class="upd-tracker__count" id="updTrackerCount" aria-live="polite"></span>
+            <button type="button" class="upd-arrow upd-arrow--next" id="updTrackerNext" aria-label="Next counselling"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
           </div>
         </div>
-        <div class="upd-tracker__row" id="updTrackerRow" data-scroll-hint="mobile" tabindex="0" role="region" aria-label="Counselling tracker, swipe or use the arrows to see more"></div>
+        <div class="upd-tracker__row" id="updTrackerRow" tabindex="0" role="region" aria-label="Counselling tracker, swipe or use the arrows to see more"></div>
+        <div class="upd-tracker__dots" id="updTrackerDots" role="group" aria-label="Choose a counselling"></div>
       </div>
     </div>
   </div>

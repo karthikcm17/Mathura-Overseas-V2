@@ -121,11 +121,11 @@ document.addEventListener('DOMContentLoaded', function () {
         gauge.classList.toggle('is-short', gap < 0);
         gauge.classList.toggle('is-pass', gap >= 0);
         $('qGaugeNum').textContent = n;
-        // a short score is framed as "marks to go" in calm teal: guidance, not a red rejection
-        status.className = 'qstatus ' + (gap >= 0 ? 'is-pass' : 'is-gap');
+        // same plain sentence as before; only the key words change colour: above = teal, short = red
+        status.className = 'qstatus';
         status.innerHTML = gap >= 0
-          ? MO.icon('check') + '<span><strong>You clear the cutoff</strong>' + (gap > 0 ? ' by ' + gap : '') + ' (' + year + ' ' + r.label + ': ' + r.neet + '). Next: PCB % and age.</span>'
-          : MO.icon('target') + '<span><strong>' + (-gap) + ' marks to go</strong> for the ' + year + ' ' + r.label + ' cutoff (' + r.neet + '). An earlier NEET score may count.</span>';
+          ? '<strong class="is-good">' + (gap === 0 ? 'Right on' : gap + ' above') + '</strong> the ' + year + ' ' + r.label + ' cutoff of ' + r.neet + '. Next, check your PCB % and age.'
+          : '<strong class="is-short">' + (-gap) + ' short</strong> of the ' + year + ' ' + r.label + ' cutoff (' + r.neet + '). An older valid score or a counsellor may still help.';
         go += '&score=' + n;
       }
       $('qEligGo').href = go + '#eligibility';

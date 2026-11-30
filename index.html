@@ -99,7 +99,7 @@ active: home   # highlighted menu item: home, countries, planner, updates, guide
           <div class="tool__panel" id="toolElig" role="tabpanel" aria-labelledby="tabElig">
             <div class="qe">
               <div class="qe__inputs">
-                <div class="field"><label for="qScore">Your NEET score</label><input type="text" id="qScore" class="qe__score" data-range="1-720" data-range-msg="NEET scores run from 1 to 720." placeholder="e.g. 250" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done"></div>
+                <div class="field"><label for="qScore">Your NEET score</label><input type="text" id="qScore" class="qe__score" data-range="1-720" data-range-msg="NEET scores run from 1 to 720." inputmode="numeric" pattern="[0-9]*" enterkeyhint="done"></div>
                 <fieldset class="seg seg--sm">
                   <legend class="seg__legend">Category</legend>
                   <label class="seg__opt"><input type="radio" name="qCat" value="general" checked><span>General</span></label>
@@ -411,7 +411,7 @@ active: home   # highlighted menu item: home, countries, planner, updates, guide
         <form class="cta-call" id="ctaForm" novalidate>
           <label class="cta-call__label" for="ctaPhone">Your mobile number</label>
           <div class="cta-call__row">
-            <div class="phone-field phone-field--ondark"><span class="phone-cc" aria-hidden="true"><i class="phone-cc__flag"></i>+91</span><input type="tel" id="ctaPhone" name="phone" data-phone placeholder="98765 43210" inputmode="numeric" autocomplete="tel-national" required aria-describedby="ctaMsg"><svg class="icon phone-field__ok" aria-hidden="true"><use href="#i-check"></use></svg></div>
+            <div class="phone-field phone-field--ondark"><span class="phone-cc" aria-hidden="true"><i class="phone-cc__flag"></i>+91</span><input type="tel" id="ctaPhone" name="phone" data-phone inputmode="numeric" autocomplete="tel-national" required aria-describedby="ctaMsg"><svg class="icon phone-field__ok" aria-hidden="true"><use href="#i-check"></use></svg></div>
             <button type="submit" class="btn btn--ondark">Call me back <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
           </div>
           <p class="cta-call__msg" id="ctaMsg" aria-live="polite"></p>

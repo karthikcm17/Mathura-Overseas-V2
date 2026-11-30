@@ -49,6 +49,9 @@ html.js body.sg-reader main { position: relative; flex: 1; min-height: 0; displa
 .sg-ring__txt { position: relative; display: grid; justify-items: center; line-height: 1; }
 .sg-ring__txt b { font-size: 1rem; font-weight: 800; }
 .sg-ring__txt b[data-long] { font-size: .64rem; }
+/* the cover: a small, centred "OPEN" (the empty "of" line under it takes no room) */
+.sg-ring__txt b[data-word] { font-size: .56rem; letter-spacing: .1em; text-transform: uppercase; line-height: 1; }
+.sg-ring__txt i:empty { display: none; }
 .sg-ring__txt i { margin-top: 2px; font-style: normal; font-size: .5rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-blue-pale); }
 
 .sg-tool { flex-shrink: 0; min-width: 44px; height: 44px; padding: 0 .85rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: var(--color-text-inverse); font-size: var(--fs-xs); font-weight: 700; transition: background var(--speed) var(--ease), opacity var(--speed) var(--ease); }
@@ -294,6 +297,7 @@ html:not(.js) .sg-stage, html:not(.js) .sg-hud { display: none; }
   .sg-arrow { width: 46px; height: 46px; }
   .sg-ring { width: 58px; height: 58px; }
   .sg-ring__txt b { font-size: 1.05rem; }
+  .sg-ring__txt b[data-word] { font-size: .6rem; }
 }
 @media (min-width: 768px) {
   .sg-hud { padding-inline: var(--sp-5); }

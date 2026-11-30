@@ -77,7 +77,6 @@ var MOFields = (function () {
     el.setAttribute('maxlength', 13);                // room for someone typing 91 first (then it is removed)
     el.setAttribute('inputmode', 'numeric');
     el.setAttribute('autocomplete', 'tel-national');
-    if (!el.getAttribute('placeholder') || /mobile/i.test(el.getAttribute('placeholder'))) el.setAttribute('placeholder', '98765 43210');
     var box = el.closest('.phone-field');
     el.addEventListener('keydown', function (e) { if (e.key && e.key.length === 1 && !/\d/.test(e.key) && !e.ctrlKey && !e.metaKey) e.preventDefault(); });
     // a pasted "+91 98765-43210" is longer than the box allows: clean it before the box cuts it short
@@ -108,32 +107,35 @@ var MOFields = (function () {
   return { init: init, num: num, phone: phone, digits: digits };
 })();
 
-/* ================= SIDE-SCROLL HINTS =================
-   Add  data-scroll-hint  to any row that scrolls sideways (counselling tracker, filter pills…). A soft fade and a
-   small round arrow appear on whichever side has more to see; tapping the arrow slides the row along.
-   data-scroll-hint="mobile" shows them on phones only (for rows that have their own arrows on computers). */
+/* ================= SIDE-SCROLL "MORE" BUTTON =================
+   Add  data-scroll-hint  to any row that scrolls sideways (filter pills, country page tabs…). When the row has
+   more than fits, a small round arrow button appears in its OWN slot at the end of the row (never on top of a
+   pill, and nothing is faded out). Tap it to slide along; at the end it turns around and takes you back.
+   data-scroll-hint="mobile" shows it on phones only (on computers those rows wrap or have room). */
 document.addEventListener('DOMContentLoaded', function () {
-  // the side-scrolling pill bars on country pages and the Universities page get the hint automatically
+  // the side-scrolling pill bars on country pages and the Universities page get it automatically
   document.querySelectorAll('.cty-tabs__track, .uni-filter, .udir-bar__track').forEach(function (r) { if (!r.hasAttribute('data-scroll-hint')) r.setAttribute('data-scroll-hint', 'mobile'); });
   document.querySelectorAll('[data-scroll-hint]').forEach(function (row) {
     var wrap = document.createElement('div');
     wrap.className = 'scroll-hint' + (row.getAttribute('data-scroll-hint') === 'mobile' ? ' scroll-hint--mobile' : '');
     row.parentNode.insertBefore(wrap, row);
     wrap.appendChild(row);
-    var btn = function (dir) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.tabIndex = -1;               // the row itself scrolls with the keyboard; these are for fingers
-      b.className = 'scroll-hint__btn scroll-hint__btn--' + dir;
-      b.setAttribute('aria-hidden', 'true');
-      b.innerHTML = '<svg class="icon"><use href="#i-chevron-' + dir + '"></use></svg>';
-      b.addEventListener('click', function () { row.scrollBy({ left: (dir === 'right' ? 1 : -1) * row.clientWidth * 0.7, behavior: 'smooth' }); });
-      wrap.appendChild(b);
-    };
-    btn('left'); btn('right');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'scroll-hint__more';
+    b.setAttribute('aria-label', 'Show more');
+    b.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>';
+    wrap.appendChild(b);
+    var atEnd = false;
+    b.addEventListener('click', function () {
+      if (atEnd) row.scrollTo({ left: 0, behavior: 'smooth' });
+      else row.scrollBy({ left: row.clientWidth * 0.75, behavior: 'smooth' });
+    });
     var sync = function () {
       var max = row.scrollWidth - row.clientWidth;
-      wrap.classList.toggle('can-left', row.scrollLeft > 6);
-      wrap.classList.toggle('can-right', row.scrollLeft < max - 6);
+      wrap.classList.toggle('has-more', max > 6);
+      atEnd = row.scrollLeft >= max - 6;
+      wrap.classList.toggle('at-end', atEnd);
+      b.setAttribute('aria-label', atEnd ? 'Back to the start' : 'Show more');
     };
     row.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', sync);

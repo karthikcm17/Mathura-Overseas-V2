@@ -219,13 +219,13 @@
       if (first) store.set('mo-welcome', '1');
       if (html.classList.contains('app-launch')) {   // the home page fades up as the screen lifts away
         html.classList.add('app-entering');
-        setTimeout(function () { html.classList.remove('app-entering'); }, 700);
+        setTimeout(function () { html.classList.remove('app-entering'); }, 1000);
       }
       if (MO.endLaunch) MO.endLaunch();          // the home page is already loaded underneath
       welcome.classList.add('is-leaving');
       welcome.classList.remove('is-in');
       document.body.classList.remove('has-welcome');
-      setTimeout(function () { welcome.hidden = true; welcome.classList.remove('is-leaving'); }, 450);
+      setTimeout(function () { welcome.hidden = true; welcome.classList.remove('is-leaving'); }, 720);
     };
 
     if (first) {
@@ -265,7 +265,7 @@
       live.addEventListener('pointerdown', stop);
       live.addEventListener('focusin', stop);
       fillLive(live);
-      timer = setTimeout(tick, welcome.classList.contains('is-splash') ? 1500 : 450);   // starts once the screen has unfolded
+      timer = setTimeout(tick, welcome.classList.contains('is-splash') ? 2000 : 450);   // starts once the screen has unfolded
     }
 
     try { sessionStorage.setItem('mo-welcome-now', '1'); } catch (e) {}   // no alerts card in the same visit

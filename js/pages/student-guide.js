@@ -207,7 +207,8 @@
     var left = spread && state > 0 ? 2 * state - 1 : right;
     var cur = spread && state > 0 && state < leaves.length ? left + '–' + right : right;
     label.textContent = right === 0 ? 'MBBS Abroad Handbook' : (pages[right].getAttribute('data-title') || '');
-    numEl.textContent = right === 0 ? 'Open' : cur;   // on the cover the dial invites you in (tapping it opens Contents) numEl.toggleAttribute('data-long', right === 0 || String(cur).length > 2);
+    numEl.textContent = right === 0 ? 'Open' : cur;   // on the cover the dial invites you in (tapping it opens Contents)
+    numEl.toggleAttribute('data-word', right === 0); numEl.toggleAttribute('data-long', right !== 0 && String(cur).length > 2);
     ofEl.textContent = right === 0 ? '' : 'of ' + (N - 1);
     ring.style.strokeDashoffset = 100 - (right / (N - 1)) * 100;
     btnPrev.disabled = state === 0; btnNext.disabled = state === maxState();

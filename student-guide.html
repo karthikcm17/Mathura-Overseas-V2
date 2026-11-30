@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded',function(){setAppH();setTimeout(set
       <button type="button" class="sg-arrow" id="sgPrev" data-sg="prev" aria-label="Previous page"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
       <button type="button" class="sg-ring" data-goto="contents" aria-label="Contents" title="Contents">
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="sg-ring__track" cx="32" cy="32" r="28" pathLength="100"/><circle class="sg-ring__bar" id="sgRing" cx="32" cy="32" r="28" pathLength="100"/></svg>
-        <span class="sg-ring__txt"><b id="sgNum">Cover</b><i id="sgOf"></i></span>
+        <span class="sg-ring__txt"><b id="sgNum" data-word>Open</b><i id="sgOf"></i></span>
       </button>
       <button type="button" class="sg-arrow sg-arrow--next is-hint" id="sgNext" data-sg="next" aria-label="Next page"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
     </div>
@@ -454,7 +454,7 @@ document.addEventListener('DOMContentLoaded',function(){setAppH();setTimeout(set
         <p class="sg-modal__lead">Share a few details and your PDF copy downloads instantly.</p>
         <form class="sg-form" id="sgForm" novalidate>
           <div class="field"><label for="sgName">Full name</label><input type="text" id="sgName" autocomplete="name" required></div>
-          <div class="field"><label for="sgMobile">Mobile number</label><div class="phone-field"><span class="phone-cc" aria-hidden="true"><i class="phone-cc__flag"></i>+91</span><input type="tel" id="sgMobile" data-phone inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" required><svg class="icon phone-field__ok" aria-hidden="true"><use href="#i-check"></use></svg></div></div>
+          <div class="field"><label for="sgMobile">Mobile number</label><div class="phone-field"><span class="phone-cc" aria-hidden="true"><i class="phone-cc__flag"></i>+91</span><input type="tel" id="sgMobile" data-phone inputmode="numeric" autocomplete="tel-national" required><svg class="icon phone-field__ok" aria-hidden="true"><use href="#i-check"></use></svg></div></div>
           <div class="field"><label for="sgCity">City</label><input type="text" id="sgCity" autocomplete="address-level2" required></div>
           <div class="sg-hp" aria-hidden="true"><label for="sgCompany">Leave this empty</label><input type="text" id="sgCompany" name="company" tabindex="-1" autocomplete="off"></div>
           <p class="sg-error" id="sgError" hidden></p>

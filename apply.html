@@ -91,7 +91,7 @@ active: apply   # highlighted menu item: home, countries, planner, updates, guid
               <label for="applyName">Student&rsquo;s name</label>
               <div class="apply-input">
                 <svg class="icon apply-input__ico" aria-hidden="true"><use href="#i-user"></use></svg>
-                <input type="text" id="applyName" name="name" placeholder="e.g. Priya Kumar" autocomplete="name" autocapitalize="words" maxlength="60" required aria-describedby="applyNameErr">
+                <input type="text" id="applyName" name="name" autocomplete="name" autocapitalize="words" maxlength="60" required aria-describedby="applyNameErr">
                 <svg class="icon apply-input__ok" aria-hidden="true"><use href="#i-check"></use></svg>
               </div>
               <p class="apply-field__err" id="applyNameErr"></p>
@@ -101,7 +101,7 @@ active: apply   # highlighted menu item: home, countries, planner, updates, guid
               <label for="applyPhone">Mobile number <span class="field__hint">(WhatsApp preferred)</span></label>
               <div class="apply-input apply-input--phone">
                 <span class="apply-input__prefix phone-cc" aria-hidden="true"><i class="phone-cc__flag"></i>+91</span>
-                <input type="tel" id="applyPhone" name="phone" data-phone placeholder="98765 43210" inputmode="numeric" autocomplete="tel-national" required aria-describedby="applyPhoneErr">
+                <input type="tel" id="applyPhone" name="phone" data-phone inputmode="numeric" autocomplete="tel-national" required aria-describedby="applyPhoneErr">
                 <svg class="icon apply-input__ok" aria-hidden="true"><use href="#i-check"></use></svg>
               </div>
               <p class="apply-field__err" id="applyPhoneErr"></p>
@@ -111,7 +111,7 @@ active: apply   # highlighted menu item: home, countries, planner, updates, guid
               <label for="applyCity">City</label>
               <div class="apply-input">
                 <svg class="icon apply-input__ico" aria-hidden="true"><use href="#i-map-pin"></use></svg>
-                <input type="text" id="applyCity" name="city" placeholder="e.g. Tiruchirappalli" autocomplete="address-level2" autocapitalize="words" maxlength="40" list="applyCities" required aria-describedby="applyCityErr">
+                <input type="text" id="applyCity" name="city" autocomplete="address-level2" autocapitalize="words" maxlength="40" list="applyCities" required aria-describedby="applyCityErr">
                 <svg class="icon apply-input__ok" aria-hidden="true"><use href="#i-check"></use></svg>
               </div>
               <p class="apply-field__err" id="applyCityErr"></p>

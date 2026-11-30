@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<div class="pl-lead"><b>' + (eligible ? 'Get your free university shortlist' : 'A counsellor can explain your options &mdash; free') + '</b>' +
         '<a class="btn btn--primary btn--block" href="' + MO.wa(msg) + '" target="_blank" rel="noopener">' + MO.icon('whatsapp', true) + (eligible ? 'Get my shortlist on WhatsApp' : 'Ask on WhatsApp') + '</a>' +
         '<form class="pl-callback" id="eligLead" novalidate><label class="sr-only" for="eligPhone">Mobile number</label>' +
-          '<div class="phone-field phone-field--sm"><span class="phone-cc" aria-hidden="true"><i class="phone-cc__flag"></i>+91</span><input type="tel" id="eligPhone" data-phone placeholder="98765 43210"><svg class="icon phone-field__ok" aria-hidden="true"><use href="#i-check"></use></svg></div>' +
+          '<div class="phone-field phone-field--sm"><span class="phone-cc" aria-hidden="true"><i class="phone-cc__flag"></i>+91</span><input type="tel" id="eligPhone" data-phone><svg class="icon phone-field__ok" aria-hidden="true"><use href="#i-check"></use></svg></div>' +
           '<button type="submit" class="btn btn--outline btn--sm">Call me</button></form>' +
         '<p class="pl-callback__msg" id="eligMsg" role="status"></p></div>';
     MOFields.init(after);
