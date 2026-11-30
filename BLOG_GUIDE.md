@@ -42,6 +42,13 @@ Not published on the website (listed under `exclude` in `_config.yml`).
 8. Commit and push when you are happy.
 9. Send the push alert yourself (below).
 
+## Sharing (automatic)
+
+Every post has a **Share** button under the title and a share card at the end (WhatsApp, Facebook, Instagram,
+Copy link). WhatsApp and Facebook show the post's share picture from step 7, so make it before you share.
+Instagram does not accept website links: on phones it opens the phone's share sheet with the picture and copies
+the link (add it with Instagram's link sticker); on computers it copies the link.
+
 ## Send the push alert (manual)
 
 On `/admin`:

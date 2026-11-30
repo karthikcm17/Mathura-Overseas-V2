@@ -38,8 +38,8 @@ sitemap: false
 {%- assign mpath = "/assets/images/blog/covers/" | append: mslug | append: ".jpg" %}
 {%- assign mfile = site.static_files | where: "path", mpath | first %}
       <li class="maker__item">
-        {%- assign mc = nil -%}{%- if p.country -%}{%- assign mc = site.data.countries | where: "slug", p.country | first -%}{%- endif %}
-        <canvas class="maker__canvas" width="1200" height="630" data-title="{{ p.cover_title | default: p.title | escape }}" data-cat="{{ p.category | escape }}" data-cat-key="{{ p.category | slugify }}"{% if mc %} data-country="{{ mc.name | escape }}"{% endif %}{% if p.cover_stat %} data-stat="{{ p.cover_stat | escape }}" data-stat-label="{{ p.cover_stat_label | escape }}"{% endif %} data-date="{{ p.date | date: '%b %Y' }}" aria-label="{{ p.title | escape }}" role="img"></canvas>
+        {%- assign mmin = p.content | number_of_words | divided_by: 200 | plus: 1 %}
+        <canvas class="maker__canvas" width="1200" height="630" data-title="{{ p.cover_title | default: p.title | escape }}" data-cat="{{ p.category | escape }}" data-cat-key="{{ p.category | slugify }}"{% if p.cover_stat %} data-stat="{{ p.cover_stat | escape }}" data-stat-label="{{ p.cover_stat_label | escape }}"{% endif %} data-date="{{ p.date | date: '%b %Y' }}" data-read="{{ mmin }} min" aria-label="{{ p.title | escape }}" role="img"></canvas>
         <div class="maker__row">
           <span class="maker__name">{{ mslug }}.jpg{% if p.image %} <em>has its own photo</em>{% elsif mfile %} <em>saved</em>{% endif %}</span>
           <button type="button" class="btn btn--outline btn--sm" data-save="{{ mslug }}.jpg">Download JPG</button>

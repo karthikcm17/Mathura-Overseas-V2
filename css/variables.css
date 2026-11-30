@@ -37,6 +37,9 @@
   --color-text-inverse-muted: #C9D6F5;
   --color-border:         #E3E1DA;
   --color-whatsapp:       #25D366;
+  --color-whatsapp-ink:   #073B22;   /* text on the WhatsApp green (share buttons) */
+  --color-facebook:       #0866FF;   /* Facebook's brand blue (share buttons only) */
+  --color-instagram-a: #F58529; --color-instagram-b: #DD2A7B; --color-instagram-c: #8134AF; --color-instagram-d: #515BD4;   /* Instagram's gradient (share buttons only) */
 
   /* Icon badges only: [light, base] pairs */
   --icon-teal-a: #2DD4BF;   --icon-teal-b: #0EA5A7;

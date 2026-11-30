@@ -1,15 +1,15 @@
 {%- comment -%}
 ============ BLOG COVER (_includes/blog-cover.html) — the picture of one post, wherever it appears.
 - The post has a real photo ("image:" in its top block)  → shows the photo.
-- No photo → a GENERATED COVER drawn by js/blog-cover.js from the post's title, category, country and
+- No photo → a GENERATED COVER drawn by js/blog-cover.js from the post's title, topic, date, read time and
   cover_stat (no image file is downloaded). Add a photo later and it simply takes over.
 Usage:  {% include blog-cover.html post=p class="blog-row__img" %}   (add  eager=true  for the first one on a page)
 Styles: .cover in css/components.css
 {%- endcomment -%}
 {%- assign bp = include.post -%}
+{%- assign bc_min = bp.content | number_of_words | divided_by: 200 | plus: 1 -%}
 {%- if bp.image -%}
 <span class="cover {{ include.class }}"><img src="{{ bp.image }}" width="1200" height="630" alt="{{ bp.image_alt | default: '' | escape }}" loading="{% if include.eager %}eager{% else %}lazy{% endif %}"></span>
 {%- else -%}
-{%- assign bc_country = nil -%}{%- if bp.country -%}{%- assign bc_country = site.data.countries | where: "slug", bp.country | first -%}{%- endif -%}
-<span class="cover {{ include.class }}"><canvas data-cover data-title="{{ bp.cover_title | default: bp.title | escape }}" data-cat="{{ bp.category | escape }}" data-cat-key="{{ bp.category | slugify }}"{% if bc_country %} data-country="{{ bc_country.name | escape }}"{% endif %}{% if bp.cover_stat %} data-stat="{{ bp.cover_stat | escape }}" data-stat-label="{{ bp.cover_stat_label | escape }}"{% endif %} data-date="{{ bp.date | date: '%b %Y' }}"{% if include.label %} role="img" aria-label="{{ bp.title | escape }}"{% else %} aria-hidden="true"{% endif %}></canvas></span>
+<span class="cover {{ include.class }}"><canvas data-cover data-title="{{ bp.cover_title | default: bp.title | escape }}" data-cat="{{ bp.category | escape }}" data-cat-key="{{ bp.category | slugify }}"{% if bp.cover_stat %} data-stat="{{ bp.cover_stat | escape }}" data-stat-label="{{ bp.cover_stat_label | escape }}"{% endif %} data-date="{{ bp.date | date: '%b %Y' }}" data-read="{{ bc_min }} min"{% if include.label %} role="img" aria-label="{{ bp.title | escape }}"{% else %} aria-hidden="true"{% endif %}></canvas></span>
 {%- endif -%}

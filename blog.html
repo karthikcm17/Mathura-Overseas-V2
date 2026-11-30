@@ -34,7 +34,7 @@ active: blog
     <svg class="blog-hero__arc" viewBox="0 0 600 300" aria-hidden="true"><path d="M0,275 C190,275 380,225 600,28"/></svg>
     <div class="container blog-hero__inner">
       <span class="eyebrow eyebrow--light">The Mathura Overseas journal</span>
-      <h1>Straight answers on MBBS abroad</h1>
+      <h1><span class="blog-hero__mob">Blog</span><span class="blog-hero__desk">Straight answers on MBBS abroad</span></h1>
       <p class="blog-hero__lead">Rules, fees, countries and news &mdash; written and checked by the counsellors who answer these questions every day.</p>
       <form class="blog-search" role="search" id="blogSearch" action="blog.html">
         <label for="blogQ" class="sr-only">Search articles</label>
@@ -75,14 +75,16 @@ active: blog
 
       <ol class="blog-list" id="blogList">
   {%- for p in site.posts %}
-    {%- assign pc = site.data.countries | where: "slug", p.country | first %}
-        <li class="blog-list__item{% if forloop.index > 12 %} is-more{% endif %}"{% if forloop.index > 12 %} hidden{% endif %} data-cat="{{ p.category | slugify }}" data-search="{{ p.title | append: ' ' | append: p.description | append: ' ' | append: p.category | append: ' ' | append: pc.name | append: ' ' | append: p.university | strip_html | downcase | escape }}">
+    {%- assign pc = nil %}{% if p.country %}{% assign pc = site.data.countries | where: "slug", p.country | first %}{% endif %}
+    {%- assign pmin = p.content | number_of_words | divided_by: 200 | plus: 1 %}
+        <li class="blog-list__item{% if forloop.index > 13 %} is-more{% endif %}"{% if forloop.first or forloop.index > 13 %} hidden{% endif %} data-cat="{{ p.category | slugify }}" data-search="{{ p.title | append: ' ' | append: p.description | append: ' ' | append: p.category | append: ' ' | append: pc.name | append: ' ' | append: p.university | strip_html | downcase | escape }}">
           <a class="blog-row" href="{{ p.url | remove_first: '/' }}">
             {% include blog-cover.html post=p class="blog-row__cover" %}
             <span class="blog-row__text">
               <span class="blog-meta">{% if p.category %}<span class="blog-meta__cat">{{ p.category }}</span>{% endif %}<time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time></span>
               <span class="blog-row__title">{{ p.title }}</span>
               <span class="blog-row__desc">{{ p.description | strip_html }}</span>
+              <span class="blog-row__read">{{ pmin }} min read</span>
             </span>
           </a>
         </li>

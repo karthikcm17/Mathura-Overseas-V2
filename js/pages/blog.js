@@ -22,7 +22,9 @@
 
   function render() {
     var w = words(), filtering = w.length > 0 || cat !== 'all', hits = 0, visible = 0;
-    items.forEach(function (li) {
+    items.forEach(function (li, i) {
+      // The newest article is already shown in the big card above, so the list skips it — unless filtering
+      if (i === 0 && feature && !filtering) { li.hidden = true; return; }
       var hay = li.getAttribute('data-search') || '';
       var ok = (cat === 'all' || li.getAttribute('data-cat') === cat) && w.every(function (x) { return hay.indexOf(x) > -1; });
       if (ok) hits++;
@@ -33,7 +35,7 @@
     });
     if (feature) feature.hidden = filtering;
     none.hidden = hits > 0;
-    if (moreWrap) moreWrap.hidden = filtering || visible >= items.length;
+    if (moreWrap) moreWrap.hidden = filtering || visible >= items.length - (feature ? 1 : 0);
     clear.hidden = !q.value;
     count.textContent = filtering ? (hits === 1 ? '1 article found' : hits + ' articles found') : items.length + ' articles';
   }

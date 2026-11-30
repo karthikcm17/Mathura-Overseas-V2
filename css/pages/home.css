@@ -308,8 +308,8 @@ body.sheet-open { overflow: hidden; }
 .home-blog__img { border-radius: 0; }   /* the cover itself: .cover in components.css */
 .home-blog__body { display: flex; flex: 1; flex-direction: column; gap: var(--sp-2); padding: var(--sp-4); }
 .home-blog__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; font-size: var(--fs-xs); font-weight: 600; color: var(--color-text-muted); }
-.home-blog__cat { color: var(--color-primary); font-size: .68rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
-.home-blog__title { font-size: var(--fs-h3); font-weight: 800; line-height: 1.3; letter-spacing: -.01em; color: var(--color-primary-ink); text-wrap: balance; }
+.home-blog__cat { color: var(--color-status-ink); font-size: .68rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.home-blog__title { font-size: var(--fs-h3); font-weight: 700; line-height: 1.3; letter-spacing: -.01em; color: var(--color-primary); text-wrap: balance; }
 .home-blog__desc { font-size: var(--fs-sm); color: var(--color-text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 @media (hover: hover) {
   .home-blog__card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
@@ -319,8 +319,9 @@ body.sheet-open { overflow: hidden; }
   .home-blog__card { max-width: none; }
   .home-blog__card:first-child { grid-row: span 2; }
   .home-blog__card:first-child .home-blog__title { font-size: 1.5rem; line-height: 1.2; }
-  /* The two smaller ones: photo left, words right */
-  .home-blog__card:not(:first-child) { display: grid; grid-template-columns: 42% 1fr; }
-  .home-blog__card:not(:first-child) .home-blog__img { aspect-ratio: auto; height: 100%; }
-  .home-blog__card:not(:first-child) .home-blog__desc { -webkit-line-clamp: 2; }
+  /* The two smaller ones: words only (a cover this small would be unreadable) — the big card carries the cover */
+  .home-blog__card:not(:first-child) { display: flex; flex-direction: column; justify-content: center; }
+  .home-blog__card:not(:first-child) .home-blog__img:has(canvas) { display: none; }
+  .home-blog__card:not(:first-child) .home-blog__body { padding: var(--sp-5); }
+  .home-blog__card:not(:first-child) .home-blog__desc { -webkit-line-clamp: 3; }
 }
