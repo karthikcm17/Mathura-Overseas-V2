@@ -1,0 +1,69 @@
+---
+# ============ BLOG (blog.html) — the list of every article, newest first.
+# It builds itself from _posts/: publish a post (BLOG_GUIDE.md) and it appears at the top. Nothing to edit here.
+# Styles: css/pages/blog.css · Script: js/pages/blog.js ("Show more" after the first 12)
+active: blog
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MBBS Abroad Blog: Guides, Fees &amp; NMC Rules | Mathura Overseas</title>
+<meta name="description" content="Plain-language articles on studying MBBS abroad: choosing a country, fees, NMC rules, NEET and student life, from the Mathura Overseas counsellors.">
+<link rel="canonical" href="https://mathuraoverseas.com/blog.html">
+<meta property="og:title" content="MBBS Abroad Blog | Mathura Overseas">
+<meta property="og:description" content="Plain-language articles on studying MBBS abroad: choosing a country, fees, NMC rules, NEET and student life, from the Mathura Overseas counsellors.">
+<meta property="og:url" content="https://mathuraoverseas.com/blog.html">
+<meta property="og:image" content="https://mathuraoverseas.com/assets/images/og/home.jpg">
+{% include head.html %}
+<link rel="stylesheet" href="css/pages/blog.css">
+</head>
+<body>
+
+{% include icons.html %}
+{% include announcement.html %}
+{% include header.html %}
+
+<main id="main">
+  <section class="blog">
+    <div class="container blog__wrap">
+
+      <header class="blog__head">
+        <h1>Blog</h1>
+        <p>Plain-language articles on MBBS abroad &mdash; countries, fees, NMC rules and student life &mdash; from the counsellors who answer these questions every day.</p>
+      </header>
+
+{%- if site.posts.size > 0 %}
+      <!-- One row per article. Phones: words left, small photo right. Computers: photo left, words right. -->
+      <ol class="blog__list" id="blogList">
+{%- for p in site.posts %}
+        <li{% if forloop.index > 12 %} class="is-more" hidden{% endif %}>
+          <a class="blog-row" href="{{ p.url | remove_first: '/' }}">
+            <span class="img-slot blog-row__img" data-spec="1200×630"><img src="{{ p.image | default: 'assets/images/og/home.jpg' }}" width="1200" height="630" alt="" loading="{% if forloop.index > 3 %}lazy{% else %}eager{% endif %}"></span>
+            <span class="blog-row__text">
+              <span class="blog-row__meta">{% if p.category %}<span class="blog-row__cat">{{ p.category }}</span>{% endif %}<time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time></span>
+              <span class="blog-row__title">{{ p.title }}</span>
+              <span class="blog-row__desc">{{ p.description | strip_html }}</span>
+            </span>
+          </a>
+        </li>
+{%- endfor %}
+      </ol>
+  {%- if site.posts.size > 12 %}
+      <div class="blog__more"><button type="button" class="btn btn--outline" id="blogMore">Show more articles</button></div>
+  {%- endif %}
+{%- else %}
+      <!-- Shown only until the first post is published -->
+      <p class="blog__empty">The first articles are on the way. Meanwhile, the latest NEET and counselling news is on the <a href="neet-2026-updates.html">Updates page</a>.</p>
+{%- endif %}
+
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}
+{% include bottom-nav.html %}
+{% include scripts.html %}
+<script src="js/pages/blog.js"></script>
+</body>
+</html>

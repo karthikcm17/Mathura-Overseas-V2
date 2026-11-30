@@ -1,6 +1,8 @@
 <!-- ============ HEADER + MENU (_includes/header.html) — one file for every page.
      The highlighted (teal) menu item is chosen automatically from the "active:" line at the top of each page:
-     home · countries · planner · updates · guide · about. You never add aria-current by hand.
+     home · countries · planner · updates · blog · guide · about. You never add aria-current by hand.
+     BLOG: computers show it in the row (site-nav__link--desk); phones show the "Blog" card above the counselling
+     button instead (photo + title of the newest post, updates itself on every publish).
      Phones / tablets: the menu slides in from the right — "Menu" + close, the "Ask Mathura" bar, one tile per page
      (colour icon · name · one light line saying what is on that page), then the counselling button and the app link.
      To change a row's light line, edit the text inside <span class="site-nav__desc">…</span> (keep it to about 4 words).
@@ -30,8 +32,9 @@
       <div class="site-nav__links">
         <a href="index.html" class="site-nav__link site-nav__link--home"{% if page.active == "home" %} aria-current="page"{% endif %}><span class="site-nav__ico icon-badge icon-badge--navy"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg></span><span class="site-nav__text"><span class="site-nav__label">Home</span><span class="site-nav__desc">Overview &amp; quick planner</span></span><svg class="icon site-nav__go" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
         <a href="destinations.html" class="site-nav__link"{% if page.active == "countries" %} aria-current="page"{% endif %}><span class="site-nav__ico icon-badge icon-badge--blue"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg></span><span class="site-nav__text"><span class="site-nav__label">Countries</span><span class="site-nav__desc">Destinations &amp; universities</span></span><svg class="icon site-nav__go" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
-        <a href="mbbs-abroad-planner.html" class="site-nav__link"{% if page.active == "planner" %} aria-current="page"{% endif %}><span class="site-nav__ico icon-badge icon-badge--teal"><svg class="icon" aria-hidden="true"><use href="#i-check-square"></use></svg></span><span class="site-nav__text"><span class="site-nav__label">MBBS Planner</span><span class="site-nav__desc">Eligibility, budget &amp; compare</span></span><svg class="icon site-nav__go" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+        <a href="mbbs-abroad-planner.html" class="site-nav__link"{% if page.active == "planner" %} aria-current="page"{% endif %}><span class="site-nav__ico icon-badge icon-badge--teal"><svg class="icon" aria-hidden="true"><use href="#i-check-square"></use></svg></span><span class="site-nav__text"><span class="site-nav__label">Planner</span><span class="site-nav__desc">Eligibility, budget &amp; compare</span></span><svg class="icon site-nav__go" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
         <a href="neet-2026-updates.html" class="site-nav__link"{% if page.active == "updates" %} aria-current="page"{% endif %}><span class="site-nav__ico icon-badge icon-badge--orange"><svg class="icon" aria-hidden="true"><use href="#i-news"></use></svg></span><span class="site-nav__text"><span class="site-nav__label">Updates</span><span class="site-nav__desc">NEET &amp; counselling news</span></span><svg class="icon site-nav__go" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+        <a href="blog.html" class="site-nav__link site-nav__link--desk"{% if page.active == "blog" %} aria-current="page"{% endif %}><span class="site-nav__text"><span class="site-nav__label">Blog</span></span></a>
         <a href="student-guide.html" class="site-nav__link"{% if page.active == "guide" %} aria-current="page"{% endif %}><span class="site-nav__ico icon-badge icon-badge--purple"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span><span class="site-nav__text"><span class="site-nav__label">Guide</span><span class="site-nav__desc">The MBBS abroad handbook</span></span><svg class="icon site-nav__go" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
         <a href="about-us.html" class="site-nav__link"{% if page.active == "about" %} aria-current="page"{% endif %}><span class="site-nav__ico icon-badge icon-badge--pink"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span><span class="site-nav__text"><span class="site-nav__label">About</span><span class="site-nav__desc">Our story &amp; how we work</span></span><svg class="icon site-nav__go" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
       </div>
@@ -41,6 +44,13 @@
 
       <!-- Drawer bottom (phones / tablets only): counselling button, then "Get the app" once the app is live -->
       <div class="site-nav__extra">
+{%- assign latest = site.posts.first %}
+        <!-- Blog (phones / tablets): the newest post's photo and title. Before the first post: a plain card. -->
+        <a href="blog.html" class="site-nav__blog"{% if page.active == "blog" %} aria-current="page"{% endif %}>
+          <span class="img-slot site-nav__blog-img">{% if latest %}<img src="{{ latest.image | default: 'assets/images/og/home.jpg' }}" width="1200" height="630" alt="" loading="lazy">{% else %}<svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>{% endif %}</span>
+          <span class="site-nav__blog-text"><b>Blog</b><span>{% if latest %}Latest: {{ latest.title }}{% else %}Articles on fees, countries &amp; NMC rules{% endif %}</span></span>
+          <svg class="icon site-nav__blog-go" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+        </a>
         <a href="apply.html" class="btn btn--primary btn--block site-nav__apply">Get free counselling <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
 {%- if site.play_store_url contains "play.google.com" %}
         <!-- Get the app (Android phones only — hidden on iPhone and inside the app itself). Switch: play_store_url in _config.yml -->

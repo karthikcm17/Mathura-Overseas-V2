@@ -11,4 +11,8 @@ sitemap: false
   <url><loc>{{ site.url }}{{ p.url | replace: "/index.html", "/" }}</loc></url>
 {%- endunless %}
 {%- endfor %}
+{%- comment %} Blog posts (_posts/) are not "pages" to Jekyll, so they are listed here, with their last-reviewed date. {% endcomment %}
+{%- for p in site.posts %}
+  <url><loc>{{ site.url }}{{ p.url }}</loc><lastmod>{{ p.updated | default: p.date | date: "%Y-%m-%d" }}</lastmod></url>
+{%- endfor %}
 </urlset>
