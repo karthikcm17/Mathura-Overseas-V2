@@ -98,10 +98,10 @@
 .apply-input input:focus { background: var(--color-surface); }
 /* Chrome draws a ▼ on inputs that have city suggestions; hide it so it never sits on top of the tick */
 .apply-input input::-webkit-calendar-picker-indicator { display: none !important; }
-.apply-input--phone input { padding-left: 4rem; letter-spacing: .03em; }
+.apply-input--phone input { padding-left: 5.6rem; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 .apply-input__ico { position: absolute; left: .95rem; width: 18px; height: 18px; color: var(--color-text-muted); pointer-events: none; transition: color var(--speed) var(--ease); }
 .apply-input:focus-within .apply-input__ico { color: var(--color-primary); }
-.apply-input__prefix { position: absolute; left: .95rem; padding-right: .6rem; border-right: 1.5px solid var(--color-border); font-size: 16px; font-weight: 700; line-height: 1.25; color: var(--color-primary); pointer-events: none; }
+.apply-input__prefix { position: absolute; left: .55rem; pointer-events: none; }   /* the +91 chip itself is .phone-cc in forms.css */
 .apply-input__ok { position: absolute; right: .9rem; width: 20px; height: 20px; padding: 4px; border-radius: 50%; background: var(--color-primary); color: var(--color-text-inverse); stroke-width: 3.2; opacity: 0; transform: scale(.4); pointer-events: none; transition: opacity var(--speed) var(--ease), transform .3s cubic-bezier(.3,1.6,.5,1); }
 .apply-field.is-valid .apply-input__ok { opacity: 1; transform: scale(1); }
 .apply-field.is-invalid .apply-input input { border-color: var(--icon-pink-b); background: var(--color-surface); box-shadow: 0 0 0 3px rgba(244,63,94,.12); }

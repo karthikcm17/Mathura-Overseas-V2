@@ -36,18 +36,36 @@ document.addEventListener('DOMContentLoaded', function () {
     selectPanel('toolElig');
 
     // ---- mobile bottom sheet: opens from the hero button, closes with ×, the backdrop, Esc or a swipe down ----
+    // It opens WITHOUT putting the cursor in the score box, so the keypad only appears when the visitor taps the box.
     var scrim = $('toolScrim'), opener = null;
+    // Keypad-aware: while the phone keypad is up, the sheet rides on top of it (instead of hiding behind it),
+    // so the gauge and the answer stay in view as they type. visualViewport = the part of the screen not covered.
+    var vv = window.visualViewport;
+    var fitSheet = function () {
+      if (!vv || !MOBILE() || !tool.classList.contains('is-open')) { tool.style.setProperty('--kb', '0px'); tool.classList.remove('kb-open'); return; }
+      var kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      tool.style.setProperty('--kb', kb + 'px');
+      tool.style.setProperty('--vvh', Math.round(vv.height) + 'px');
+      tool.classList.toggle('kb-open', kb > 80);
+      if (kb > 80) { var st = tool.querySelector('.tool__panel:not([hidden]) .qstatus'); if (st) st.scrollIntoView({ block: 'nearest' }); }
+    };
+    if (vv) { vv.addEventListener('resize', fitSheet); vv.addEventListener('scroll', fitSheet); }
     var openSheet = function (key, btn) {
       selectPanel(KEY[key] || KEY.elig);
       opener = btn || null;
       tool.style.setProperty('--drag', '0px');
       tool.classList.add('is-open'); scrim.classList.add('is-open'); document.body.classList.add('sheet-open');
       tool.setAttribute('role', 'dialog'); tool.setAttribute('aria-modal', 'true');
-      setTimeout(function () { var f = tool.querySelector('.tool__panel:not([hidden]) input, .tool__panel:not([hidden]) select'); if (f) f.focus({ preventScroll: true }); }, 340);
+      fitSheet();
+      // focus the sheet itself (for screen readers and the keyboard), never the score box
+      tool.setAttribute('tabindex', '-1');
+      setTimeout(function () { tool.focus({ preventScroll: true }); }, 340);
     };
     var closeSheet = function () {
       if (!tool.classList.contains('is-open')) return;
-      tool.classList.remove('is-open'); scrim.classList.remove('is-open'); document.body.classList.remove('sheet-open');
+      if (document.activeElement && tool.contains(document.activeElement)) document.activeElement.blur();   // drops the keypad
+      tool.classList.remove('is-open', 'kb-open'); scrim.classList.remove('is-open'); document.body.classList.remove('sheet-open');
+      tool.style.setProperty('--kb', '0px'); tool.removeAttribute('tabindex');
       tool.setAttribute('role', 'region'); tool.removeAttribute('aria-modal');
       if (opener && MOBILE()) opener.focus({ preventScroll: true });
     };
@@ -82,34 +100,42 @@ document.addEventListener('DOMContentLoaded', function () {
     // ---- 1. Eligibility: live gauge (score out of 720) with a marker at the cutoff ----
     var gauge = $('qGauge'), fill = $('qGaugeFill'), mark = $('qGaugeMark'), score = $('qScore');
     var pointAt = function (f) { var a = Math.PI * (1 - f); return [60 + 50 * Math.cos(a), 62 - 50 * Math.sin(a)]; };
+    var status = $('qEligStatus');
     var renderElig = function () {
-      if (score.value.length > 3) score.value = score.value.slice(0, 3);   // NEET maximum is 720: three digits
-      var raw = score.value, n = parseFloat(raw), cat = tool.querySelector('input[name="qCat"]:checked').value;
+      // digits only, 1 to 720: kept that way by MOFields (js/main.js)
+      var raw = score.value, n = MOFields.num(score), cat = tool.querySelector('input[name="qCat"]:checked').value;
       var year = MO.latestYear(), r = MO.rules(year, cat);
       var p = pointAt(r.neet / 720);
       mark.setAttribute('cx', p[0].toFixed(1)); mark.setAttribute('cy', p[1].toFixed(1));
       gauge.classList.add('has-mark');
       var go = 'mbbs-abroad-planner.html?cat=' + cat;
-      if (raw === '' || isNaN(n) || n < 0 || n > 720) {
+      if (isNaN(n)) {
         fill.style.setProperty('--off', 100);
-        gauge.classList.remove('is-short');
+        gauge.classList.remove('is-short', 'is-pass');
         $('qGaugeNum').textContent = '–';
-        $('qEligStatus').innerHTML = raw === '' ? 'Type your score — the marker shows the ' + year + ' ' + r.label + ' cutoff of <strong>' + r.neet + '</strong>.'
-          : 'NEET scores run from 0 to 720.';
+        status.className = 'qstatus';
+        status.innerHTML = 'Type your score — the marker shows the ' + year + ' ' + r.label + ' cutoff of <strong>' + r.neet + '</strong>.';
       } else {
-        var gap = Math.round(n - r.neet);
+        var gap = n - r.neet;
         fill.style.setProperty('--off', (100 - n / 720 * 100).toFixed(1));
         gauge.classList.toggle('is-short', gap < 0);
-        $('qGaugeNum').textContent = Math.round(n);
-        $('qEligStatus').innerHTML = gap >= 0
-          ? '<strong>' + (gap === 0 ? 'Right on' : gap + ' above') + '</strong> the ' + year + ' ' + r.label + ' cutoff of ' + r.neet + '. Next, check your PCB % and age.'
-          : '<span class="is-short">' + (-gap) + ' short</span> of the ' + year + ' ' + r.label + ' cutoff (' + r.neet + '). An older valid score or a counsellor may still help.';
-        go += '&score=' + Math.round(n);
+        gauge.classList.toggle('is-pass', gap >= 0);
+        $('qGaugeNum').textContent = n;
+        // a short score is framed as "marks to go" in calm teal: guidance, not a red rejection
+        status.className = 'qstatus ' + (gap >= 0 ? 'is-pass' : 'is-gap');
+        status.innerHTML = gap >= 0
+          ? MO.icon('check') + '<span><strong>You clear the cutoff</strong>' + (gap > 0 ? ' by ' + gap : '') + ' (' + year + ' ' + r.label + ': ' + r.neet + '). Next: PCB % and age.</span>'
+          : MO.icon('target') + '<span><strong>' + (-gap) + ' marks to go</strong> for the ' + year + ' ' + r.label + ' cutoff (' + r.neet + '). An earlier NEET score may count.</span>';
+        go += '&score=' + n;
       }
       $('qEligGo').href = go + '#eligibility';
     };
     score.addEventListener('input', renderElig);
-    score.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); location.href = $('qEligGo').href; } });
+    // "Done" on the phone keypad / Enter: put the keypad away so the full answer shows (no surprise page change)
+    score.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); score.blur(); } });
+    // phones: a complete 3-digit score puts the keypad away by itself, so the answer is visible straight away
+    score.addEventListener('input', function () { if (MOBILE() && score.value.length === 3 && !isNaN(MOFields.num(score))) setTimeout(function () { score.blur(); }, 250); });
+    score.addEventListener('blur', fitSheet);
     tool.querySelectorAll('input[name="qCat"]').forEach(function (el) { el.addEventListener('change', renderElig); });
     renderElig();
 
@@ -203,7 +229,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var ctaForm = $('ctaForm');
   if (ctaForm && typeof MO !== 'undefined') {
     var ctaPhone = $('ctaPhone');
-    ctaPhone.addEventListener('input', function () { ctaPhone.value = ctaPhone.value.replace(/[^\d\s+]/g, ''); });
     ctaForm.addEventListener('submit', function (e) {
       e.preventDefault();
       MO.submitLead(ctaPhone, $('ctaMsg'), { source: 'home-cta', message: 'Hi Mathura Overseas, I would like free counselling for MBBS abroad.' });

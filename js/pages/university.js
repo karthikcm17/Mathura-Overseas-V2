@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', function () {
     input.addEventListener('input', function () { check(input, false); });
     input.addEventListener('blur', function () { if (input.value.trim()) check(input, true); });
   });
-  prettyPhone(phone);
+  // typing format (98765 43210, 10 digits, Indian only) comes from MOFields in js/main.js
 
   lead.addEventListener('submit', function (e) {
     e.preventDefault();

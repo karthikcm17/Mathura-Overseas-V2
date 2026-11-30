@@ -91,6 +91,27 @@ document.addEventListener('DOMContentLoaded', function () {
     lastY = y;
   }, { passive: true });
 
+  // ---- Tapping the tab (or menu link) of the page you are ALREADY on: no reload ----
+  // Like a phone app: the page glides back to the top. Already at the top? The icon gives a small bounce.
+  // A page can do its own thing instead by listening for the "mo:retap" event (the Guide goes back to its cover).
+  document.querySelectorAll('.bottom-nav__item[aria-current="page"], .site-nav a[aria-current="page"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;   // opening in a new tab still works
+      e.preventDefault();
+      setMenu(false);
+      var ev = new CustomEvent('mo:retap', { cancelable: true });
+      if (!document.dispatchEvent(ev)) return;                            // the page handled it
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.scrollY > 4) {
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        setBars(false);
+      } else {
+        link.classList.remove('is-retap'); void link.offsetWidth; link.classList.add('is-retap');
+      }
+    });
+    link.addEventListener('animationend', function () { link.classList.remove('is-retap'); });
+  });
+
   // ---- Bottom tab bar, 6th tab: WhatsApp and Ask AI take turns ----
   // Markup: _includes/bottom-nav.html (#navSwap). Timing: data-every="4" there (seconds).
   // It holds still whenever swapping would get in the way: the chat, the menu or a bottom sheet is open,

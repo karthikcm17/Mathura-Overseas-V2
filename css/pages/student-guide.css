@@ -1,4 +1,4 @@
-/* BUILD 20261108-1 */
+/* BUILD 20261130-1 */
 /* ==========================================================================
    student-guide.css — styling unique to student-guide.html
    Concept: an immersive full-screen "reader". The site header, announcement bar and bottom tab bar are
@@ -77,6 +77,20 @@ html.js body.sg-reader main { position: relative; flex: 1; min-height: 0; displa
 .sg-leaf.is-far:not(.is-turning):not(.is-keep), .sg-leaf.is-skip { visibility: hidden; }
 .sg-leaf.is-flipped { transform: rotateY(-180deg); opacity: 0; pointer-events: none; transition: transform var(--turn) var(--turn-ease), opacity 0s linear var(--turn); }
 .sg-face.is-ghosted { visibility: hidden; }
+
+/* PHONES / TABLETS (one page at a time): a clean, flat "lift and slide" instead of a full 3D half-turn.
+   A half-turn on a single page swings the page's white back out past the left edge of the screen on phones.
+   Here the page tilts back on its spine, slides left and fades out; going back it slides in the same way.
+   No page ever passes edge-on, so nothing flashes, and both directions are the exact mirror of each other. */
+.sg-book:not(.is-spread) .sg-leaf { transform-style: flat; transition: transform var(--turn) var(--turn-ease), opacity calc(var(--turn) * .45) ease-out; }
+.sg-book:not(.is-spread) .sg-leaf.is-flipped { transform: translateX(-38%) rotateY(-62deg) scale(.96); opacity: 0;
+  transition: transform var(--turn) var(--turn-ease), opacity calc(var(--turn) * .55) ease-in calc(var(--turn) * .3); }
+.sg-book:not(.is-spread) .sg-face { backface-visibility: visible; -webkit-backface-visibility: visible; }
+/* the page underneath sits a little back and comes forward as it is uncovered (and steps back when covered) */
+.sg-book:not(.is-spread) .sg-leaf.is-reveal { animation: sg-rise var(--turn) var(--turn-ease); }
+.sg-book:not(.is-spread) .sg-leaf.is-covered { animation: sg-sink var(--turn) var(--turn-ease); }
+@keyframes sg-rise { from { transform: scale(.965); } to { transform: none; } }
+@keyframes sg-sink { from { transform: none; } to { transform: scale(.965); } }
 .sg-face { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, var(--color-surface) 62%, var(--color-wash) 175%); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 18px 44px rgba(5,14,44,.5); }
 .sg-face--right { border-radius: 4px var(--radius-xl) var(--radius-xl) 4px; }
 .sg-face--left { border-radius: var(--radius-xl) 4px 4px var(--radius-xl); transform: rotateY(180deg); }
@@ -256,7 +270,9 @@ html.js body.sg-reader main { position: relative; flex: 1; min-height: 0; displa
 .sg-modal__lead { margin-top: var(--sp-1); font-size: var(--fs-sm); color: var(--color-text-muted); }
 .sg-modal__lead a { color: var(--color-primary); font-weight: 700; text-decoration: underline; }
 .sg-modal__close { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; display: grid; place-items: center; color: var(--color-text-muted); }
-.sg-form { display: grid; gap: var(--sp-3); margin-top: var(--sp-4); }
+.sg-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); margin-top: var(--sp-4); }
+.sg-form .field { min-width: 0; }   /* without this a box could grow wider than the card and push the whole form sideways */
+.sg-modal__card { overflow-x: hidden; }
 .sg-form .btn, .sg-modal .btn--block { margin-top: var(--sp-2); }
 .sg-error { font-size: var(--fs-xs); font-weight: 700; color: var(--color-primary); }
 .sg-fine { font-size: var(--fs-xs); line-height: 1.5; color: var(--color-text-muted); }
@@ -308,7 +324,8 @@ html:not(.js) .sg-stage, html:not(.js) .sg-hud { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .sg-book { --turn: .01s; }
   .sg-leaf, .sg-book { transition-duration: .01s; }
-  .sg-leaf.is-turning .sg-face::after, .sg-leaf.is-reveal .sg-face::after, .sg-leaf.is-covered .sg-face::after, .pg-open { animation: none; }
+  .sg-leaf.is-turning .sg-face::after, .sg-leaf.is-reveal .sg-face::after, .sg-leaf.is-covered .sg-face::after, .pg-open,
+  .sg-book:not(.is-spread) .sg-leaf.is-reveal, .sg-book:not(.is-spread) .sg-leaf.is-covered { animation: none; }
 }
 
 /* phones: never let the browser enlarge text on its own (Android Chrome / iOS "text size" boosting), and keep form fields at 16px so iOS does not zoom in */

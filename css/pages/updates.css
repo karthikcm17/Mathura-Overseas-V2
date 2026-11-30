@@ -65,6 +65,8 @@
 .upd-groups { display: flex; gap: var(--sp-2); overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding: var(--sp-1) var(--gutter) var(--sp-2); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .upd-groups::-webkit-scrollbar { display: none; }
 .upd-group, .upd-group__list { display: contents; }
+/* side-scroll hint (components.css): the pill row bleeds into the page gutter, so the fades sit at the screen edge on the page colour */
+.upd-filters .scroll-hint { --hint-inset: calc(var(--gutter) * -1); --hint-bg: var(--color-bg); }
 .upd-group__title { display: none; }
 .upd-chip { flex: 0 0 auto; min-height: 40px; padding: 0 1rem; border: 1.5px solid var(--color-border); border-radius: 999px; background: var(--color-surface); color: var(--color-text); font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; transition: background-color var(--speed) var(--ease), border-color var(--speed) var(--ease), color var(--speed) var(--ease); }
 .upd-chip:hover { border-color: var(--color-blue-light); }

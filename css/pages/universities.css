@@ -22,7 +22,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--safe-top) + 64px); }
   padding: var(--sp-5) 0 var(--sp-6); border-radius: 0 0 var(--radius-xl) var(--radius-xl);
   background: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1.6px) 0 0 / 22px 22px, var(--grad-hero); }
 .udir-hero__globe { position: absolute; width: 560px; height: 560px; right: -260px; top: -160px; color: rgba(255,255,255,.15); pointer-events: none; }
-.udir-hero__grid { position: relative; display: grid; gap: var(--sp-6); }
+.udir-hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }   /* minmax(0,…): long words can never push the column wider than a small phone */
 .udir-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-bottom: var(--sp-4); font-size: var(--fs-xs); font-weight: 600; color: var(--color-text-inverse-muted); }
 .udir-crumbs a { color: var(--color-text-inverse-muted); transition: color var(--speed) var(--ease); }
 .udir-crumbs a:hover { color: #fff; }

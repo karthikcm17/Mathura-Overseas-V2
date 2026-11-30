@@ -101,14 +101,10 @@ html { scroll-padding-top: calc(var(--header-h) + var(--safe-top) + 16px); }
 .uni-lead__field { display: grid; gap: .3rem; }
 .uni-lead__field label { font-size: var(--fs-xs); font-weight: 700; color: #fff; }
 .uni-lead__field label em { font-style: normal; font-weight: 600; color: var(--color-text-inverse-muted); }
-.uni-lead__field input, .uni-lead__phone { width: 100%; min-height: 48px; padding: 0 .9rem; border: 1.5px solid rgba(255,255,255,.25); border-radius: var(--radius-sm); background: rgba(255,255,255,.08); font: inherit; font-size: var(--fs-base); color: #fff; transition: border-color var(--speed) var(--ease), background var(--speed) var(--ease); }
+.uni-lead__field input:not([data-phone]) { width: 100%; min-height: 48px; padding: 0 .9rem; border: 1.5px solid rgba(255,255,255,.25); border-radius: var(--radius-sm); background: rgba(255,255,255,.08); font: inherit; font-size: var(--fs-base); color: #fff; transition: border-color var(--speed) var(--ease), background var(--speed) var(--ease); }
 .uni-lead__field input::placeholder { color: rgba(201,214,245,.6); }
-.uni-lead__field input:focus, .uni-lead__phone:focus-within { outline: none; border-color: #fff; background: rgba(255,255,255,.14); }
-.uni-lead__phone { display: flex; align-items: center; gap: .55rem; padding: 0 0 0 .9rem; }
-.uni-lead__phone span { font-weight: 700; color: var(--color-text-inverse-muted); }
-.uni-lead__phone input { flex: 1; min-width: 0; min-height: 44px; padding: 0 .9rem 0 0; border: 0; background: none; }
-.uni-lead__phone input:focus { background: none; }
-.uni-lead__field.is-invalid input, .uni-lead__field.is-invalid .uni-lead__phone { border-color: var(--icon-pink-a); }
+.uni-lead__field input:not([data-phone]):focus { outline: none; border-color: #fff; background: rgba(255,255,255,.14); }
+.uni-lead__field.is-invalid input:not([data-phone]), .uni-lead__field.is-invalid .phone-field { border-color: var(--icon-pink-a); }
 .uni-lead__err { min-height: 0; font-size: .7rem; font-weight: 600; color: #FFC9D1; }
 .uni-lead__err:empty { display: none; }
 .uni-lead__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }

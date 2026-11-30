@@ -238,12 +238,42 @@
 .push-toggle.is-on { background: rgba(255,255,255,.12); color: var(--color-text-inverse); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.55); }
 .push-toggle:disabled { opacity: .75; cursor: default; }
 
+/* ---- "Turn off alerts?" confirm (built by js/push.js when the bell is tapped while alerts are on) ----
+   Phones: a sheet from the bottom. Computers: a card in the middle. */
+body.confirm-open { overflow: hidden; }
+.mo-confirm { position: fixed; inset: 0; z-index: calc(var(--z-menu) + 10); display: grid; align-items: end; }
+.mo-confirm__scrim { position: absolute; inset: 0; background: rgba(11,31,77,.55); opacity: 0; transition: opacity .25s var(--ease); }
+.mo-confirm__card { position: relative; display: grid; gap: var(--sp-3); max-height: 92svh; overflow-y: auto; padding: var(--sp-6) var(--sp-5) calc(var(--sp-5) + var(--safe-bottom)); border-radius: var(--radius-xl) var(--radius-xl) 0 0; background: var(--color-surface); box-shadow: 0 -20px 50px rgba(7,18,52,.35); transform: translateY(105%); transition: transform .32s var(--ease); }
+.mo-confirm__card:focus { outline: none; }
+.mo-confirm.is-in .mo-confirm__scrim { opacity: 1; }
+.mo-confirm.is-in .mo-confirm__card { transform: none; }
+.mo-confirm__ico { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; color: var(--color-text-inverse); background: linear-gradient(135deg, var(--icon-orange-a), var(--icon-orange-b)); box-shadow: 0 10px 22px rgba(245,158,11,.3); }
+.mo-confirm__ico .icon { width: 24px; height: 24px; }
+.mo-confirm__ico::after { content: ""; position: absolute; width: 34px; height: 2.5px; border-radius: 2px; background: var(--color-text-inverse); transform: rotate(-45deg); box-shadow: 0 0 0 2px var(--icon-orange-b); }   /* a line through the bell */
+.mo-confirm h2 { font-size: 1.3rem; color: var(--color-primary-ink); }
+.mo-confirm p { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.mo-confirm__list { display: grid; gap: .55rem; padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-md); background: var(--color-wash); }
+.mo-confirm__list li { display: flex; align-items: flex-start; gap: .6rem; font-size: var(--fs-sm); font-weight: 600; line-height: 1.4; color: var(--color-text); }
+.mo-confirm__list .icon { flex-shrink: 0; width: 18px; height: 18px; margin-top: 1px; color: var(--color-primary); }
+.mo-confirm .mo-confirm__fine { font-size: var(--fs-xs); }
+.mo-confirm__actions { display: grid; gap: var(--sp-2); margin-top: var(--sp-1); }
+.mo-confirm__off { min-height: 44px; border-radius: var(--radius-sm); font-size: var(--fs-sm); font-weight: 700; color: var(--color-text-muted); transition: background-color var(--speed) var(--ease), color var(--speed) var(--ease); }
+.mo-confirm__off:hover, .mo-confirm__off:focus-visible { background: var(--color-wash); color: var(--color-primary-ink); }
+@media (min-width: 640px) {
+  .mo-confirm { align-items: center; justify-items: center; padding: var(--sp-5); }
+  .mo-confirm__card { width: 100%; max-width: 420px; border-radius: var(--radius-xl); padding-bottom: var(--sp-5); transform: translateY(16px) scale(.97); opacity: 0; transition: transform .28s var(--ease), opacity .28s var(--ease); }
+  .mo-confirm.is-in .mo-confirm__card { opacity: 1; }
+}
+
 /* ---- App welcome screen (_includes/app-welcome.html; first open of the Android app only) ---- */
 .app-welcome { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; overflow: hidden;
   padding: calc(var(--safe-top) + 24px) 24px calc(var(--safe-bottom) + 24px); color: var(--color-text-inverse);
   background: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.6px) 0 0 / 22px 22px, var(--grad-night);
   opacity: 0; transition: opacity .35s var(--ease); }
 .app-welcome.is-in { opacity: 1; }
+/* leaving: the screen lifts away (a touch larger, fading) while the home page fades up underneath */
+.app-welcome.is-leaving { transform: scale(1.04); transition: opacity .4s var(--ease), transform .45s var(--ease); }
+html.app-entering main, html.app-entering .app-header { animation: page-in .55s cubic-bezier(.2,.8,.2,1) both; }
 .app-welcome[hidden] { display: none; }
 body.has-welcome { overflow: hidden; }
 .app-welcome__glow { position: absolute; width: 520px; height: 520px; left: 50%; top: -180px; margin-left: -260px; border-radius: 50%;
@@ -276,6 +306,21 @@ body.has-welcome { overflow: hidden; }
 .app-welcome__skip[hidden], .app-welcome__allow[hidden], .app-welcome__go[hidden], .app-welcome__auto[hidden], .app-welcome__list[hidden] { display: none; }
 .app-welcome__cap { transform-box: fill-box; transform-origin: 50% 80%; }
 .app-welcome__cap { animation: cap-drop .7s .15s var(--ease) both; }
+
+/* SPLASH POSE → UNFOLD (opened from the app icon; _includes/app-welcome.html + js/push.js).
+   Splash: only the white logo tile, centred, exactly like Android's own splash. Unfold: the logo glides up to its
+   place, the orbit fades in around it, then the words and buttons rise in one after another. */
+.app-welcome__mark { transition: transform .75s cubic-bezier(.65,0,.25,1); }
+.app-welcome.is-splash .app-welcome__orbit, .app-welcome.is-splash .app-welcome__glow { opacity: 0; }
+.app-welcome.is-splash .app-welcome__inner > :not(.app-welcome__mark) { animation: none; opacity: 0; }
+.app-welcome.is-splash .app-welcome__mark, .app-welcome.is-unfolding .app-welcome__mark { animation: none; }
+.app-welcome.is-splash .app-welcome__cap, .app-welcome.is-unfolding .app-welcome__cap { animation: none; }
+.app-welcome__orbit, .app-welcome__glow { transition: opacity .8s .35s var(--ease); }
+.app-welcome.is-unfolding .app-welcome__inner > :nth-child(2) { animation-delay: .52s; }
+.app-welcome.is-unfolding .app-welcome__inner > :nth-child(3) { animation-delay: .58s; }
+.app-welcome.is-unfolding .app-welcome__inner > :nth-child(4) { animation-delay: .64s; }
+.app-welcome.is-unfolding .app-welcome__inner > :nth-child(n+5) { animation-delay: .72s; }
+.app-welcome.is-unfolding .app-welcome__inner > * { animation-duration: .6s; }
 
 /* Every later opening: live rows you can tap, "Start my journey", and a small 5-second auto-open line */
 .app-welcome__live li { padding: 0; }
@@ -324,3 +369,25 @@ html.app-launch .app-welcome, html.app-launch .app-welcome[hidden] { display: gr
   .push-prompt, .app-welcome, .app-welcome__inner > * { transition: none; }
   .push-prompt__ico .icon, .app-welcome__orbit, .app-welcome__cap, .app-welcome__inner > *, .app-welcome__go .icon, .app-welcome__live .is-skeleton { animation: none !important; }
 }
+
+/* ---- Side-scroll hint (js/main.js, any element with data-scroll-hint) ----
+   A fade + a small round arrow on the side that has more to see. --hint-inset moves them out to the screen edge
+   when the row bleeds into the page gutter. */
+.scroll-hint { --hint-inset: 0px; position: relative; min-width: 0; }
+.scroll-hint__btn { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 32px; height: 32px; margin-top: -16px; border-radius: 50%; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-primary); box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: scale(.7); transition: opacity .2s var(--ease), transform .2s var(--ease), visibility .2s; }
+.scroll-hint__btn .icon { width: 16px; height: 16px; stroke-width: 2.8; }
+.scroll-hint__btn--left { left: calc(var(--hint-inset) + 6px); }
+.scroll-hint__btn--right { right: calc(var(--hint-inset) + 6px); }
+.scroll-hint::before, .scroll-hint::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 1; width: 44px; pointer-events: none; opacity: 0; transition: opacity .2s var(--ease); }
+.scroll-hint::before { left: var(--hint-inset); background: linear-gradient(90deg, var(--hint-bg, var(--color-surface)) 25%, transparent); }
+.scroll-hint::after { right: var(--hint-inset); background: linear-gradient(270deg, var(--hint-bg, var(--color-surface)) 25%, transparent); }
+.scroll-hint.can-left::before, .scroll-hint.can-right::after { opacity: 1; }
+.scroll-hint.can-left .scroll-hint__btn--left, .scroll-hint.can-right .scroll-hint__btn--right { opacity: 1; visibility: visible; transform: none; }
+.scroll-hint.can-right .scroll-hint__btn--right .icon { animation: hint-nudge 1.6s ease-in-out 3; }
+@keyframes hint-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+@media (hover: hover) and (pointer: fine) { .scroll-hint__btn:hover { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-inverse); } }
+/* where the hint sits on the page colour instead of a white card */
+.cty-tabs .scroll-hint, .udir-bar .scroll-hint { --hint-bg: var(--color-bg); }
+.scroll-hint:has(> .uni-filter) { --hint-inset: calc(var(--gutter) * -1); --hint-bg: var(--color-wash); }
+@media (min-width: 768px) { .scroll-hint--mobile::before, .scroll-hint--mobile::after, .scroll-hint--mobile .scroll-hint__btn { display: none; } }
+@media (prefers-reduced-motion: reduce) { .scroll-hint__btn .icon { animation: none !important; } }

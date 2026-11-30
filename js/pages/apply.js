@@ -99,17 +99,7 @@
   }
 
   // ---- typing behaviour ----
-  inputs.phone.addEventListener('input', function () {
-    // keep digits only and show them as Mobile Number (the +91 is already printed in the box)
-    var raw = inputs.phone.value, d = raw.replace(/\D/g, '');
-    if (raw.indexOf('+') > -1) {
-      if (d === '' || d === '9' || d === '91') return;                // still typing "+91" — don't fight them
-      d = d.replace(/^91/, '');
-    }
-    d = cleanPhone(d).slice(0, 10);
-    var nice = d.length > 5 ? d.slice(0, 5) + ' ' + d.slice(5) : d;
-    if (nice !== raw) inputs.phone.value = nice;
-  });
+  // the mobile box keeps to 10 digits (Indian numbers, shown as 98765 43210) through MOFields in js/main.js
   Object.keys(inputs).forEach(function (key) {
     inputs[key].addEventListener('input', function () { check(key, false); paintPass(); });
     inputs[key].addEventListener('blur', function () {

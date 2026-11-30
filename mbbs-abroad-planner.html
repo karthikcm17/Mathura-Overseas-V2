@@ -12,7 +12,7 @@ active: planner   # highlighted menu item: home, countries, planner, updates, gu
 <meta property="og:description" content="Check your MBBS abroad eligibility, see starting fees for the full course and compare countries side by side. Free tools with NEET cutoffs and NMC rules explained.">
 <meta property="og:image" content="https://mathuraoverseas.com/assets/images/og/home.jpg">
 {% include head.html %}
-<link rel="stylesheet" href="css/pages/planner.css?v=20261104">
+<link rel="stylesheet" href="css/pages/planner.css?v=20261130">
 <link rel="canonical" href="https://mathuraoverseas.com/mbbs-abroad-planner.html">
 </head>
 <body>
@@ -61,7 +61,7 @@ active: planner   # highlighted menu item: home, countries, planner, updates, gu
               <div class="pl-head"><h2>Check your eligibility</h2><p>Updates as you type.</p></div>
               <p class="pl-handoff" id="eligHandoff" hidden><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Your NEET score came over from the home page &mdash; just add your PCB % and age.</span></p>
               <div class="pl-fields">
-                <div class="field"><label for="inNeetScore">NEET score <span class="field__hint">out of 720</span></label><input type="number" id="inNeetScore" min="0" max="720" placeholder="e.g. 250" inputmode="numeric"></div>
+                <div class="field"><label for="inNeetScore">NEET score <span class="field__hint">out of 720</span></label><input type="text" id="inNeetScore" data-range="1-720" data-range-msg="NEET scores run from 1 to 720." placeholder="e.g. 250" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next"></div>
                 <div class="field"><label for="inNeetYear">NEET year</label><select id="inNeetYear"><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option></select></div>
                 <fieldset class="seg pl-fields__full">
                   <legend class="seg__legend">Category</legend>
@@ -69,8 +69,8 @@ active: planner   # highlighted menu item: home, countries, planner, updates, gu
                   <label class="seg__opt"><input type="radio" name="category" value="obc"><span>OBC</span></label>
                   <label class="seg__opt"><input type="radio" name="category" value="scst"><span>SC / ST</span></label>
                 </fieldset>
-                <div class="field"><label for="inPcb">Class 12 PCB % <span class="field__hint">Phy + Chem + Bio</span></label><input type="number" id="inPcb" min="0" max="100" step="0.1" placeholder="e.g. 62" inputmode="decimal"></div>
-                <div class="field"><label for="inAge">Age <span class="field__hint">on 31 Dec</span></label><input type="number" id="inAge" min="14" max="35" placeholder="e.g. 18" inputmode="numeric"></div>
+                <div class="field"><label for="inPcb">Class 12 PCB % <span class="field__hint">Phy + Chem + Bio</span></label><input type="text" id="inPcb" data-range="1-99" data-range-msg="Enter your PCB % from 1 to 99." placeholder="e.g. 62" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next"></div>
+                <div class="field"><label for="inAge">Age <span class="field__hint">on 31 Dec</span></label><input type="text" id="inAge" data-range="16-25" data-range-msg="Age must be from 16 to 25." placeholder="e.g. 18" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done"></div>
               </div>
             </form>
             <div class="pl-out" aria-live="polite">
@@ -197,7 +197,7 @@ active: planner   # highlighted menu item: home, countries, planner, updates, gu
           <a class="btn btn--ondark btn--block" id="ctaWa" href="#" target="_blank" rel="noopener"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-whatsapp"></use></svg>Get my shortlist on WhatsApp</a>
           <form class="fyu-callback" id="ctaForm" novalidate>
             <label class="sr-only" for="ctaPhone">Mobile number</label>
-            <input type="tel" id="ctaPhone" placeholder="Mobile for a call-back" inputmode="tel" autocomplete="tel">
+            <div class="phone-field phone-field--ondark phone-field--sm"><span class="phone-cc" aria-hidden="true"><i class="phone-cc__flag"></i>+91</span><input type="tel" id="ctaPhone" data-phone placeholder="98765 43210" inputmode="numeric" autocomplete="tel-national"><svg class="icon phone-field__ok" aria-hidden="true"><use href="#i-check"></use></svg></div>
             <button type="submit" class="btn btn--outline-light btn--sm">Call me</button>
           </form>
           <p class="fyu-callback__msg" id="ctaMsg" role="status"></p>
@@ -212,6 +212,6 @@ active: planner   # highlighted menu item: home, countries, planner, updates, gu
 {% include bottom-nav.html %}
 {% include scripts.html %}
 <script src="js/tools.js?v=20261104"></script>
-<script src="js/pages/planner.js?v=20261104"></script>
+<script src="js/pages/planner.js?v=20261130"></script>
 </body>
 </html>

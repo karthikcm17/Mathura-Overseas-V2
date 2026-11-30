@@ -168,6 +168,9 @@
 .bottom-nav__item .icon { width: 20px; height: 20px; transition: transform var(--speed) var(--ease); }
 .bottom-nav__item:active .icon { transform: scale(.88); }
 .bottom-nav__item[aria-current="page"] { color: var(--color-primary); }
+/* tapping the tab you are already on at the top of the page: a small bounce says "you're here" (js/navigation.js) */
+.bottom-nav__item.is-retap .icon { animation: tab-retap .42s var(--ease); }
+@keyframes tab-retap { 0% { transform: scale(1); } 35% { transform: scale(.82) translateY(1px); } 70% { transform: scale(1.12) translateY(-2px); } 100% { transform: none; } }
 .bottom-nav__item[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 50%; width: 28px; height: 3px; margin-left: -14px; border-radius: 0 0 3px 3px; background: var(--color-active); }
 .bottom-nav__item--whatsapp { color: var(--color-whatsapp); }
 

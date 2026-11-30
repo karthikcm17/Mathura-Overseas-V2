@@ -30,7 +30,7 @@
 // the offline helper still works and alerts simply stay off.
 try { importScripts('js/push-config.js'); } catch (e) { self.MO_PUSH_API = ''; }
 
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL_CACHE = 'mo-shell-' + VERSION;   // offline page + shared design files
 const PAGES_CACHE = 'mo-pages';              // pages the visitor has opened
 const ASSETS_CACHE = 'mo-assets';            // css / js / json

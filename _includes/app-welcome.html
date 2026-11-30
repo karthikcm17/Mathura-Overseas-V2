@@ -31,4 +31,10 @@
   </div>
 </div>
 <!-- Chooses the version before the screen is drawn (no flash of the wrong words). js/push.js does the rest. -->
-<script>(function(){var h=document.documentElement,w=document.getElementById('appWelcome');if(!w||!h.classList.contains('app-launch'))return;var first=true;try{first=!localStorage.getItem('mo-welcome')}catch(e){}if(first)return;w.classList.add('is-launch');var r=new Date().getHours();w.querySelector('[data-welcome-hello]').textContent=r<12?'Good morning':r<17?'Good afternoon':'Good evening';w.querySelector('[data-welcome-lead]').textContent='Here\u2019s what\u2019s new today.'})();</script>
+<script>(function(){var h=document.documentElement,w=document.getElementById('appWelcome');if(!w||!h.classList.contains('app-launch'))return;
+/* SPLASH HAND-OFF: Android first shows its own splash (the app icon in the middle of navy). This screen starts in exactly
+   that pose (only the logo, centred), so there is no jump; js/push.js then lets it unfold (logo glides up, text rises in). */
+w.classList.add('is-splash');var m=w.querySelector('.app-welcome__mark');if(m){var b=m.getBoundingClientRect();m.style.transform='translateY('+Math.round(innerHeight/2-(b.top+b.height/2))+'px) scale(1.12)'}
+setTimeout(function(){if(w.classList.contains('is-splash')&&window.MO_unfold)window.MO_unfold()},2600);   /* safety net */
+var first=true;try{first=!localStorage.getItem('mo-welcome')}catch(e){}if(first)return;w.classList.add('is-launch');var r=new Date().getHours();w.querySelector('[data-welcome-hello]').textContent=r<12?'Good morning':r<17?'Good afternoon':'Good evening';w.querySelector('[data-welcome-lead]').textContent='Here\u2019s what\u2019s new today.'})();
+window.MO_unfold=function(){var w=document.getElementById('appWelcome');if(!w||!w.classList.contains('is-splash'))return;var m=w.querySelector('.app-welcome__mark');w.classList.add('is-unfolding');requestAnimationFrame(function(){w.classList.remove('is-splash');if(m)m.style.transform=''})};</script>

@@ -1,4 +1,4 @@
-/* BUILD 20261108-1 */
+/* BUILD 20261130-1 */
 // student-guide.js — turns every <article class="sg-page"> in #sgSource into a page of a 3D page-turn book,
 // sizes the book to the screen (no page scrolling), keeps ONE text size across the whole book, and runs the PDF download gate.
 // This script is loaded first on the page and starts straight away (it does not wait for the shared site scripts).
@@ -207,7 +207,7 @@
     var left = spread && state > 0 ? 2 * state - 1 : right;
     var cur = spread && state > 0 && state < leaves.length ? left + '–' + right : right;
     label.textContent = right === 0 ? 'MBBS Abroad Handbook' : (pages[right].getAttribute('data-title') || '');
-    numEl.textContent = right === 0 ? 'Cover' : cur; numEl.toggleAttribute('data-long', right === 0 || String(cur).length > 2);
+    numEl.textContent = right === 0 ? 'Open' : cur;   // on the cover the dial invites you in (tapping it opens Contents) numEl.toggleAttribute('data-long', right === 0 || String(cur).length > 2);
     ofEl.textContent = right === 0 ? '' : 'of ' + (N - 1);
     ring.style.strokeDashoffset = 100 - (right / (N - 1)) * 100;
     btnPrev.disabled = state === 0; btnNext.disabled = state === maxState();
@@ -375,6 +375,8 @@
     });
   }
   setTimeout(verify, 1200); setTimeout(verify, 3500);
+  // tapping the Guide tab / menu link while already here: back to the cover instead of reloading (js/navigation.js)
+  document.addEventListener('mo:retap', function (e) { e.preventDefault(); if (modal.hidden) go(0); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(verify, 200); });
 
   // ---------- diagnostics: open the page with ?debug at the end of the address to see what this browser reports ----------
@@ -390,7 +392,7 @@
         'app-h ' + document.documentElement.style.getPropertyValue('--app-h'), 'body ' + r(document.body), 'main ' + r(main),
         'stage ' + r(stage), 'book ' + r(book), 'pg ' + (pgs ? pgs.clientHeight + '/' + pgs.scrollHeight : '-'),
         'safe-bottom ' + getComputedStyle(document.documentElement).getPropertyValue('--safe-bottom'),
-        'font ' + (document.fonts && document.fonts.check('16px "Plus Jakarta Sans"')), 'build 20261108-1'].join('\n');
+        'font ' + (document.fonts && document.fonts.check('16px "Plus Jakarta Sans"')), 'build 20261130-1'].join('\n');
       setTimeout(paintDbg, 700);
     })();
   }

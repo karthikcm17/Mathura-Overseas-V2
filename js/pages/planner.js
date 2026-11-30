@@ -50,14 +50,16 @@ document.addEventListener('DOMContentLoaded', function () {
   var form = $('eligForm');
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   function cat() { return form.querySelector('input[name="category"]:checked').value; }
-  function val(id) { var v = $(id).value; return v === '' ? NaN : parseFloat(v); }
+  function val(id) { return MOFields.num($(id)); }   // a whole number inside the box's range, or NaN (js/main.js)
 
   // Hand-off from the home page
   if (params.get('cat') && CATEGORIES[params.get('cat')]) { var c = form.querySelector('input[name="category"][value="' + params.get('cat') + '"]'); if (c) c.checked = true; }
-  if (params.get('score') && !isNaN(parseFloat(params.get('score')))) {
-    $('inNeetScore').value = parseFloat(params.get('score'));
+  if (/^\d{1,3}$/.test(params.get('score') || '') && +params.get('score') >= 1 && +params.get('score') <= 720) {
+    $('inNeetScore').value = +params.get('score');
     $('eligHandoff').hidden = false;
-    if (startTab === 'eligibility') setTimeout(function () { $('inPcb').focus({ preventScroll: true }); }, 400);
+    // computers only: jump to the next box. On phones that would pop the keyboard over the page they just opened.
+    var touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    if (startTab === 'eligibility' && !touch) setTimeout(function () { $('inPcb').focus({ preventScroll: true }); }, 400);
   }
 
   function checkRow(label, v, min, unit, max) {
@@ -107,9 +109,13 @@ document.addEventListener('DOMContentLoaded', function () {
         : (!vals[0] ? '<p class="pl-tip">' + MO.icon('info') + '<span>Have a higher score from an earlier year? Scores from NEET ' + (+latest - NEET_VALID_EXTRA_YEARS) + ' onwards still count &mdash; change the year.</span></p>' : '')) +
       '<div class="pl-lead"><b>' + (eligible ? 'Get your free university shortlist' : 'A counsellor can explain your options &mdash; free') + '</b>' +
         '<a class="btn btn--primary btn--block" href="' + MO.wa(msg) + '" target="_blank" rel="noopener">' + MO.icon('whatsapp', true) + (eligible ? 'Get my shortlist on WhatsApp' : 'Ask on WhatsApp') + '</a>' +
-        '<form class="pl-callback" id="eligLead" novalidate><label class="sr-only" for="eligPhone">Mobile number</label><input type="tel" id="eligPhone" placeholder="Mobile for a call-back" inputmode="tel" autocomplete="tel"><button type="submit" class="btn btn--outline btn--sm">Call me</button></form>' +
+        '<form class="pl-callback" id="eligLead" novalidate><label class="sr-only" for="eligPhone">Mobile number</label>' +
+          '<div class="phone-field phone-field--sm"><span class="phone-cc" aria-hidden="true"><i class="phone-cc__flag"></i>+91</span><input type="tel" id="eligPhone" data-phone placeholder="98765 43210"><svg class="icon phone-field__ok" aria-hidden="true"><use href="#i-check"></use></svg></div>' +
+          '<button type="submit" class="btn btn--outline btn--sm">Call me</button></form>' +
         '<p class="pl-callback__msg" id="eligMsg" role="status"></p></div>';
+    MOFields.init(after);
     $('eligPhone').value = keep.phone;
+    $('eligPhone').dispatchEvent(new Event('input'));
     after.hidden = false;
     all('[data-tab]', after).forEach(function (b) { b.addEventListener('click', function () { selectTab(b.dataset.tab, true); }); });
     $('eligLead').addEventListener('submit', function (ev) {

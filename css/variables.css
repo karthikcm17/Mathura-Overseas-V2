@@ -1,6 +1,6 @@
 /* ==========================================================================
    variables.css — the ONLY file with literal colors / sizes. Re-theme here.
-   Rule: navy + blue gradients are the brand. Teal = active nav item only.
+   Rule: navy + blue gradients are the brand. Teal = active nav item + guiding status in tools.
    The extra hues (--icon-*) are for icon badges ONLY — nowhere else.
    ========================================================================== */
 :root {
@@ -16,7 +16,15 @@
   --color-wash:           #EEF2FC;
   --color-wash-deep:      #E1E9FA;
   --color-night:          #0C1D4E;
-  --color-active:         #14B8A6;   /* active nav item only */
+  --color-active:         #14B8A6;   /* active nav item */
+  /* Teal status: tool results that guide the visitor (eligibility gap, valid number tick).
+     Calm on purpose: a student short of the cutoff should feel guided, not rejected. */
+  --color-status:         #0E9F92;
+  --color-status-ink:     #0A7A70;   /* teal text on white (passes contrast) */
+  --color-status-wash:    #E4F6F3;
+
+  /* India flag: the +91 chip in mobile number fields only */
+  --flag-saffron: #FF9933; --flag-white: #FFFFFF; --flag-green: #138808; --flag-chakra: #000080;
 
   /* Neutrals */
   --color-bg:             #F8F7F3;
