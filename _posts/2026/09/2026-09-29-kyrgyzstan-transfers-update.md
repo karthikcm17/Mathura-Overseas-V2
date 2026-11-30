@@ -2,8 +2,6 @@
 title: "Kyrgyzstan accreditation: an update on student transfers and the Embassy’s advice"
 description: "After 13 universities failed state accreditation, students are being moved to accredited institutions. Where things stand in September 2026, and what new applicants should avoid."
 category: "NMC rules"
-image: assets/images/blog/2026/kyrgyzstan-transfers-update.jpg
-image_alt: "A mountain valley near Bishkek with grazing horses"
 country: kyrgyzstan
 university: "Kyrgyz State Medical Academy (KSMA)"
 ---

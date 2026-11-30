@@ -2,8 +2,8 @@
 title: "Kazakhstan moves to a seven-year medical course from 2026"
 description: "From the 2026 intake, Kazakhstan’s medical degree becomes six years at university plus a year as an intern-doctor. Who is affected, and what it costs in time."
 category: "Country guides"
-image: assets/images/blog/2026/kazakhstan-mbbs-seven-years.jpg
-image_alt: "The Almaty skyline with mountains in the background"
+cover_stat: "7 years"
+cover_stat_label: "Kazakhstan's medical course from 2026"
 country: kazakhstan
 ---
 Kazakhstan has announced a major change to how it trains doctors. If you are considering MBBS there in 2026, this is the first thing to understand.

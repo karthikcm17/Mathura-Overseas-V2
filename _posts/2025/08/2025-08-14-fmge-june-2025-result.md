@@ -2,8 +2,8 @@
 title: "FMGE June 2025 result: pass rate drops to 18.6%"
 description: "NBEMS declared the FMGE June 2025 result on 13 August. Fewer than one in five candidates qualified. What changed, and what students should learn from it."
 category: "NMC rules"
-image: assets/images/blog/2025/fmge-june-2025-result.jpg
-image_alt: "A stack of medical reference books with a stethoscope and a table lamp at night"
+cover_stat: "18.6%"
+cover_stat_label: "passed FMGE June 2025"
 ---
 The Foreign Medical Graduate Examination for the June 2025 session was held on **26 July 2025**. The National Board of Examinations in Medical Sciences declared the result on **13 August**, and the numbers were sobering.
 

@@ -2,8 +2,8 @@
 title: "FMGE December 2024 result: what a 29% pass rate really tells us"
 description: "NBEMS declared the FMGE December 2024 result on 19 January 2025. Around 13,000 candidates qualified. Here is how to read the number without panic."
 category: "NMC rules"
-image: assets/images/blog/2025/fmge-december-2024-result.jpg
-image_alt: "Rows of empty wooden desks in a sunlit examination hall"
+cover_stat: "29%"
+cover_stat_label: "passed FMGE December 2024"
 ---
 For Indian doctors who trained abroad, the Foreign Medical Graduate Examination is the gate back home. The results of the December 2024 session, held on **12 January 2025**, were declared by the National Board of Examinations in Medical Sciences on **19 January**.
 

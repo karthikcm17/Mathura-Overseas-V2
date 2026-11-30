@@ -2,8 +2,6 @@
 title: "NMC draft keeps FMGE for foreign medical graduates until NExT arrives"
 description: "A draft NMC amendment published in August 2026 retains FMGE as the qualifying exam for foreign medical graduates until NExT comes into force. What it means for you."
 category: "NMC rules"
-image: assets/images/blog/2026/fmge-stays-until-next.jpg
-image_alt: "A stack of medical textbooks with a stethoscope on top"
 ---
 Families often ask whether their child will take FMGE or NExT after studying abroad. A draft amendment from the National Medical Commission in **August 2026** answers the question for now.
 

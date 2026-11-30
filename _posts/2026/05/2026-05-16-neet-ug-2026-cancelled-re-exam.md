@@ -2,8 +2,6 @@
 title: "NEET UG 2026 cancelled, re-exam on 21 June: what MBBS aspirants should do"
 description: "NTA cancelled the 3 May NEET UG exam over alleged irregularities and set a re-exam for 21 June. No fresh registration is needed. What it means for your plans."
 category: "NEET & admissions"
-image: assets/images/blog/2026/neet-ug-2026-cancelled-re-exam.jpg
-image_alt: "An empty examination hall with rows of desks"
 ---
 This has been a difficult week for more than 22 lakh NEET UG candidates. Here is what has happened and what to do next.
 

@@ -2,8 +2,6 @@
 title: "Georgia’s accreditation body confirms the MD structure and graduates’ rights"
 description: "On 14 October 2026 Georgia’s accreditation body NCEQE responded on the MD: at least six years, a full internship year, English throughout and equal rights for foreign graduates."
 category: "NMC rules"
-image: assets/images/blog/2026/georgia-nceqe-md-structure.jpg
-image_alt: "Tbilisi’s Peace Bridge lit up at night"
 country: georgia
 university: "Petre Shotadze Tbilisi Medical Academy (TMA)"
 ---

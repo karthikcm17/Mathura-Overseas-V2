@@ -2,8 +2,6 @@
 title: "Timor-Leste’s UCT earns A-grade accreditation: what it means for Indian students"
 description: "Universidade Católica Timorense received A-grade accreditation from Timor-Leste’s national agency in March 2025. Why it matters for a young MBBS programme."
 category: "Country guides"
-image: assets/images/blog/2025/uct-timor-leste-a-grade-accreditation.jpg
-image_alt: "Turquoise water and white sand along the Dili coastline under a wide blue sky"
 country: timor-leste
 university: "Universidade Católica Timorense (UCT)"
 ---

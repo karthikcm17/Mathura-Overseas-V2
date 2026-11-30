@@ -2,8 +2,6 @@
 title: "Philippines House endorses its MD as NMC-compliant for Indian students"
 description: "On 11 March 2026 the Philippine House of Representatives adopted Resolution No. 73, endorsing the MD from CHED-recognised schools as compliant with NMC rules."
 category: "NMC rules"
-image: assets/images/blog/2026/philippines-resolution-73-md-nmc.jpg
-image_alt: "Palm-lined coast of Cebu at sunset"
 country: philippines
 ---
 The Philippines has a large community of Indian medical students, and the question of whether its MD fully meets India’s NMC rules has come up often. March 2026 brought an important step.

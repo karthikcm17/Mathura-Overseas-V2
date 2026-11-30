@@ -2,8 +2,6 @@
 title: "MBBS in Bangladesh: the course that feels closest to studying in India"
 description: "Five years of study and a year of internship at the same college, patients like India’s, and a short journey home. What makes Bangladesh distinctive."
 category: "Country guides"
-image: assets/images/blog/2025/mbbs-in-bangladesh-closest-to-india.jpg
-image_alt: "A tree-lined college campus in Dhaka after the rain, with a red-brick building"
 country: bangladesh
 ---
 Ask Indian doctors who trained in Bangladesh what they valued most, and many will give the same answer: it felt like home. The structure of the course, the diseases on the wards and even the rhythm of college life are closer to India than almost anywhere else.

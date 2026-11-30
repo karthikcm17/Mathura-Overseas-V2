@@ -2,8 +2,6 @@
 title: "MBBS abroad in 2026: the year’s changes in one place"
 description: "From the re-NEET to new rules in Kazakhstan, Kyrgyzstan, Georgia and the Philippines, 2026 changed MBBS abroad. A country-by-country summary for 2027 planners."
 category: "Country guides"
-image: assets/images/blog/2026/mbbs-abroad-2026-year-review.jpg
-image_alt: "A world map with a compass and passport on a wooden table"
 ---
 2026 was one of the busiest years for MBBS abroad in a long time. If you are planning for 2027, here is everything that changed, in one place.
 

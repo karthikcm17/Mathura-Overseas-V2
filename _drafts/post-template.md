@@ -8,8 +8,11 @@
 title: "Your headline — what a student would type into Google"   # about 60 characters
 description: "One or two sentences saying what the reader will learn. Shown under the title and in Google."   # 140–160 characters
 category: "Country guides"      # ONE of: Country guides · Fees & budget · NEET & admissions · NMC rules · Student life
-image: assets/images/blog/2026/keywords-people-search.jpg   # 1200 x 630 px JPG, under 200 KB
-image_alt: "Describe the photo in a few words"
+# cover_stat: "23.9%"           # OPTIONAL. A big number on the generated cover. Only a number written in the article.
+# cover_stat_label: "passed FMGE December 2025"   # OPTIONAL. The line under that number.
+# cover_title: "Shorter headline"   # OPTIONAL. Only if the title is too long for the cover.
+# image: assets/images/blog/2026/keywords-people-search.jpg   # OPTIONAL real photo, 1200 x 630 px, under 150 KB. Replaces the cover.
+# image_alt: "Describe the photo in a few words"              # needed only with image:
 country: georgia                # OPTIONAL. A slug from _data/countries.yml. Links the post ↔ that country page.
 # university: "UV Gullas College of Medicine"   # OPTIONAL. Exactly as "name:" in _data/universities.yml. Links the post ↔ that university page.
 # updated: 2027-01-10           # OPTIONAL. Add when you revise the facts.

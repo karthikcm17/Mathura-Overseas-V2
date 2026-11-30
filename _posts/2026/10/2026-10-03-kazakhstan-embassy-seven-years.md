@@ -2,8 +2,6 @@
 title: "Kazakhstan: Indian Embassy tells students to plan for seven years"
 description: "On 1 October 2026 the Embassy of India in Astana advised students and parents to plan MBBS in Kazakhstan as a seven-year course. What it means for 2026–27 applicants."
 category: "Country guides"
-image: assets/images/blog/2026/kazakhstan-embassy-seven-years.jpg
-image_alt: "Bayterek tower in Astana against a winter sky"
 country: kazakhstan
 ---
 In May, Kazakhstan announced that medical training would move to six years at university plus one year of internship for students entering from 2026. On **1 October 2026**, the Embassy of India in Astana issued an advisory for Indian students.

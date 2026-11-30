@@ -2,8 +2,6 @@
 title: "Philippine MD and NMC: what the Indian Embassy’s 17 June advisory says"
 description: "The Embassy of India in Manila issued an advisory on 17 June 2026 explaining the conditions an MD from the Philippines must meet for Indian students."
 category: "NMC rules"
-image: assets/images/blog/2026/philippines-md-embassy-advisory.jpg
-image_alt: "Mactan Channel bridge in Cebu at golden hour"
 country: philippines
 university: "UV Gullas College of Medicine"
 ---

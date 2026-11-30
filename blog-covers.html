@@ -1,0 +1,71 @@
+---
+# ============ COVER MAKER (blog-covers.html) — a private tool page, not linked anywhere on the site.
+# Open  mathuraoverseas.com/blog-covers.html  (or localhost:4000/blog-covers.html) after publishing a post.
+# Every post's generated cover is shown at full size (1200 x 630 px). "Download JPG" saves it; put the file in
+#   assets/images/blog/covers/   with the post's name (the button already names it correctly), commit, and that
+# picture becomes the post's WhatsApp / Google preview and the picture you send in the push notification.
+# noindex keeps it out of Google; sitemap: false keeps it out of sitemap.xml.
+# Styles: css/pages/blog.css (section F) · Script: js/blog-cover.js + the short script at the bottom
+active: blog
+noindex: true
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blog cover maker | Mathura Overseas</title>
+<meta name="description" content="Internal tool: download the share picture of each blog post.">
+{% include head.html %}
+<link rel="stylesheet" href="css/pages/blog.css">
+</head>
+<body>
+
+{% include icons.html %}
+{% include header.html %}
+
+<main id="main" class="maker">
+  <div class="container">
+    <header class="maker__head">
+      <h1>Blog cover maker</h1>
+      <p>Each post's share picture, 1200 &times; 630 px. Download it, save it in <code>assets/images/blog/covers/</code> without renaming, and commit. A post with its own photo (<code>image:</code>) uses the photo instead.</p>
+      <button type="button" class="btn btn--primary" id="makerAll">Download all</button>
+    </header>
+
+    <ol class="maker__list">
+{%- for p in site.posts %}
+{%- assign mslug = p.url | remove_first: "/" | remove: ".html" %}
+{%- assign mpath = "/assets/images/blog/covers/" | append: mslug | append: ".jpg" %}
+{%- assign mfile = site.static_files | where: "path", mpath | first %}
+      <li class="maker__item">
+        {%- assign mc = nil -%}{%- if p.country -%}{%- assign mc = site.data.countries | where: "slug", p.country | first -%}{%- endif %}
+        <canvas class="maker__canvas" width="1200" height="630" data-title="{{ p.cover_title | default: p.title | escape }}" data-cat="{{ p.category | escape }}" data-cat-key="{{ p.category | slugify }}"{% if mc %} data-country="{{ mc.name | escape }}"{% endif %}{% if p.cover_stat %} data-stat="{{ p.cover_stat | escape }}" data-stat-label="{{ p.cover_stat_label | escape }}"{% endif %} data-date="{{ p.date | date: '%b %Y' }}" aria-label="{{ p.title | escape }}" role="img"></canvas>
+        <div class="maker__row">
+          <span class="maker__name">{{ mslug }}.jpg{% if p.image %} <em>has its own photo</em>{% elsif mfile %} <em>saved</em>{% endif %}</span>
+          <button type="button" class="btn btn--outline btn--sm" data-save="{{ mslug }}.jpg">Download JPG</button>
+        </div>
+      </li>
+{%- endfor %}
+    </ol>
+  </div>
+</main>
+
+<script src="js/blog-cover.js"></script>
+<script>
+  // Draw every cover at exactly 1200 x 630 (after the site font loads), then save on click as a JPG (about 60–110 KB).
+  (function () {
+    var cs = document.querySelectorAll('.maker__canvas');
+    var draw = function () { cs.forEach(function (c) { window.MathuraCover.paint(c, true); }); };
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('800 40px "Plus Jakarta Sans"'), document.fonts.load('700 24px "Plus Jakarta Sans"')]).then(draw, draw); else draw();
+    function save(btn) {
+      var c = btn.closest('.maker__item').querySelector('canvas'), a = document.createElement('a');
+      a.download = btn.getAttribute('data-save'); a.href = c.toDataURL('image/jpeg', 0.86); a.click();
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-save]'); if (b) save(b);
+      if (e.target.closest('#makerAll')) document.querySelectorAll('[data-save]').forEach(function (x, i) { setTimeout(function () { save(x); }, i * 250); });
+    });
+  })();
+</script>
+</body>
+</html>

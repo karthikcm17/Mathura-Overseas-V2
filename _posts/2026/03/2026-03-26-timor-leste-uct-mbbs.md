@@ -2,8 +2,6 @@
 title: "MBBS in Timor-Leste: a closer look at Universidade Católica Timorense"
 description: "A newer destination with an Indian-style MBBS: what UCT in Dili offers, how it meets NMC’s rules on paper, and what a young programme still has to prove."
 category: "Country guides"
-image: assets/images/blog/2026/timor-leste-uct-mbbs.jpg
-image_alt: "Cristo Rei statue overlooking the bay at Dili"
 country: timor-leste
 university: "Universidade Católica Timorense (UCT)"
 ---

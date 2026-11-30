@@ -2,8 +2,6 @@
 title: "Indian students in the Philippines raise concerns about course length"
 description: "In late September 2025, a group of Indian medical students in the Philippines wrote to India’s Health Ministry and NMC about the MD course. A balanced look."
 category: "NMC rules"
-image: assets/images/blog/2025/philippines-students-raise-md-concerns.jpg
-image_alt: "Students’ notebooks and a laptop on a library table near a window in Manila"
 country: philippines
 ---
 In May 2025, the Philippines’ Commission on Higher Education told the Indian Embassy that its MD complies with India’s rules. At the end of September, a group of Indian students studying in the Philippines raised concerns of their own.

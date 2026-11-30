@@ -2,8 +2,6 @@
 title: "The MBBS-abroad document folder: what to prepare before the result"
 description: "Most admission delays come from missing documents, not from universities. Here is the folder every family should build while the student prepares for NEET."
 category: "Student life"
-image: assets/images/blog/2025/documents-for-mbbs-abroad-checklist.jpg
-image_alt: "An organised document folder with labelled dividers, a passport and a pen on a white table"
 ---
 When the NEET result arrives, things move quickly. Universities send offers, deadlines appear, and visa appointments fill up. The families who move calmly through this stage are almost always the ones who prepared their documents months earlier. March is the perfect time to start.
 

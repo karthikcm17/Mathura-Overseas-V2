@@ -2,8 +2,6 @@
 title: "FMGE December 2025 session: exam on 17 January, registration from 14 November"
 description: "NBEMS has announced that the December 2025 FMGE session will be held on 17 January 2026, with registration from 14 November. Dates and a preparation plan."
 category: "NMC rules"
-image: assets/images/blog/2025/fmge-december-2025-session-dates.jpg
-image_alt: "A study wall with sticky notes, a printed timetable and a desk lamp"
 ---
 The National Board of Examinations in Medical Sciences has announced the schedule for the **December 2025** session of the Foreign Medical Graduate Examination.
 

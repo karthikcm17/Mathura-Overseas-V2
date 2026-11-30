@@ -2,8 +2,6 @@
 title: "MCC counselling 2026 has begun: how to run your India and abroad plans together"
 description: "MCC Round 1 registration opened on 5 August, about two months later than usual. How to keep your Indian counselling options open while preparing an MBBS abroad plan."
 category: "NEET & admissions"
-image: assets/images/blog/2026/mcc-counselling-2026-mbbs-abroad-plan.jpg
-image_alt: "A dining table with admission documents, a laptop and a cup of tea"
 ---
 The Medical Counselling Committee (MCC) released the Round 1 schedule for NEET UG 2026 on 1 August, and **Round 1 registration opened on 5 August**. Because NEET UG was re-conducted this year, the whole results-to-counselling timeline is running roughly two months later than in a normal year.
 

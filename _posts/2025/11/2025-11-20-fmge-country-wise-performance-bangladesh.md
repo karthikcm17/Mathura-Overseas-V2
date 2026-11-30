@@ -2,8 +2,6 @@
 title: "What country-wise FMGE results tell families, and what they do not"
 description: "Recent country-wise FMGE data shows Bangladesh with one of the strongest pass rates among major destinations. How to use these figures wisely."
 category: "Country guides"
-image: assets/images/blog/2025/fmge-country-wise-performance-bangladesh.jpg
-image_alt: "A wooden desk with printed charts, a pencil and a calculator"
 country: bangladesh
 ---
 When families compare MBBS destinations, one of the first numbers they ask about is the FMGE pass rate. The National Board of Examinations publishes results broken down by the country where candidates studied, and the figures are genuinely useful, as long as they are read carefully.

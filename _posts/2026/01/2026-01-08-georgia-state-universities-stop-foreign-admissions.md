@@ -2,8 +2,6 @@
 title: "Georgia closes state universities to new foreign students: what it means for MBBS"
 description: "From the 2026–27 academic year, Georgia’s state universities stop admitting new foreign students. Here is what changes for Indian MBBS aspirants, and what does not."
 category: "Country guides"
-image: assets/images/blog/2026/georgia-state-universities-stop-foreign-admissions.jpg
-image_alt: "Old Tbilisi rooftops and the Kura river at dusk"
 country: georgia
 ---
 Georgia has been one of the fastest-growing MBBS destinations for Indian students. In early December 2025, the country announced a change that every family planning a 2026 admission needs to understand.

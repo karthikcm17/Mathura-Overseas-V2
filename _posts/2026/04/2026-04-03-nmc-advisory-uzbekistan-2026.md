@@ -2,8 +2,6 @@
 title: "NMC advisory on MBBS in Uzbekistan: what the April 2026 alert says"
 description: "On 1 April 2026 NMC issued an alert note on admissions to medical universities in Uzbekistan. Here is what it raises and the checks it asks students to make."
 category: "NMC rules"
-image: assets/images/blog/2026/nmc-advisory-uzbekistan-2026.jpg
-image_alt: "The Registan in Samarkand under a clear blue sky"
 country: uzbekistan
 ---
 Uzbekistan has become a popular MBBS destination for Indian students. On **1 April 2026**, NMC’s Under-Graduate Medical Education Board issued an **alert note** for Indian students seeking admission to medical universities there.

@@ -2,8 +2,6 @@
 title: "Timor-Leste joins ASEAN: a quiet milestone for a new MBBS destination"
 description: "On 26 October 2025, Timor-Leste became the 11th member of ASEAN. Why the country’s growing regional ties are relevant to Indian families considering UCT."
 category: "Country guides"
-image: assets/images/blog/2025/timor-leste-joins-asean.jpg
-image_alt: "Fishing boats pulled up on a quiet beach near Dili at sunset"
 country: timor-leste
 ---
 On **26 October 2025**, at the ASEAN Summit in Kuala Lumpur, **Timor-Leste became the 11th member** of the Association of Southeast Asian Nations. It was the bloc’s first expansion in more than two decades, and the end of a long campaign by Asia’s youngest nation.

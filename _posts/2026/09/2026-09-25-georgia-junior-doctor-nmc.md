@@ -2,8 +2,6 @@
 title: "Georgia’s junior doctor status: NMC’s position explained"
 description: "On 24 September 2026 NMC said Georgia’s junior doctor status meets its licence rule only if it legally allows practice at the required level. What families should ask."
 category: "NMC rules"
-image: assets/images/blog/2026/georgia-junior-doctor-nmc.jpg
-image_alt: "Narikala fortress above Tbilisi in autumn light"
 country: georgia
 ---
 Georgia’s medical degree is under one more spotlight this year, this time about the licence graduates receive. Here is the issue, in plain words.

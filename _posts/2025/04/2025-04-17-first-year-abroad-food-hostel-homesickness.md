@@ -2,8 +2,6 @@
 title: "Hostel, food and homesickness: what nobody tells you about the first year abroad"
 description: "The first semester abroad is as much about adjusting to a new life as it is about anatomy. Practical advice for students and parents, from people who have seen it many times."
 category: "Student life"
-image: assets/images/blog/2025/first-year-abroad-food-hostel-homesickness.jpg
-image_alt: "A small hostel room with a study desk, a steel lunch box and a window showing snow outside"
 ---
 Medical students abroad rarely struggle because of the syllabus in their first year. They struggle because everything else is new at once: the food, the weather, the language on the street, and being far from family for the first time. A little preparation goes a long way.
 

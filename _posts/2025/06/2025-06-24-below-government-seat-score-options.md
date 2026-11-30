@@ -2,8 +2,6 @@
 title: "Not quite a government-seat score? A calm way to think about MBBS abroad"
 description: "Every June, thousands of families face the same decision. Here is a clear-headed way to weigh another attempt, private colleges in India and MBBS abroad."
 category: "NEET & admissions"
-image: assets/images/blog/2025/below-government-seat-score-options.jpg
-image_alt: "A crossroads on a quiet country road under a soft evening sky"
 ---
 Every June, thousands of families find themselves in the same place. The NEET score is good, often very good, but not quite enough for a government medical seat. The choices that follow can feel overwhelming. They become much clearer when you look at them side by side.
 

@@ -2,8 +2,6 @@
 title: "NMC warns against unauthorised colleges and offshore medical programmes"
 description: "An NMC advisory of 19 May 2025 cautions families against unapproved colleges and offshore programmes, and restates the rules for studying medicine abroad."
 category: "NMC rules"
-image: assets/images/blog/2025/nmc-advisory-unauthorised-colleges-offshore.jpg
-image_alt: "A magnifying glass resting on a printed document beside a cup of tea"
 ---
 On **19 May 2025**, the National Medical Commission issued an advisory that every family considering medical education, in India or abroad, should read. Its message is simple: check before you trust.
 

@@ -410,7 +410,7 @@ active: home   # highlighted menu item: home, countries, planner, updates, guide
       <div class="home-blog__row" data-stagger>
 {%- for p in site.posts limit: 3 %}
         <a class="card card--link home-blog__card reveal" href="{{ p.url | remove_first: '/' }}">
-          <span class="img-slot home-blog__img" data-spec="1200×630"><img src="{{ p.image | default: 'assets/images/og/home.jpg' }}" width="1200" height="630" alt="" loading="lazy"></span>
+          {% include blog-cover.html post=p class="home-blog__img" %}
           <span class="home-blog__body">
             <span class="home-blog__meta">{% if p.category %}<span class="home-blog__cat">{{ p.category }}</span>{% endif %}<time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time></span>
             <span class="home-blog__title">{{ p.title }}</span>
@@ -451,5 +451,6 @@ active: home   # highlighted menu item: home, countries, planner, updates, guide
 {% include scripts.html %}
 <script src="js/tools.js"></script>
 <script src="js/pages/home.js"></script>
+<script src="js/blog-cover.js"></script>
 </body>
 </html>

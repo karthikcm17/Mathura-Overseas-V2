@@ -2,8 +2,6 @@
 title: "CHED confirms the Philippine MD meets India’s rules: what the May 2025 letter says"
 description: "In a letter dated 8 May 2025, the Philippines’ Commission on Higher Education told the Indian Embassy that its MD meets India’s FMGL requirements. What it means."
 category: "NMC rules"
-image: assets/images/blog/2025/ched-letter-philippines-md-fmgl.jpg
-image_alt: "A modern university building in Cebu with palm trees and a clear blue sky"
 country: philippines
 university: "UV Gullas College of Medicine"
 ---

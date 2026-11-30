@@ -2,8 +2,6 @@
 title: "NExT has been deferred: what it means for students studying abroad"
 description: "In late October 2025, it was reported that NMC has deferred the National Exit Test by three to four years, with mock tests first. What this means for FMGE."
 category: "NMC rules"
-image: assets/images/blog/2025/next-exam-deferred-what-it-means.jpg
-image_alt: "An hourglass on a desk beside an open medical textbook"
 ---
 Few topics cause as much confusion among medical students as the National Exit Test. In late October 2025, there was a significant update.
 

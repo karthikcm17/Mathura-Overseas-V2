@@ -2,8 +2,6 @@
 title: "Bangladesh unrest: an update for Indian medical students and their families"
 description: "Fresh unrest in Bangladesh in December 2025 led to visa suspensions on both sides. What we know about student safety, and what families should do now."
 category: "Student life"
-image: assets/images/blog/2025/bangladesh-unrest-indian-medical-students.jpg
-image_alt: "A calm hostel courtyard at dusk with lights coming on in the windows"
 country: bangladesh
 ---
 December 2025 has been an anxious month for families with children studying medicine in Bangladesh. Here is a calm summary of what has happened and what families can do.

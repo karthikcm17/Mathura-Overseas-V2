@@ -2,8 +2,6 @@
 title: "FMGE June 2026: registration opens, exam on 28 June"
 description: "NBEMS released the FMGE June 2026 bulletin on 21 April. Applications close on 11 May and the exam is on 28 June. Key dates and preparation tips."
 category: "NMC rules"
-image: assets/images/blog/2026/fmge-june-2026-registration.jpg
-image_alt: "A tidy study table with notes, a laptop and a cup of tea"
 ---
 The National Board of Examinations in Medical Sciences (NBEMS) has released the information bulletin for the **FMGE June 2026** session.
 

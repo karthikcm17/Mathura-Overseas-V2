@@ -2,8 +2,8 @@
 title: "Re-NEET 2026 result: 11.21 lakh qualify. What your score means for MBBS abroad"
 description: "NTA declared the Re-NEET UG 2026 result on 16 July. 11.21 lakh candidates qualified. How the marks-to-rank picture changed, and how to plan India and abroad together."
 category: "NEET & admissions"
-image: assets/images/blog/2026/re-neet-2026-result-mbbs-abroad.jpg
-image_alt: "A printed scorecard beside a laptop on a study desk"
+cover_stat: "11.21 lakh"
+cover_stat_label: "qualified Re-NEET 2026"
 ---
 The NEET UG 2026 re-examination was held on 21 June. The National Testing Agency (NTA) declared the result on **16 July 2026**, the same day it published the final answer key.
 

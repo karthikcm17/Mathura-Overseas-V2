@@ -2,8 +2,6 @@
 title: "Five, five and a half or six years? Understanding MBBS course lengths abroad"
 description: "MBBS abroad comes in different shapes depending on the country. Here is how course lengths compare, and how each one fits India’s 54-month rule."
 category: "Country guides"
-image: assets/images/blog/2025/course-length-5-55-or-6-years.jpg
-image_alt: "A row of different-sized hourglasses on a shelf in warm light"
 ---
 One of the first things families notice when comparing countries is that the course lengths do not match. Some degrees take five years plus an internship, some five and a half, and many take six. The differences are not arbitrary, and understanding them helps you compare fairly.
 

@@ -41,6 +41,7 @@
 .icon-badge--orange { --a: var(--icon-orange-a); --b: var(--icon-orange-b); }
 .icon-badge--purple { --a: var(--icon-purple-a); --b: var(--icon-purple-b); }
 .icon-badge--pink   { --a: var(--icon-pink-a);   --b: var(--icon-pink-b); }
+.icon-badge--fuchsia { --a: var(--icon-fuchsia-a); --b: var(--icon-fuchsia-b); }
 .icon-badge--navy   { --a: var(--icon-navy-a);   --b: var(--icon-navy-b); }
 
 /* ---- Cards ---- */
@@ -462,3 +463,16 @@ html.app-launch .app-welcome, html.app-launch .app-welcome[hidden] { display: gr
   .related-reads__list a:hover .related-reads__title { color: var(--color-blue); }
   .related-reads__list a:hover .related-reads__go { transform: translateX(3px); }
 }
+
+/* ==========================================================================
+   BLOG COVER (_includes/blog-cover.html) — on blog.html, every post and the home page.
+   Holds either the post's photo or the GENERATED COVER, drawn by js/blog-cover.js on a <canvas>.
+   Until the drawing is ready the box already shows the brand gradient, so nothing jumps or flashes white.
+   ========================================================================== */
+.cover { position: relative; display: block; overflow: hidden; aspect-ratio: 1200 / 630; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--color-night), var(--color-primary) 62%, var(--color-blue)); }
+.cover > img, .cover > canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cover > canvas { opacity: 0; transition: opacity .35s var(--ease); }
+.cover > canvas.is-drawn { opacity: 1; }
+.cover > img { transition: transform .5s var(--ease); }
+@media (hover: hover) { a:hover > .cover > img, a:hover .cover > img { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .cover > canvas, .cover > img { transition: none; } }

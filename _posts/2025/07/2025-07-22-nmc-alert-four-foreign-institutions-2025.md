@@ -2,8 +2,6 @@
 title: "NMC names four foreign institutions students should avoid"
 description: "An NMC alert of 21 July 2025 advises Indian students not to take admission at three institutions in Belize and one branch campus in Uzbekistan."
 category: "NMC rules"
-image: assets/images/blog/2025/nmc-alert-four-foreign-institutions-2025.jpg
-image_alt: "A desk with an open atlas showing Central America and a pair of glasses"
 country: caribbean
 ---
 On **21 July 2025**, the National Medical Commission went a step further than its usual general advisories and named specific institutions that Indian students should not join.

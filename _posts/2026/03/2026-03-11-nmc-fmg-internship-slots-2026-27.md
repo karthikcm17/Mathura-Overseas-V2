@@ -2,8 +2,8 @@
 title: "NMC opens 43,250 internship slots for foreign medical graduates in 2026–27"
 description: "An NMC circular of 10 March 2026 sets out 43,250 internship slots for foreign medical graduates across Indian medical colleges. How the slots are shared, and where."
 category: "NMC rules"
-image: assets/images/blog/2026/nmc-fmg-internship-slots-2026-27.jpg
-image_alt: "A hospital corridor with soft morning light"
+cover_stat: "43,250"
+cover_stat_label: "internship slots for foreign graduates, 2026–27"
 ---
 After clearing FMGE, a foreign medical graduate must complete a 12-month Compulsory Rotating Medical Internship (CRMI) in India before registering to practise. Finding an internship seat has been a real worry for many graduates. A new NMC circular brings clarity for 2026–27.
 

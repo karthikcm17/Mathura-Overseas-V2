@@ -2,8 +2,6 @@
 title: "MBBS in Russia: the English-medium question you must ask before you pay"
 description: "Russian universities are well known in India, but NMC requires English for the whole course. Here is how to check that your six years really are in English."
 category: "Country guides"
-image: assets/images/blog/2026/mbbs-in-russia-english-medium-check.jpg
-image_alt: "Kazan Kremlin by the Volga river in summer"
 country: russia
 ---
 Russia has trained Indian doctors for decades, and its state medical universities are long-established. Yet the most common problem Indian students face in Russia has nothing to do with the quality of the university. It is the **language of the course**.

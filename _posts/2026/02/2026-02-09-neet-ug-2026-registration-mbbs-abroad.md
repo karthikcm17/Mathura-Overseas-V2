@@ -2,8 +2,6 @@
 title: "NEET UG 2026 registration is open: why MBBS abroad aspirants must apply too"
 description: "NTA opened NEET UG 2026 registration on 8 February, with the exam on 3 May. If you are planning MBBS abroad, qualifying NEET is compulsory, not optional."
 category: "NEET & admissions"
-image: assets/images/blog/2026/neet-ug-2026-registration-mbbs-abroad.jpg
-image_alt: "A student desk with exam books, pens and a wall calendar"
 ---
 The National Testing Agency (NTA) released the NEET UG 2026 notification on **8 February 2026** and opened online registration the same day at the official NEET website.
 

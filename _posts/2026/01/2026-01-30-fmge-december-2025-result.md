@@ -2,8 +2,8 @@
 title: "FMGE December 2025 result: 23.9% pass, and what it tells future students"
 description: "NBEMS declared the FMGE December 2025 result on 29 January 2026. Just under one in four candidates passed. Here is what the numbers mean if you are choosing a university now."
 category: "NMC rules"
-image: assets/images/blog/2026/fmge-december-2025-result.jpg
-image_alt: "A quiet university library reading hall with long wooden tables"
+cover_stat: "23.9%"
+cover_stat_label: "passed FMGE December 2025"
 ---
 The Foreign Medical Graduate Examination (FMGE) is the screening test Indian students who studied medicine abroad must clear before they can register to practise in India. The December 2025 session results are out.
 

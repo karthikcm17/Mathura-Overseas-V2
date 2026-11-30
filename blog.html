@@ -1,18 +1,20 @@
 ---
-# ============ BLOG (blog.html) — the list of every article, newest first.
-# It builds itself from _posts/: publish a post (BLOG_GUIDE.md) and it appears at the top. Nothing to edit here.
-# Styles: css/pages/blog.css · Script: js/pages/blog.js ("Show more" after the first 12)
+# ============ BLOG (blog.html) — every article, newest first. It builds itself from _posts/: publish a post
+# (BLOG_GUIDE.md) and it appears here, in search and under its topic chip. Nothing to edit on this page.
+# Styles: css/pages/blog.css · Script: js/pages/blog.js (search, topic chips, "Show more") + js/blog-cover.js (covers)
 active: blog
 ---
+{%- assign latest = site.posts.first -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>MBBS Abroad Blog: Guides, Fees &amp; NMC Rules | Mathura Overseas</title>
-<meta name="description" content="Plain-language articles on studying MBBS abroad: choosing a country, fees, NMC rules, NEET and student life, from the Mathura Overseas counsellors.">
+<meta name="description" content="Straight answers on studying MBBS abroad: countries, fees, NMC rules, NEET and student life, written and checked by Mathura Overseas counsellors.">
 <link rel="canonical" href="https://mathuraoverseas.com/blog.html">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:title" content="MBBS Abroad Blog | Mathura Overseas">
-<meta property="og:description" content="Plain-language articles on studying MBBS abroad: choosing a country, fees, NMC rules, NEET and student life, from the Mathura Overseas counsellors.">
+<meta property="og:description" content="Straight answers on studying MBBS abroad: countries, fees, NMC rules, NEET and student life.">
 <meta property="og:url" content="https://mathuraoverseas.com/blog.html">
 <meta property="og:image" content="https://mathuraoverseas.com/assets/images/og/home.jpg">
 {% include head.html %}
@@ -25,45 +27,87 @@ active: blog
 {% include header.html %}
 
 <main id="main">
-  <section class="blog">
-    <div class="container blog__wrap">
 
-      <header class="blog__head">
-        <h1>Blog</h1>
-        <p>Plain-language articles on MBBS abroad &mdash; countries, fees, NMC rules and student life &mdash; from the counsellors who answer these questions every day.</p>
-      </header>
+  <!-- ============ 1. HERO — the journal's name, one line on what it is, and the wide search ============ -->
+  <section class="blog-hero">
+    <svg class="blog-hero__globe globe-art" aria-hidden="true"><use href="#i-globe-art"></use></svg>
+    <svg class="blog-hero__arc" viewBox="0 0 600 300" aria-hidden="true"><path d="M0,275 C190,275 380,225 600,28"/></svg>
+    <div class="container blog-hero__inner">
+      <span class="eyebrow eyebrow--light">The Mathura Overseas journal</span>
+      <h1>Straight answers on MBBS abroad</h1>
+      <p class="blog-hero__lead">Rules, fees, countries and news &mdash; written and checked by the counsellors who answer these questions every day.</p>
+      <form class="blog-search" role="search" id="blogSearch" action="blog.html">
+        <label for="blogQ" class="sr-only">Search articles</label>
+        <svg class="icon blog-search__icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input type="search" id="blogQ" name="q" placeholder="Search a country, exam or topic" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="blog-search__clear" id="blogClear" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </form>
+    </div>
+  </section>
 
 {%- if site.posts.size > 0 %}
-      <!-- One row per article. Phones: words left, small photo right. Computers: photo left, words right. -->
-      <ol class="blog__list" id="blogList">
-{%- for p in site.posts %}
-        <li{% if forloop.index > 12 %} class="is-more" hidden{% endif %}>
+  <!-- ============ 2. LATEST — the newest article, overlapping the hero (hidden while searching) ============ -->
+  <div class="container">
+    <a class="blog-feature" id="blogFeature" href="{{ latest.url | remove_first: '/' }}">
+      {% include blog-cover.html post=latest class="blog-feature__cover" eager=true %}
+      <span class="blog-feature__body">
+        <span class="blog-meta"><span class="blog-meta__new">Latest</span>{% if latest.category %}<span class="blog-meta__cat">{{ latest.category }}</span>{% endif %}<time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: "%-d %b %Y" }}</time></span>
+        <span class="blog-feature__title">{{ latest.title }}</span>
+        <span class="blog-feature__desc">{{ latest.description | strip_html }}</span>
+        <span class="blog-feature__go">Read the article <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+      </span>
+    </a>
+  </div>
+
+  <!-- ============ 3. ALL ARTICLES — topic chips + the list (search and chips filter it together) ============ -->
+  <section class="section blog-all">
+    <div class="container">
+  {%- assign cats = site.posts | map: "category" | compact | uniq | sort %}
+      <div class="blog-tools">
+        <div class="blog-chips" id="blogChips" data-scroll-hint="mobile" role="group" aria-label="Show articles about">
+          <button type="button" class="blog-chip is-active" data-cat="all" aria-pressed="true">All topics</button>
+  {%- for c in cats %}
+          <button type="button" class="blog-chip" data-cat="{{ c | slugify }}" aria-pressed="false">{{ c }}</button>
+  {%- endfor %}
+        </div>
+        <p class="blog-count" id="blogCount" aria-live="polite">{{ site.posts.size }} articles</p>
+      </div>
+
+      <ol class="blog-list" id="blogList">
+  {%- for p in site.posts %}
+    {%- assign pc = site.data.countries | where: "slug", p.country | first %}
+        <li class="blog-list__item{% if forloop.index > 12 %} is-more{% endif %}"{% if forloop.index > 12 %} hidden{% endif %} data-cat="{{ p.category | slugify }}" data-search="{{ p.title | append: ' ' | append: p.description | append: ' ' | append: p.category | append: ' ' | append: pc.name | append: ' ' | append: p.university | strip_html | downcase | escape }}">
           <a class="blog-row" href="{{ p.url | remove_first: '/' }}">
-            <span class="img-slot blog-row__img" data-spec="1200×630"><img src="{{ p.image | default: 'assets/images/og/home.jpg' }}" width="1200" height="630" alt="" loading="{% if forloop.index > 3 %}lazy{% else %}eager{% endif %}"></span>
+            {% include blog-cover.html post=p class="blog-row__cover" %}
             <span class="blog-row__text">
-              <span class="blog-row__meta">{% if p.category %}<span class="blog-row__cat">{{ p.category }}</span>{% endif %}<time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time></span>
+              <span class="blog-meta">{% if p.category %}<span class="blog-meta__cat">{{ p.category }}</span>{% endif %}<time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time></span>
               <span class="blog-row__title">{{ p.title }}</span>
               <span class="blog-row__desc">{{ p.description | strip_html }}</span>
             </span>
           </a>
         </li>
-{%- endfor %}
+  {%- endfor %}
       </ol>
-  {%- if site.posts.size > 12 %}
-      <div class="blog__more"><button type="button" class="btn btn--outline" id="blogMore">Show more articles</button></div>
-  {%- endif %}
-{%- else %}
-      <!-- Shown only until the first post is published -->
-      <p class="blog__empty">The first articles are on the way. Meanwhile, the latest NEET and counselling news is on the <a href="neet-2026-updates.html">Updates page</a>.</p>
-{%- endif %}
 
+      <div class="blog-none" id="blogNone" hidden>
+        <p>No articles match that search yet.</p>
+        <button type="button" class="btn btn--outline btn--sm" id="blogReset">Show all articles</button>
+      </div>
+  {%- if site.posts.size > 12 %}
+      <div class="blog-more" id="blogMoreWrap"><button type="button" class="btn btn--outline" id="blogMore">Show more articles</button></div>
+  {%- endif %}
     </div>
   </section>
+{%- else %}
+  <section class="section"><div class="container"><p class="blog-none">The first articles are on the way. Meanwhile, the latest NEET and counselling news is on the <a href="neet-2026-updates.html">Updates page</a>.</p></div></section>
+{%- endif %}
+
 </main>
 
 {% include footer.html %}
 {% include bottom-nav.html %}
 {% include scripts.html %}
+<script src="js/blog-cover.js"></script>
 <script src="js/pages/blog.js"></script>
 </body>
 </html>

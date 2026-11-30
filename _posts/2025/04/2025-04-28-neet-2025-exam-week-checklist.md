@@ -2,8 +2,6 @@
 title: "NEET 2025 exam week: admit cards, city slips and a calm final checklist"
 description: "With city details due by 26 April and admit cards by 1 May, here is a practical checklist for the final week before NEET UG 2025 on 4 May."
 category: "NEET & admissions"
-image: assets/images/blog/2025/neet-2025-exam-week-checklist.jpg
-image_alt: "A transparent water bottle, an admit card and a black ballpoint pen on a desk at dawn"
 ---
 The last week before NEET is not the time for new chapters. It is the time for revision, sleep and a calm plan for exam day. Here is what to keep in mind before **Sunday, 4 May 2025**.
 

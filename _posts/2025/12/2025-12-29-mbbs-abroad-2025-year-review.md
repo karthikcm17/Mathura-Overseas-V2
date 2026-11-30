@@ -2,8 +2,6 @@
 title: "MBBS abroad in 2025: the year in review"
 description: "From the CHED letter and NMC’s named alert to Kyrgyzstan’s reform and Vietnam’s new programme, a calm look back at the year that shaped MBBS abroad."
 category: "Country guides"
-image: assets/images/blog/2025/mbbs-abroad-2025-year-review.jpg
-image_alt: "An open diary with a pen on the last page of December, beside a small potted plant"
 ---
 2025 was a year in which the rules for studying medicine abroad were tested, clarified and, in several places, reshaped. As families prepare for 2026, here is a look back at what changed.
 

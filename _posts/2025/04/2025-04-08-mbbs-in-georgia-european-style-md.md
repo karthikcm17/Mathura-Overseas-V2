@@ -2,8 +2,6 @@
 title: "MBBS in Georgia: what a European-style MD actually looks like"
 description: "A six-year MD in English, a city students enjoy, and a system built on European credits. An honest guide to studying medicine in Georgia."
 category: "Country guides"
-image: assets/images/blog/2025/mbbs-in-georgia-european-style-md.jpg
-image_alt: "Colourful wooden balconies of Old Tbilisi with the Narikala fortress above"
 country: georgia
 university: "David Tvildiani Medical University"
 ---

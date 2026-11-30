@@ -25,14 +25,22 @@ Not published on the website (listed under `exclude` in `_config.yml`).
    `2026-12-02-mbbs-in-georgia-fees.md` → `mathuraoverseas.com/mbbs-in-georgia-fees.html`
    - Lowercase words with hyphens: what a student would search for.
    - Never a name that already exists as a page (e.g. never `mbbs-in-georgia.md`).
-3. Fill in the top block: `title`, `description`, `category`, `image`, `image_alt`, and, if the post is about one,
+3. Fill in the top block: `title`, `description`, `category` and, if the post is about one,
    `country:` and/or `university:`.
-4. Add the photo (ideas for every post: `BLOG_IMAGE_IDEAS.md`): `assets/images/blog/YYYY/<same-name-as-post>.jpg`, **1200 × 630 px JPG, under 150 KB**.
-   One photo per post. Landmarks or scenery, never people. The same photo is the WhatsApp preview and the push picture.
+4. **Pictures: nothing to do.** Every post gets a GENERATED COVER automatically, drawn in the browser from the
+   title, category, country and date (no image file to download, so the blog stays fast).
+   - Data post? Add a big number to the cover: `cover_stat: "23.9%"` and `cover_stat_label: "passed FMGE December 2025"`.
+     Use only a number that is written in the article itself.
+   - Headline too long for the cover? `cover_title: "A shorter version"` (the page keeps the full title).
+   - Want a real photo instead? Add `image: assets/images/blog/YYYY/<post-name>.jpg` (1200 × 630 px, under 150 KB,
+     landmarks or scenery, never people) and `image_alt: "what the photo shows"`. The photo replaces the cover everywhere.
 5. Write the article under the second `---`.
 6. Preview on your computer: `jekyll serve`, then open `http://localhost:4000/blog.html`.
-7. Commit and push when you are happy.
-8. Send the push alert yourself (below).
+7. **Make the share picture** (WhatsApp preview, Google Discover, push picture):
+   open `http://localhost:4000/blog-covers.html`, find the post, click **Download JPG**, and put the file in
+   `assets/images/blog/covers/` without renaming it. (Skip this if the post has its own photo.)
+8. Commit and push when you are happy.
+9. Send the push alert yourself (below).
 
 ## Send the push alert (manual)
 
@@ -40,7 +48,7 @@ On `/admin`:
 1. **Type:** Announcement.
 2. **Title / Message:** the post title and a one-line summary.
 3. **Opens this page:** "Another page…" → `/mbbs-in-georgia-fees.html`
-4. **Picture:** `/assets/images/blog/2026/mbbs-in-georgia-fees.jpg`
+4. **Picture:** `/assets/images/blog/covers/mbbs-in-georgia-fees.jpg` (or the post's own photo if it has one)
 5. Send, after the post is live (open the address once to check).
 
 ## Linking a post to a country or university page

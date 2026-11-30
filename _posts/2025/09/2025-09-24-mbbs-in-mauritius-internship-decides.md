@@ -2,8 +2,6 @@
 title: "MBBS in Mauritius: why the internship decides which college is right"
 description: "Mauritius offers English teaching and a familiar culture. But one rule matters more than any other when choosing a college there: where the internship happens."
 category: "Country guides"
-image: assets/images/blog/2025/mbbs-in-mauritius-internship-decides.jpg
-image_alt: "Le Morne mountain rising above a turquoise lagoon in Mauritius"
 country: mauritius
 university: "SSR Medical College"
 ---

@@ -2,8 +2,6 @@
 title: "MBBS in Nepal: why so many Indian families feel at home there"
 description: "No visa, a familiar script, food from home and a licence on equal terms. A closer look at what makes Nepal different, and what families should weigh up."
 category: "Country guides"
-image: assets/images/blog/2025/mbbs-in-nepal-why-it-feels-like-home.jpg
-image_alt: "Prayer flags fluttering over the Kathmandu valley with hills in the morning haze"
 country: nepal
 ---
 For many Indian families, the hardest part of sending a child abroad is the distance. Nepal makes that worry smaller than anywhere else. It sits just across the border, needs no visa for Indian citizens, and celebrates many of the same festivals. Yet it is still a distinct medical system with its own rules, so it deserves a proper look.

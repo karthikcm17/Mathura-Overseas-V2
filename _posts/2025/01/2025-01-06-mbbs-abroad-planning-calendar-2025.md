@@ -2,8 +2,6 @@
 title: "Planning MBBS abroad in 2025: a calm, month-by-month guide for families"
 description: "From NEET registration to your first semester abroad, here is how a typical admission year unfolds, and what your family should be doing at each stage."
 category: "NEET & admissions"
-image: assets/images/blog/2025/mbbs-abroad-planning-calendar-2025.jpg
-image_alt: "A paper wall calendar and a cup of filter coffee on a wooden desk, morning light"
 ---
 Every January, we hear the same worry from parents: *we don’t know where to start.* The good news is that an MBBS-abroad admission follows a fairly predictable rhythm. Once you can see the whole year laid out, the decisions stop feeling urgent and start feeling manageable.
 

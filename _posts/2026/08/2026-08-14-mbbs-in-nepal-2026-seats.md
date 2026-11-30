@@ -2,8 +2,8 @@
 title: "MBBS in Nepal 2026: thousands of foreign seats, and only a few filled"
 description: "In 2026, Nepal reserved 2,428 undergraduate medical seats for foreign students and only 476 were filled. What that means for Indian students, and how admission works."
 category: "Country guides"
-image: assets/images/blog/2026/mbbs-in-nepal-2026-seats.jpg
-image_alt: "Kathmandu valley at sunrise with the Himalaya in the distance"
+cover_stat: "476"
+cover_stat_label: "of 2,428 foreign seats filled in Nepal"
 country: nepal
 university: "Kathmandu Medical College (KMC)"
 ---

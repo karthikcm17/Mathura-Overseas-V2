@@ -2,8 +2,6 @@
 title: "How to read an MBBS offer letter from abroad: seven things to check"
 description: "A good admission letter answers the questions that matter for practising in India. A weak one leaves them out. Here is what to look for before you pay."
 category: "NMC rules"
-image: assets/images/blog/2025/how-to-read-a-foreign-university-offer-letter.jpg
-image_alt: "A printed letter, reading glasses and a fountain pen on a dark wooden table"
 ---
 An admission letter from a foreign university is an exciting thing to hold. It is also the single most important document in your file, because it should tell you whether the course will allow your child to practise in India one day. Many letters are vague. Here is how to read one properly.
 

@@ -2,8 +2,6 @@
 title: "Kyrgyzstan makes state accreditation compulsory for medical universities"
 description: "Every medical university in Kyrgyzstan must pass state accreditation by 1 June 2026. What the new rules mean for Indian students planning admission this year."
 category: "Country guides"
-image: assets/images/blog/2026/kyrgyzstan-state-accreditation-deadline.jpg
-image_alt: "Snow-capped Ala-Too mountains above Bishkek"
 country: kyrgyzstan
 ---
 Kyrgyzstan is reshaping medical education, and families planning a 2026 admission should understand the new rules before choosing a university.

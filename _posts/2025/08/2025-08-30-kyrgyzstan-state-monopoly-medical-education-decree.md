@@ -2,8 +2,6 @@
 title: "Kyrgyzstan announces a state-led overhaul of medical education"
 description: "On 28 August 2025, Kyrgyzstan’s President signed a decree establishing a state monopoly on training medical professionals. What it may mean for Indian students."
 category: "Country guides"
-image: assets/images/blog/2025/kyrgyzstan-state-monopoly-medical-education-decree.jpg
-image_alt: "The Ala-Too mountain range above Bishkek on a clear autumn day"
 country: kyrgyzstan
 university: "Kyrgyz State Medical Academy (KSMA)"
 ---

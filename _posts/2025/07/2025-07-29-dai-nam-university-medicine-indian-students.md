@@ -2,8 +2,6 @@
 title: "Vietnam’s Dai Nam University announces an English MD for Indian students"
 description: "Dai Nam University in Hanoi will launch a medical programme for international students in 2025–26, starting with students from India. What we know so far."
 category: "Country guides"
-image: assets/images/blog/2025/dai-nam-university-medicine-indian-students.jpg
-image_alt: "Hanoi’s Long Bien bridge over the Red River in soft morning mist"
 country: vietnam
 university: "Dai Nam University"
 ---

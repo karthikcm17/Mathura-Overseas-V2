@@ -2,8 +2,6 @@
 title: "MBBS in Uzbekistan is not banned: the Embassy clarifies NMC’s April advisory"
 description: "On 28 July 2026 the Embassy of India in Tashkent clarified that NMC’s April advisory on Uzbekistan is precautionary and not a ban. What families should take from it."
 category: "NMC rules"
-image: assets/images/blog/2026/uzbekistan-mbbs-not-banned.jpg
-image_alt: "Blue-tiled domes of Shah-i-Zinda in Samarkand"
 country: uzbekistan
 university: "Samarkand State Medical University"
 ---

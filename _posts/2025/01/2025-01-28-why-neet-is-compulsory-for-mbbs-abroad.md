@@ -2,8 +2,6 @@
 title: "Why NEET is compulsory for MBBS abroad, and why it is valid for three years"
 description: "Many families still believe NEET is only for Indian colleges. Here is why it matters just as much for medicine abroad, and how the three-year window helps planning."
 category: "NMC rules"
-image: assets/images/blog/2025/why-neet-is-compulsory-for-mbbs-abroad.jpg
-image_alt: "An open notebook with handwritten biology notes beside a pencil and highlighter"
 ---
 It is one of the most common misunderstandings we come across. A family hears that a university abroad does not hold its own entrance exam and concludes that NEET is unnecessary. It is not. Skipping NEET can make a six-year degree worthless in India.
 

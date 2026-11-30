@@ -2,8 +2,6 @@
 title: "Indian graduates can take the Philippine licensure exam: why it matters"
 description: "In November 2026 the Philippines confirmed that Indian graduates of its medical schools can take the Physician Licensure Examination and register to practise there."
 category: "NMC rules"
-image: assets/images/blog/2026/philippines-ple-indian-graduates.jpg
-image_alt: "Mount Apo rising above Davao City"
 country: philippines
 university: "Davao Medical School Foundation"
 ---

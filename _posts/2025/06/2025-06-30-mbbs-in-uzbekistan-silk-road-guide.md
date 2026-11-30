@@ -2,8 +2,6 @@
 title: "MBBS in Uzbekistan: an honest guide to studying medicine on the Silk Road"
 description: "Long-established government universities, historic cities and costs within reach. What makes Uzbekistan attractive, and the checks that matter most."
 category: "Country guides"
-image: assets/images/blog/2025/mbbs-in-uzbekistan-silk-road-guide.jpg
-image_alt: "The turquoise domes and tiled facades of the Registan in Samarkand at sunset"
 country: uzbekistan
 university: "Tashkent State Medical University"
 ---

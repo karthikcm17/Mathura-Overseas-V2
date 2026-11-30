@@ -2,8 +2,8 @@
 title: "208 Indian students begin medicine at Dai Nam University in Hanoi"
 description: "On 10 October 2025, Dai Nam University opened its English-taught medical programme with 208 Indian students. What the course looks like, and what to watch."
 category: "Student life"
-image: assets/images/blog/2025/dai-nam-208-indian-students-begin.jpg
-image_alt: "Hoan Kiem Lake in central Hanoi at dawn with the red Huc bridge"
+cover_stat: "208"
+cover_stat_label: "Indian students begin medicine at Dai Nam"
 country: vietnam
 university: "Dai Nam University"
 ---

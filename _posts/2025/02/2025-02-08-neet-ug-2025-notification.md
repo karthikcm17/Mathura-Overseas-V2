@@ -2,8 +2,6 @@
 title: "NEET UG 2025 notification is out: exam on 4 May, registration till 7 March"
 description: "NTA released the NEET UG 2025 notification on 7 February. The exam is on 4 May in pen-and-paper mode. Key dates, and why MBBS-abroad aspirants should apply too."
 category: "NEET & admissions"
-image: assets/images/blog/2025/neet-ug-2025-notification.jpg
-image_alt: "A neat stack of application forms, a pen and a passport-size photo on a desk"
 ---
 The wait is over. The National Testing Agency released the **NEET UG 2025** notification on **7 February 2025** and opened registration the same day on the official NEET website.
 

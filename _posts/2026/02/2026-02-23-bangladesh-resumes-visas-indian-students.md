@@ -2,8 +2,6 @@
 title: "Bangladesh resumes visa services for Indians: an update for medical students"
 description: "Bangladesh resumed all visa services for Indian nationals on 20 February 2026, after a pause from 22 December 2025. What this means for MBBS admissions this year."
 category: "Country guides"
-image: assets/images/blog/2026/bangladesh-resumes-visas-indian-students.jpg
-image_alt: "A riverside view of Dhaka with boats on the Buriganga"
 country: bangladesh
 ---
 Bangladesh is the closest MBBS destination for many Indian families, and the one where the course feels most like India’s. Recent months brought uncertainty, so here is a clear update.

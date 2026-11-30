@@ -2,8 +2,6 @@
 title: "Before you fly: a joining checklist for MBBS students heading abroad"
 description: "September and October are departure months. A practical checklist for documents, money, health and the first week after arrival, written for students and parents."
 category: "Student life"
-image: assets/images/blog/2025/before-you-fly-mbbs-abroad-joining-checklist.jpg
-image_alt: "A packed suitcase, a passport with a boarding pass and a warm jacket by the door"
 ---
 For thousands of Indian students, late August means one thing: departure. The admission is confirmed, the visa is on its way, and the suitcase is half-packed. A little planning now makes the first weeks abroad far smoother.
 

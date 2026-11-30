@@ -2,12 +2,18 @@
 # ============ BLOG POST LAYOUT (_layouts/post.html) ============
 # Every post in _posts/ uses this ONE design automatically (set in _config.yml). A post file holds only its
 # top block (title, description, image, country, university) and the article in Markdown. How-to: BLOG_GUIDE.md
-# Look: a plain reading page — title, one photo, the text, short links to the related country / university page.
-# Styles: css/pages/blog.css (no page script)
+# Look: a calm reading page — title, the cover, the text; a side panel (related pages + latest articles) on computers.
+# The cover: the post's photo if it has "image:", otherwise the GENERATED COVER (js/blog-cover.js).
+# Share picture (WhatsApp preview, Google Discover, push alerts): the photo, else assets/images/blog/covers/<name>.jpg
+# made with the cover maker (blog-covers.html), else the site's default picture.
+# Styles: css/pages/blog.css
 ---
 {%- assign url = page.url | remove_first: "/" -%}
 {%- assign full_url = url | prepend: "https://mathuraoverseas.com/" -%}
-{%- assign cover = page.image | default: "assets/images/og/home.jpg" -%}
+{%- assign slug = url | remove: ".html" -%}
+{%- assign cover_path = "/assets/images/blog/covers/" | append: slug | append: ".jpg" -%}
+{%- assign cover_file = site.static_files | where: "path", cover_path | first -%}
+{%- if page.image -%}{%- assign cover = page.image -%}{%- elsif cover_file -%}{%- assign cover = cover_path | remove_first: "/" -%}{%- else -%}{%- assign cover = "assets/images/og/home.jpg" -%}{%- endif -%}
 {%- assign minutes = content | number_of_words | divided_by: 200 | plus: 1 -%}
 {%- assign updated = page.updated | default: page.date -%}
 {%- assign rc = nil -%}{%- assign ru = nil -%}
@@ -20,6 +26,7 @@
 <title>{{ page.seo_title | default: page.title }} | Mathura Overseas</title>
 <meta name="description" content="{{ page.description | strip_html | escape }}">
 <link rel="canonical" href="{{ full_url }}">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:title" content="{{ page.title | escape }}">
 <meta property="og:description" content="{{ page.description | strip_html | escape }}">
 <meta property="og:url" content="{{ full_url }}">
@@ -63,47 +70,59 @@
 
 <main id="main">
   <article class="post">
-    <div class="container post__wrap">
+    <div class="container post__grid">
 
-      <!-- ============ 1. TITLE BLOCK ============ -->
-      <header class="post__head">
-        <nav class="post__crumbs" aria-label="Breadcrumb">
-          <a href="blog.html">Blog</a>
-          {%- if page.category %}<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg><span>{{ page.category }}</span>{% endif %}
-        </nav>
-        <h1>{{ page.title }}</h1>
-        <p class="post__lead">{{ page.description }}</p>
-        <p class="post__meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time><span aria-hidden="true">&middot;</span>{{ minutes }} min read</p>
-      </header>
+      <div class="post__main">
+        <!-- ============ 1. TITLE BLOCK ============ -->
+        <header class="post__head">
+          <nav class="post__crumbs" aria-label="Breadcrumb">
+            <a href="blog.html">Blog</a>
+            {%- if page.category %}<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg><a href="blog.html?q={{ page.category | url_encode }}">{{ page.category }}</a>{% endif %}
+          </nav>
+          <h1>{{ page.title }}</h1>
+          <p class="post__lead">{{ page.description }}</p>
+          <p class="post__meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time><span aria-hidden="true">&middot;</span>{{ minutes }} min read</p>
+        </header>
 
-      <!-- ============ 2. THE ONE PHOTO — 1200 x 630 px JPG (also the WhatsApp link preview and the push picture) ============ -->
-      <figure class="img-slot post__photo" data-spec="{{ cover | split: '/' | last }} · 1200×630 px">
-        <img src="{{ cover }}" width="1200" height="630" alt="{{ page.image_alt | default: page.title | escape }}" fetchpriority="high">
-      </figure>
+        <!-- ============ 2. THE COVER — the photo if the post has one, otherwise the generated cover ============ -->
+        {% include blog-cover.html post=page class="post__cover" eager=true label=true %}
 
-      <!-- ============ 3. THE ARTICLE (the Markdown under the post's top block) ============ -->
-      <div class="prose">
+        <!-- ============ 3. THE ARTICLE (the Markdown under the post's top block) ============ -->
+        <div class="prose">
 {{ content }}
+        </div>
+
+        <!-- ============ 4. FOOT — review date, a quiet line to a counsellor, back to all articles ============ -->
+        <footer class="post__foot">
+          <p>Last reviewed on <time datetime="{{ updated | date: '%Y-%m-%d' }}">{{ updated | date: "%-d %B %Y" }}</time>. Fees, rules and dates change every year &mdash; <a href="apply.html">ask a counsellor</a> for your case.</p>
+          <a class="btn btn--link" href="blog.html"><svg class="icon post__back" aria-hidden="true"><use href="#i-arrow-right"></use></svg>All articles</a>
+        </footer>
       </div>
 
+      <!-- ============ 5. SIDE PANEL — related pages (from "country:" / "university:") + the latest articles.
+           Computers: a sticky column on the right. Phones: after the article. ============ -->
+      <aside class="post__aside" aria-label="More to read">
 {%- if rc or ru %}
-      <!-- ============ 4. RELATED PAGES — from the post's "country:" and "university:" lines ============ -->
-      <aside class="post__related" aria-label="Related pages">
-        <span class="post__related-title">Related on our site</span>
-        {%- if ru and ru.page %}
-        <a class="post__related-link" href="{{ ru.page }}"><span class="icon-badge icon-badge--navy icon-badge--sm"><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg></span><span><b>{{ ru.name }}</b><small>Fees, hospitals &amp; admission</small></span><svg class="icon post__related-go" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-        {%- endif %}
-        {%- if rc %}
-        <a class="post__related-link" href="{{ rc.page }}"><span class="icon-badge icon-badge--blue icon-badge--sm"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg></span><span><b>MBBS in {{ rc.in_name | default: rc.name }}</b><small>Universities, average fees &amp; NMC status</small></span><svg class="icon post__related-go" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-        {%- endif %}
-      </aside>
+        <div class="post__box">
+          <span class="post__box-title">Related on our site</span>
+          {%- if ru and ru.page %}
+          <a class="post__related-link" href="{{ ru.page }}"><span class="icon-badge icon-badge--navy icon-badge--sm"><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg></span><span><b>{{ ru.name }}</b><small>Fees, hospitals &amp; admission</small></span><svg class="icon post__related-go" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          {%- endif %}
+          {%- if rc %}
+          <a class="post__related-link" href="{{ rc.page }}"><span class="icon-badge icon-badge--blue icon-badge--sm"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg></span><span><b>MBBS in {{ rc.in_name | default: rc.name }}</b><small>Universities, average fees &amp; NMC status</small></span><svg class="icon post__related-go" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          {%- endif %}
+        </div>
 {%- endif %}
-
-      <!-- ============ 5. FOOT — review date, a quiet line to a counsellor, back to all articles ============ -->
-      <footer class="post__foot">
-        <p>Last reviewed on <time datetime="{{ updated | date: '%Y-%m-%d' }}">{{ updated | date: "%-d %B %Y" }}</time>. Fees, rules and dates change every year &mdash; <a href="apply.html">ask a counsellor</a> for your case.</p>
-        <a class="btn btn--link" href="blog.html"><svg class="icon post__back" aria-hidden="true"><use href="#i-arrow-right"></use></svg>All articles</a>
-      </footer>
+        <div class="post__box">
+          <span class="post__box-title">Latest articles</span>
+          <ul class="post__latest">
+{%- assign others = site.posts | where_exp: "p", "p.url != page.url" %}
+{%- for p in others limit: 4 %}
+            <li><a href="{{ p.url | remove_first: '/' }}"><b>{{ p.title }}</b><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time></a></li>
+{%- endfor %}
+          </ul>
+        </div>
+      </aside>
 
     </div>
   </article>
@@ -112,5 +131,6 @@
 {% include footer.html %}
 {% include bottom-nav.html %}
 {% include scripts.html %}
+<script src="js/blog-cover.js"></script>
 </body>
 </html>

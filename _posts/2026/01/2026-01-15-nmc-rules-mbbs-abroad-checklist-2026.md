@@ -2,8 +2,6 @@
 title: "NMC rules for MBBS abroad: the 2026 checklist every family should use"
 description: "Your foreign medical degree counts in India only if it meets NMC’s FMGL 2021 conditions. Here is the full checklist, in plain words, before you pay any fee."
 category: "NMC rules"
-image: assets/images/blog/2026/nmc-rules-mbbs-abroad-checklist-2026.jpg
-image_alt: "An open notebook and stethoscope on a desk by a window"
 ---
 Every year, some Indian students finish six years of medicine abroad and then discover their course does not qualify them to practise in India. Almost always, the reason is one of the conditions below. Check every one **before** you pay anything.
 

@@ -2,8 +2,6 @@
 title: "NEET UG 2025 is done. Here is what MBBS-abroad families should do next"
 description: "Over 22 lakh candidates sat NEET UG 2025 on 4 May. Results are expected in June. How to use the weeks in between wisely, without rushing any decision."
 category: "NEET & admissions"
-image: assets/images/blog/2025/neet-ug-2025-exam-held.jpg
-image_alt: "A quiet city street at golden hour with an empty bus stop, after a long day"
 ---
 On **Sunday, 4 May 2025**, more than 22 lakh candidates sat NEET UG at over 5,400 centres in more than 550 cities across India, and in 14 cities abroad. For students, the hardest part is over. For families, a new phase begins.
 

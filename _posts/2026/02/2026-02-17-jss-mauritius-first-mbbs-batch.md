@@ -2,8 +2,6 @@
 title: "JSS Mauritius welcomes its first MBBS students in February 2026"
 description: "JSS Academy of Higher Education & Research opened its Mauritius MBBS with a first batch in February 2026. What is promising, and what families should ask first."
 category: "Country guides"
-image: assets/images/blog/2026/jss-mauritius-first-mbbs-batch.jpg
-image_alt: "Green hills and sugarcane fields in central Mauritius"
 country: mauritius
 university: "JSS Academy of Higher Education & Research, Mauritius"
 ---
