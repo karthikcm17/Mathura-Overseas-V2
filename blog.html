@@ -46,58 +46,88 @@ active: blog
   </section>
 
 {%- if site.posts.size > 0 %}
-  <!-- ============ 2. LATEST — the newest article, overlapping the hero (hidden while searching) ============ -->
+  <!-- ============ 2. COVER STORY — the newest article. Computers: overlaps the navy hero. (Hidden while searching.) ============ -->
   <div class="container">
     <a class="blog-feature" id="blogFeature" href="{{ latest.url | remove_first: '/' }}">
-      {% include blog-cover.html post=latest class="blog-feature__cover" eager=true %}
+      {% include blog-cover.html post=latest class="blog-feature__cover" eager=true label=true %}
       <span class="blog-feature__body">
-        <span class="blog-meta"><span class="blog-meta__new">Latest</span>{% if latest.category %}<span class="blog-meta__cat">{{ latest.category }}</span>{% endif %}<time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: "%-d %b %Y" }}</time></span>
+        <span class="blog-meta"><span class="blog-meta__new">Cover story</span>{% if latest.category %}<span class="blog-meta__cat">{{ latest.category }}</span>{% endif %}<time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: "%-d %b %Y" }}</time></span>
         <span class="blog-feature__title">{{ latest.title }}</span>
         <span class="blog-feature__desc">{{ latest.description | strip_html }}</span>
-        <span class="blog-feature__go">Read the article <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+        <span class="blog-feature__go">Read the story <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
       </span>
     </a>
   </div>
 
-  <!-- ============ 3. ALL ARTICLES — topic chips + the list (search and chips filter it together) ============ -->
-  <section class="section blog-all">
-    <div class="container">
+  <!-- ============ 3. SECTIONS — topic tabs (they filter the whole page, together with the search) ============ -->
   {%- assign cats = site.posts | map: "category" | compact | uniq | sort %}
-      <div class="blog-tools">
-        <div class="blog-chips" id="blogChips" data-scroll-hint="mobile" role="group" aria-label="Show articles about">
-          <button type="button" class="blog-chip is-active" data-cat="all" aria-pressed="true">All topics</button>
+  <div class="container blog-tabs-wrap">
+    <div class="blog-tabs" id="blogChips" data-scroll-hint="mobile" role="group" aria-label="Show articles about">
+      <button type="button" class="blog-tab is-active" data-cat="all" aria-pressed="true">All</button>
   {%- for c in cats %}
-          <button type="button" class="blog-chip" data-cat="{{ c | slugify }}" aria-pressed="false">{{ c }}</button>
+      <button type="button" class="blog-tab" data-cat="{{ c | slugify }}" aria-pressed="false">{{ c }}</button>
   {%- endfor %}
-        </div>
-        <p class="blog-count" id="blogCount" aria-live="polite">{{ site.posts.size }} articles</p>
-      </div>
+    </div>
+    <p class="blog-count" id="blogCount" aria-live="polite" hidden></p>
+  </div>
 
-      <ol class="blog-list" id="blogList">
-  {%- for p in site.posts %}
-    {%- assign pc = nil %}{% if p.country %}{% assign pc = site.data.countries | where: "slug", p.country | first %}{% endif %}
-    {%- assign pmin = p.content | number_of_words | divided_by: 200 | plus: 1 %}
-        <li class="blog-list__item{% if forloop.index > 13 %} is-more{% endif %}"{% if forloop.first or forloop.index > 13 %} hidden{% endif %} data-cat="{{ p.category | slugify }}" data-search="{{ p.title | append: ' ' | append: p.description | append: ' ' | append: p.category | append: ' ' | append: pc.name | append: ' ' | append: p.university | strip_html | downcase | escape }}">
-          <a class="blog-row" href="{{ p.url | remove_first: '/' }}">
-            {% include blog-cover.html post=p class="blog-row__cover" %}
-            <span class="blog-row__text">
-              <span class="blog-meta">{% if p.category %}<span class="blog-meta__cat">{{ p.category }}</span>{% endif %}<time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time></span>
-              <span class="blog-row__title">{{ p.title }}</span>
-              <span class="blog-row__desc">{{ p.description | strip_html }}</span>
-              <span class="blog-row__read">{{ pmin }} min read</span>
-            </span>
-          </a>
-        </li>
+  <!-- ============ 4. LATEST — the next four articles as a wall of covers (swipe on phones). Hidden while searching. ============ -->
+  <section class="blog-latest" id="blogLatest" aria-labelledby="blogLatestTitle">
+    <div class="container">
+      <h2 class="blog-label" id="blogLatestTitle"><span>Latest</span></h2>
+      <div class="blog-wall">
+  {%- for p in site.posts offset: 1 limit: 4 %}
+        <a class="blog-tile" href="{{ p.url | remove_first: '/' }}">
+          {% include blog-cover.html post=p class="blog-tile__cover" label=true %}
+          <span class="blog-tile__meta">{% if p.category %}<b>{{ p.category }}</b>{% endif %}<time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b" }}</time></span>
+        </a>
   {%- endfor %}
-      </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. THE ARCHIVE — every article, month by month, numbered like a magazine index.
+       The five shown above are skipped here unless the reader searches or picks a topic (js/pages/blog.js). ============ -->
+  <section class="blog-archive" aria-labelledby="blogArchiveTitle">
+    <div class="container">
+      <h2 class="blog-label" id="blogArchiveTitle"><span>The archive</span></h2>
+      <div class="blog-months" id="blogList">
+  {%- assign prev = "" %}
+  {%- for p in site.posts %}
+    {%- assign m = p.date | date: "%B %Y" %}
+    {%- if m != prev %}
+      {%- unless forloop.first %}
+          </ol>
+        </section>
+      {%- endunless %}
+        <section class="blog-month">
+          <h3 class="blog-month__name">{{ m }}</h3>
+          <ol class="blog-month__list">
+      {%- assign prev = m %}{% assign n = 0 %}
+    {%- endif %}
+    {%- assign n = n | plus: 1 %}
+    {%- assign pc = nil %}{% if p.country %}{% assign pc = site.data.countries | where: "slug", p.country | first %}{% endif %}
+            <li class="blog-item"{% if forloop.index <= 5 %} data-lead hidden{% endif %} data-cat="{{ p.category | slugify }}" data-search="{{ p.title | append: ' ' | append: p.description | append: ' ' | append: p.category | append: ' ' | append: pc.name | append: ' ' | append: p.university | strip_html | downcase | escape }}">
+              <a class="blog-item__link" href="{{ p.url | remove_first: '/' }}">
+                <span class="blog-item__num" aria-hidden="true">{% if n < 10 %}0{% endif %}{{ n }}</span>
+                <span class="blog-item__text">
+                  <span class="blog-item__meta">{{ p.category }} <span aria-hidden="true">&middot;</span> <time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b" }}</time></span>
+                  <span class="blog-item__title">{{ p.title }}</span>
+                </span>
+              </a>
+            </li>
+    {%- if forloop.last %}
+          </ol>
+        </section>
+    {%- endif %}
+  {%- endfor %}
+      </div>
 
       <div class="blog-none" id="blogNone" hidden>
         <p>No articles match that search yet.</p>
         <button type="button" class="btn btn--outline btn--sm" id="blogReset">Show all articles</button>
       </div>
-  {%- if site.posts.size > 12 %}
-      <div class="blog-more" id="blogMoreWrap"><button type="button" class="btn btn--outline" id="blogMore">Show more articles</button></div>
-  {%- endif %}
+      <div class="blog-more" id="blogMoreWrap" hidden><button type="button" class="btn btn--outline" id="blogMore">Show more articles</button></div>
     </div>
   </section>
 {%- else %}

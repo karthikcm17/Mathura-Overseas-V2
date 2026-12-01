@@ -1,0 +1,13 @@
+{%- comment -%}
+============ SHARE ICONS (_includes/share-icons.html) — the "quiet icons": WhatsApp, Facebook, Copy link.
+Used twice on every blog post (by the date, and at the end). WhatsApp and Facebook show the post's share picture
+(assets/images/blog/covers/<post>.jpg) in their preview. Copy link needs js/pages/post.js.
+Usage:  {% include share-icons.html url=full_url title=page.title label=true %}   (label=true adds the word "Share")
+Styles: .share-icons in css/pages/blog.css
+{%- endcomment -%}
+<div class="share-icons"{% if include.label %} role="group" aria-label="Share this article"{% endif %}>
+  {%- if include.label %}<span class="share-icons__label" aria-hidden="true">Share</span>{% endif %}
+  <a class="share-icons__btn share-icons__btn--wa" href="https://wa.me/?text={{ include.title | append: ' ' | append: include.url | url_encode }}" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-brand-whatsapp"></use></svg></a>
+  <a class="share-icons__btn share-icons__btn--fb" href="https://www.facebook.com/sharer/sharer.php?u={{ include.url | url_encode }}" target="_blank" rel="noopener" aria-label="Share on Facebook"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-brand-facebook"></use></svg></a>
+  <button type="button" class="share-icons__btn share-icons__btn--copy" data-share-copy data-url="{{ include.url }}" aria-label="Copy link"><svg class="icon share-icons__link" aria-hidden="true"><use href="#i-link"></use></svg><svg class="icon share-icons__done" aria-hidden="true"><use href="#i-check"></use></svg><span class="share-icons__tip" aria-hidden="true">Link copied</span></button>
+</div>

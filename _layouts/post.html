@@ -2,11 +2,12 @@
 # ============ BLOG POST LAYOUT (_layouts/post.html) ============
 # Every post in _posts/ uses this ONE design automatically (set in _config.yml). A post file holds only its
 # top block (title, description, image, country, university) and the article in Markdown. How-to: BLOG_GUIDE.md
-# Look: a calm reading page — title, the cover, the text; a side panel (related pages + latest articles) on computers.
+# Look: a magazine article — topic, title, summary, date + share icons, the COVER, then the text (drop cap,
+# section headings). Computers: a sticky side panel ("On this page" + related pages). End: share, then "Keep reading".
 # The cover: the post's photo if it has "image:", otherwise the GENERATED COVER (js/blog-cover.js).
 # Share picture (WhatsApp preview, Google Discover, push alerts): the photo, else assets/images/blog/covers/<name>.jpg
 # made with the cover maker (blog-covers.html), else the site's default picture.
-# Styles: css/pages/blog.css · Script: js/pages/post.js (the Share button + share card)
+# Styles: css/pages/blog.css · Scripts: js/blog-cover.js (cover) + js/pages/post.js (reading bar, On this page, Copy link)
 ---
 {%- assign url = page.url | remove_first: "/" -%}
 {%- assign full_url = url | prepend: "https://mathuraoverseas.com/" -%}
@@ -72,60 +73,51 @@
 {% include announcement.html %}
 {% include header.html %}
 
+<div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
 <main id="main">
   <article class="post">
     <div class="container post__grid">
 
       <div class="post__main">
-        <!-- ============ 1. TITLE BLOCK ============ -->
+        <!-- ============ 1. TITLE BLOCK — topic, title, summary, then date · read time + share icons ============ -->
         <header class="post__head">
           <nav class="post__crumbs" aria-label="Breadcrumb">
             <a href="blog.html">Blog</a>
-            {%- if page.category %}<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg><a href="blog.html?q={{ page.category | url_encode }}">{{ page.category }}</a>{% endif %}
+            {%- if page.category %}<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg><a class="post__topic" href="blog.html?q={{ page.category | url_encode }}">{{ page.category }}</a>{% endif %}
           </nav>
           <h1>{{ page.title }}</h1>
           <p class="post__lead">{{ page.description }}</p>
           <div class="post__bar">
             <p class="post__meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time><span aria-hidden="true">&middot;</span>{{ minutes }} min read</p>
-            <button type="button" class="post__share-btn" data-share-open><svg class="icon" aria-hidden="true"><use href="#i-share"></use></svg>Share</button>
+            {% include share-icons.html url=full_url title=page.title %}
           </div>
         </header>
 
-{%- if page.image %}
-        <!-- ============ 2. THE PHOTO — only if the post has its own (otherwise the generated cover is the share picture only) ============ -->
-        <figure class="post__photo"><img src="{{ page.image }}" width="1200" height="630" alt="{{ page.image_alt | default: '' | escape }}" fetchpriority="high"></figure>
-{%- endif %}
+        <!-- ============ 2. THE COVER — the post's photo if it has one, otherwise the generated cover ============ -->
+        {% include blog-cover.html post=page class="post__cover" eager=true label=true %}
 
         <!-- ============ 3. THE ARTICLE (the Markdown under the post's top block) ============ -->
-        <div class="prose">
+        <div class="prose" id="postText">
 {{ content }}
         </div>
 
-        <!-- ============ 4. SHARE CARD — WhatsApp / Facebook share the link and the post's share picture shows in the preview.
-             Instagram has no link sharing for websites: on phones it opens the phone's share sheet with the picture
-             (for a Story) and copies the link; on computers it copies the link. Script: js/pages/post.js ============ -->
-        <section class="share" id="share" aria-labelledby="shareTitle" data-url="{{ full_url }}" data-title="{{ page.title | escape }}" data-image="{{ cover }}">
-          <h2 class="share__title" id="shareTitle">Found this useful?</h2>
-          <p class="share__text">Send it to a parent or friend planning MBBS abroad.</p>
-          <div class="share__grid">
-            <a class="share__btn share__btn--wa" href="https://wa.me/?text={{ page.title | append: ' ' | append: full_url | url_encode }}" target="_blank" rel="noopener"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-brand-whatsapp"></use></svg>WhatsApp</a>
-            <a class="share__btn share__btn--fb" href="https://www.facebook.com/sharer/sharer.php?u={{ full_url | url_encode }}" target="_blank" rel="noopener"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-brand-facebook"></use></svg>Facebook</a>
-            <button type="button" class="share__btn share__btn--ig" data-share-ig><svg class="icon icon--fill" aria-hidden="true"><use href="#i-brand-instagram"></use></svg>Instagram</button>
-            <button type="button" class="share__btn share__btn--copy" data-share-copy><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg><span data-share-copy-label>Copy link</span></button>
-          </div>
-          <p class="share__note" id="shareNote" aria-live="polite" hidden></p>
-        </section>
-
-        <!-- ============ 5. FOOT — review date, a quiet line to a counsellor, back to all articles ============ -->
+        <!-- ============ 4. END — share again, review date, back to all articles ============ -->
         <footer class="post__foot">
-          <p>Last reviewed on <time datetime="{{ updated | date: '%Y-%m-%d' }}">{{ updated | date: "%-d %B %Y" }}</time>. Fees, rules and dates change every year &mdash; <a href="apply.html">ask a counsellor</a> for your case.</p>
-          <a class="btn btn--link" href="blog.html"><svg class="icon post__back" aria-hidden="true"><use href="#i-arrow-right"></use></svg>All articles</a>
+          <div class="post__share">
+            <p><b>Found this useful?</b> Send it to a parent or friend planning MBBS abroad.</p>
+            {% include share-icons.html url=full_url title=page.title label=true %}
+          </div>
+          <p class="post__review">Last reviewed on <time datetime="{{ updated | date: '%Y-%m-%d' }}">{{ updated | date: "%-d %B %Y" }}</time>. Fees, rules and dates change every year &mdash; <a href="apply.html">ask a counsellor</a> for your case.</p>
         </footer>
       </div>
 
-      <!-- ============ 6. SIDE PANEL — related pages (from "country:" / "university:") + the latest articles.
-           Computers: a sticky column on the right. Phones: after the article. ============ -->
-      <aside class="post__aside" aria-label="More to read">
+      <!-- ============ 5. SIDE PANEL — "On this page" (built from the section headings by post.js; computers only)
+           + related pages from the post's "country:" / "university:" lines. Phones: the related pages follow the article. ============ -->
+      <aside class="post__aside" aria-label="More on this topic">
+        <nav class="post__box post__toc" id="postToc" aria-label="On this page" hidden>
+          <span class="post__box-title">On this page</span>
+          <ol class="post__toc-list" id="postTocList"></ol>
+        </nav>
 {%- if rc or ru %}
         <div class="post__box">
           <span class="post__box-title">Related on our site</span>
@@ -137,24 +129,37 @@
           {%- endif %}
         </div>
 {%- endif %}
-        <div class="post__box">
-          <span class="post__box-title">Latest articles</span>
-          <ul class="post__latest">
-{%- assign others = site.posts | where_exp: "p", "p.url != page.url" %}
-{%- for p in others limit: 4 %}
-            <li><a href="{{ p.url | remove_first: '/' }}"><b>{{ p.title }}</b><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time></a></li>
-{%- endfor %}
-          </ul>
-        </div>
       </aside>
 
     </div>
   </article>
+
+  <!-- ============ 6. KEEP READING — three covers: same topic first, then the newest others ============ -->
+{%- assign same = site.posts | where: "category", page.category | where_exp: "p", "p.url != page.url" %}
+{%- assign others = site.posts | where_exp: "p", "p.url != page.url" | where_exp: "p", "p.category != page.category" %}
+{%- assign next_reads = same | concat: others %}
+  <section class="post-more" aria-labelledby="postMoreTitle">
+    <div class="container">
+      <div class="post-more__head">
+        <h2 class="blog-label" id="postMoreTitle"><span>Keep reading</span></h2>
+        <a class="post-more__all" href="blog.html">All articles <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      </div>
+      <div class="blog-wall blog-wall--3">
+{%- for p in next_reads limit: 3 %}
+        <a class="blog-tile" href="{{ p.url | remove_first: '/' }}">
+          {% include blog-cover.html post=p class="blog-tile__cover" label=true %}
+          <span class="blog-tile__meta">{% if p.category %}<b>{{ p.category }}</b>{% endif %}<time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time></span>
+        </a>
+{%- endfor %}
+      </div>
+    </div>
+  </section>
 </main>
 
 {% include footer.html %}
 {% include bottom-nav.html %}
 {% include scripts.html %}
+<script src="js/blog-cover.js"></script>
 <script src="js/pages/post.js"></script>
 </body>
 </html>
