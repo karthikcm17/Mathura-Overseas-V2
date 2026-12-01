@@ -13,6 +13,13 @@
 .site-footer__tagline { margin-top: var(--sp-3); font-size: var(--fs-sm); }
 .site-footer__place { display: flex; align-items: center; gap: .4rem; margin-top: var(--sp-1); font-size: var(--fs-xs); color: var(--color-blue-pale); }
 .site-footer__place .icon { width: 14px; height: 14px; }
+.site-footer__place { font-style: normal; }
+/* "Since 2014" + the Google reviews link (appears once _data/business.yml has the profile link) */
+.site-footer__since { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: var(--sp-2); font-size: var(--fs-xs); }
+.site-footer__since > * { display: inline-flex; align-items: center; gap: .35rem; min-height: 28px; padding: 0 .7rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); color: var(--color-text-inverse); font-weight: 700; letter-spacing: .02em; }
+.site-footer__since a { transition: background-color var(--speed) var(--ease); }
+.site-footer__since a:hover { background: rgba(255,255,255,.1); }
+.site-footer__since .icon { width: 13px; height: 13px; color: var(--icon-orange-a); }
 .site-footer h4 { margin-bottom: var(--sp-2); color: #fff; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 
 /* Contact: list rows like an app's settings screen */

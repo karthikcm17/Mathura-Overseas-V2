@@ -6,15 +6,17 @@ active: about   # highlighted menu item: home, countries, planner, updates, guid
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>About Us | Mathura Overseas</title>
-<meta name="description" content="Mathura Overseas — 10+ years guiding Indian students into recognised MBBS programmes abroad. Alumni now serve in hospitals, pursue PG and study further abroad.">
-<meta property="og:title" content="About Us | Mathura Overseas">
-<meta property="og:description" content="A decade of honest, transparent MBBS-abroad guidance for Indian students — from admission to graduation and beyond.">
+<title>About Mathura Overseas | MBBS Abroad Consultancy, Trichy</title>
+<meta name="description" content="Mathura Overseas, Thottiyam, Trichy: an MBBS abroad consultancy since 2014, founded by Karthikeyan. 500+ students guided into recognised medical degrees abroad.">
+<meta property="og:title" content="About Mathura Overseas | MBBS Abroad Consultancy, Trichy">
+<meta property="og:description" content="Honest, transparent MBBS-abroad guidance from Thottiyam, Trichy since 2014 — from admission to graduation and beyond.">
 <link rel="canonical" href="https://mathuraoverseas.com/about-us.html">
 <meta property="og:url" content="https://mathuraoverseas.com/about-us.html">
 <meta property="og:image" content="https://mathuraoverseas.com/assets/images/og/home.jpg">
 {% include head.html %}
 <link rel="stylesheet" href="css/pages/about.css">
+{% include org-schema.html %}
+{% include about-facts-schema.html %}
 </head>
 <body>
 
@@ -35,7 +37,7 @@ active: about   # highlighted menu item: home, countries, planner, updates, guid
     </svg>
     <div class="container about-hero__inner">
       <span class="pill"><span class="pill__dot"></span>About Mathura Overseas</span>
-      <h1>Ten years of turning NEET dreams into <em>white coats</em></h1>
+      <h1>Since 2014, turning NEET dreams into <em>white coats</em></h1>
       <p class="about-hero__lead">Since our first batch, we have helped Indian families find a recognised, affordable path into medicine abroad. Today, the students we guided are treating patients in government and private hospitals, training for their postgraduate degrees, and building careers across the world.</p>
       <div class="btn-row">
         <a href="apply.html" class="btn btn--ondark">Get free counselling <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
@@ -92,7 +94,7 @@ active: about   # highlighted menu item: home, countries, planner, updates, guid
       <div class="about-features" data-stagger>
         <article class="about-feature reveal">
           <span class="icon-badge icon-badge--teal"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg></span>
-          <div><h3>A team you can meet</h3><p>Based in Tiruchirappalli, Tamil Nadu. Sit across the table from your counsellor instead of chasing a call centre in another city.</p></div>
+          <div><h3>A team you can meet</h3><p>Based in Thottiyam, Trichy, Tamil Nadu. Sit across the table from your counsellor instead of chasing a call centre in another city.</p></div>
         </article>
         <article class="about-feature reveal">
           <span class="icon-badge icon-badge--navy"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span>
@@ -168,12 +170,61 @@ active: about   # highlighted menu item: home, countries, planner, updates, guid
           <h2 id="companyTitle">A Mathura One Global company</h2>
           <p>Mathura Overseas is part of Mathura One Global. The group&rsquo;s standard runs through every admission we handle: honest advice, clear paperwork, and support that stays with the family long after the student flies.</p>
           <ul class="about-group__facts">
-            <li><span class="about-group__ico"><svg class="icon" aria-hidden="true"><use href="#i-stethoscope"></use></svg></span>Medical education abroad</li>
-            <li><span class="about-group__ico"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg></span>Tiruchirappalli, Tamil Nadu</li>
-            <li><span class="about-group__ico"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>500+ students guided</li>
+{%- assign biz = site.data.business %}
+            <li><span class="about-group__ico"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>Since {{ biz.founded }}</li>
+            <li><span class="about-group__ico"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg></span>Founded by {{ biz.founder }}</li>
+            <li><span class="about-group__ico"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg></span>{{ biz.locality }}, {{ biz.city }}</li>
+            <li><span class="about-group__ico"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>{{ biz.students_guided }} students guided</li>
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ QUICK FACTS — the questions families (and Google, ChatGPT, Gemini…) ask about us, answered plainly.
+       Facts come from _data/business.yml; the same answers are given to search engines by _includes/about-facts-schema.html.
+       If you change an answer here, change it there too. ============ -->
+  {%- assign biz = site.data.business %}
+  <section class="section" id="facts" aria-labelledby="factsTitle">
+    <div class="container">
+      <div class="section-head section-head--center reveal"><span class="eyebrow">Quick facts</span><h2 id="factsTitle">Mathura Overseas at a glance</h2><p>The questions families ask us first, answered in a line.</p></div>
+      <dl class="about-facts reveal">
+        <div class="about-fact about-fact--wide">
+          <span class="icon-badge icon-badge--navy"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg></span>
+          <dt>Where is Mathura Overseas based?</dt>
+          <dd>{{ biz.locality }}, {{ biz.city }} ({{ biz.city_official }}), {{ biz.state }} {{ biz.pincode }}. Families can meet us in person, and we guide students across Tamil Nadu and India by phone and WhatsApp.</dd>
+        </div>
+        <div class="about-fact">
+          <span class="icon-badge icon-badge--teal"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+          <dt>Since when?</dt>
+          <dd>Since {{ biz.founded }}. {{ biz.students_guided }} students guided into medical degrees abroad.</dd>
+        </div>
+        <div class="about-fact">
+          <span class="icon-badge icon-badge--purple"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg></span>
+          <dt>Who founded it?</dt>
+          <dd>{{ biz.founder }}. Mathura Overseas is part of {{ biz.parent }}.</dd>
+        </div>
+        <div class="about-fact">
+          <span class="icon-badge icon-badge--orange"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></span>
+          <dt>Is counselling free?</dt>
+          <dd>Yes. Counselling is free, with no obligation, and every fee is given to you in writing.</dd>
+        </div>
+        <div class="about-fact">
+          <span class="icon-badge icon-badge--blue"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span>
+          <dt>How do you choose universities?</dt>
+          <dd>Each one is checked against NMC FMGL Regulations 2021, recognition, English teaching and its published fees before we recommend it.</dd>
+        </div>
+        <div class="about-fact">
+          <span class="icon-badge icon-badge--pink"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg></span>
+          <dt>How do I reach you?</dt>
+          <dd><a href="tel:{{ biz.phone_link }}">{{ biz.phone }}</a> (call or <a href="{{ biz.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>) or <a href="mailto:{{ biz.email }}">{{ biz.email }}</a>.</dd>
+        </div>
+        <div class="about-fact about-fact--wide">
+          <span class="icon-badge icon-badge--navy"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+          <dt>Which countries do you guide students to?</dt>
+          <dd>{% for c in site.data.countries %}<a href="{{ c.page }}">{{ c.name }}</a>{% unless forloop.last %}{% if forloop.rindex == 2 %} and {% else %}, {% endif %}{% endunless %}{% endfor %}.</dd>
+        </div>
+      </dl>
     </div>
   </section>
 

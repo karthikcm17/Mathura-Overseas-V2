@@ -1,6 +1,7 @@
 ---
 title: "MCC counselling 2025 begins on 21 July: how to plan India and abroad together"
 description: "MCC has released the NEET UG 2025 counselling schedule, with Round 1 registration from 21 July and the academic session from 1 September. A practical plan for families."
+seo_description: "MCC's NEET UG 2025 counselling schedule: Round 1 registration from 21 July, academic session from 1 September. A practical plan for families."
 category: "NEET & admissions"
 ---
 The Medical Counselling Committee has released the schedule for **NEET UG 2025** counselling. Round 1 registration opens on **21 July 2025**, and MCC has said the academic session for undergraduate courses will begin on **1 September**.

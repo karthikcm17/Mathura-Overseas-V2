@@ -1,6 +1,7 @@
 ---
 title: "NMC opens 43,250 internship slots for foreign medical graduates in 2026–27"
 description: "An NMC circular of 10 March 2026 sets out 43,250 internship slots for foreign medical graduates across Indian medical colleges. How the slots are shared, and where."
+seo_description: "An NMC circular of 10 March 2026 sets 43,250 internship slots for foreign medical graduates across Indian medical colleges. How they are shared."
 category: "NMC rules"
 cover_stat: "43,250"
 cover_stat_label: "internship slots for foreign graduates, 2026–27"

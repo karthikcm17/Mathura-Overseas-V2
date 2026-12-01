@@ -1,6 +1,7 @@
 ---
 title: "Georgia closes state universities to new foreign students: what it means for MBBS"
 description: "From the 2026–27 academic year, Georgia’s state universities stop admitting new foreign students. Here is what changes for Indian MBBS aspirants, and what does not."
+seo_description: "From 2026–27, Georgia's state universities stop admitting new foreign students. What changes for Indian MBBS aspirants, and what does not."
 category: "Country guides"
 country: georgia
 ---

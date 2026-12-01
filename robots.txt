@@ -1,4 +1,36 @@
+# robots.txt — who may read the site. Everything is open: we WANT search engines and AI assistants to read
+# and cite Mathura Overseas. The named lines below simply make that explicit for the AI search crawlers
+# (ChatGPT, Claude, Perplexity, Gemini/Google, Bing/Copilot, Apple). Do not add "Disallow: /" anywhere.
+
 User-agent: *
+Allow: /
+
+# AI search and answer engines (these decide whether we can be cited in their answers)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
 Allow: /
 
 Sitemap: https://mathuraoverseas.com/sitemap.xml

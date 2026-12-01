@@ -86,7 +86,7 @@ active: blog
     </div>
   </section>
 
-  <!-- ============ 5. THE ARCHIVE — every article, month by month, numbered like a magazine index.
+  <!-- ============ 5. THE ARCHIVE — every article, month by month, as a timeline (a teal dot per article).
        The five shown above are skipped here unless the reader searches or picks a topic (js/pages/blog.js). ============ -->
   <section class="blog-archive" aria-labelledby="blogArchiveTitle">
     <div class="container">
@@ -103,15 +103,14 @@ active: blog
         <section class="blog-month">
           <h3 class="blog-month__name">{{ m }}</h3>
           <ol class="blog-month__list">
-      {%- assign prev = m %}{% assign n = 0 %}
+      {%- assign prev = m %}
     {%- endif %}
-    {%- assign n = n | plus: 1 %}
     {%- assign pc = nil %}{% if p.country %}{% assign pc = site.data.countries | where: "slug", p.country | first %}{% endif %}
             <li class="blog-item"{% if forloop.index <= 5 %} data-lead hidden{% endif %} data-cat="{{ p.category | slugify }}" data-search="{{ p.title | append: ' ' | append: p.description | append: ' ' | append: p.category | append: ' ' | append: pc.name | append: ' ' | append: p.university | strip_html | downcase | escape }}">
               <a class="blog-item__link" href="{{ p.url | remove_first: '/' }}">
-                <span class="blog-item__num" aria-hidden="true">{% if n < 10 %}0{% endif %}{{ n }}</span>
+                <span class="blog-item__dot" aria-hidden="true"></span>
                 <span class="blog-item__text">
-                  <span class="blog-item__meta">{{ p.category }} <span aria-hidden="true">&middot;</span> <time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b" }}</time></span>
+                  <span class="blog-item__meta"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b" }}</time> <span aria-hidden="true">&middot;</span> {{ p.category }}</span>
                   <span class="blog-item__title">{{ p.title }}</span>
                 </span>
               </a>

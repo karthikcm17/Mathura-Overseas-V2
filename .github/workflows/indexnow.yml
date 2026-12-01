@@ -1,0 +1,25 @@
+# Tells Bing (and through it ChatGPT search) about new or changed pages after every push, so they show up
+# within hours. Fully automatic, no secrets needed. Details: .github/scripts/indexnow.mjs
+name: IndexNow
+on:
+  push:
+    branches: [master]
+    paths:
+      - '_posts/**'
+      - '*.html'
+      - 'assets/data/latest-updates.json'
+permissions:
+  contents: read
+concurrency: indexnow
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BEFORE: ${{ github.event.before }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Send changed pages to IndexNow
+        run: node .github/scripts/indexnow.mjs

@@ -1,6 +1,7 @@
 ---
 title: "MCC stray round result: 3,108 seats allotted. Options if you missed out"
 description: "MCC allotted 3,108 seats in the NEET UG 2026 stray vacancy round on 19 October. For students still without a seat, here is how to think about the next step calmly."
+seo_description: "MCC allotted 3,108 seats in the NEET UG 2026 stray vacancy round on 19 October. For students still without a seat, how to think about the next step."
 category: "NEET & admissions"
 cover_stat: "3,108"
 cover_stat_label: "seats allotted in the MCC stray round"

@@ -204,3 +204,27 @@
   .about-group__facts { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .about-group__ring--outer, .about-group__ring--inner { animation: none; } }
+
+/* ================= QUICK FACTS (#facts) — question-and-answer cards about the company =================
+   Phones: one column · tablets: two · computers: three, with the address and countries cards spanning two. */
+.about-facts { display: grid; gap: var(--sp-3); margin: 0; }
+.about-fact { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "ico q" "ico a"; column-gap: var(--sp-3); row-gap: .35rem; align-content: start;
+  padding: var(--sp-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface);
+  transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease), border-color var(--speed) var(--ease); }
+.about-fact .icon-badge { grid-area: ico; }
+.about-fact dt { grid-area: q; align-self: center; color: var(--color-status-ink); font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; }
+.about-fact dd { grid-area: a; margin: 0; color: var(--color-primary); font-size: var(--fs-base); font-weight: 700; line-height: 1.5; }
+.about-fact dd a { color: var(--color-primary); text-decoration: underline; text-decoration-color: var(--color-blue-pale); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.about-fact dd a:hover { text-decoration-color: var(--color-primary); }
+.about-fact--wide { background: var(--color-wash); border-color: transparent; }
+@media (hover: hover) { .about-fact:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--color-blue-pale); } }
+@media (min-width: 768px) {
+  .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+  .about-fact--wide { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .about-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .about-fact--wide { grid-column: span 2; }
+  .about-fact { padding: var(--sp-5); }
+}
+@media (prefers-reduced-motion: reduce) { .about-fact { transition: none; } }

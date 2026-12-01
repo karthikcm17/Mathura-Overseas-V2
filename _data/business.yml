@@ -1,0 +1,42 @@
+# ============ BUSINESS DETAILS (_data/business.yml) — ONE place for who we are and where we are.
+# Used by: the footer (every page), the About page fact card + "Quick facts", and the search-engine data
+# that Google, Bing, ChatGPT, Gemini, Claude and Perplexity read (_includes/org-schema.html).
+# Keep these EXACTLY the same as on Google Business Profile, Bing Places, Justdial, Sulekha and every other listing:
+# AI tools trust a business more when its name, address and phone match everywhere.
+
+name: "Mathura Overseas"
+legal_note: "A Mathura One Global company"
+parent: "Mathura One Global"
+founded: 2014
+founder: "Karthikeyan"
+
+# Address — written the same way everywhere
+locality: "Thottiyam"
+city: "Trichy"                       # what people type and say
+city_official: "Tiruchirappalli"     # the official district name (search engines know both)
+state: "Tamil Nadu"
+pincode: "621215"
+country: "IN"
+
+phone: "+91 93608 59919"
+phone_link: "+919360859919"
+email: "mathuraoverseas@gmail.com"
+whatsapp: "https://wa.me/919360859919"
+
+students_guided: "500+"              # keep in step with the About page
+
+# Where we help students from (used in the search-engine data)
+serves:
+  - "Trichy"
+  - "Tamil Nadu"
+  - "India"
+
+# Paste your Google Business Profile link between the quotes once it exists
+# (Google Maps → your business → Share → Copy link). Leave it empty until then: nothing shows.
+# When filled, a "Google reviews" link appears in the footer and search engines connect the profile to this site.
+google_business_url: ""
+
+socials:
+  - "https://www.facebook.com/mathuraoverseas"
+  - "https://www.instagram.com/mathura_overseas"
+  - "https://www.youtube.com/@mathuraoverseas"

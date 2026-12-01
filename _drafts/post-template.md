@@ -10,6 +10,8 @@ description: "One or two sentences saying what the reader will learn. Shown unde
 category: "Country guides"      # ONE of: Country guides · Fees & budget · NEET & admissions · NMC rules · Student life
 # cover_stat: "23.9%"           # OPTIONAL. A big number on the generated cover. Only a number written in the article.
 # cover_stat_label: "passed FMGE December 2025"   # OPTIONAL. The line under that number.
+# seo_description: "Shorter summary for Google"   # OPTIONAL. Google shows about 155 characters; use this if "description" is longer.
+# seo_title: "Shorter title for Google"   # OPTIONAL. Google shows about 60 characters; use this if the title is longer.
 # cover_title: "Shorter headline"   # OPTIONAL. Only if the title is too long for the cover.
 # image: assets/images/blog/2026/keywords-people-search.jpg   # OPTIONAL real photo, 1200 x 630 px, under 150 KB. Replaces the cover.
 # image_alt: "Describe the photo in a few words"              # needed only with image:

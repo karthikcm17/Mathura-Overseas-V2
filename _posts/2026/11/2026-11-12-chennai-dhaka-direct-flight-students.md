@@ -1,6 +1,7 @@
 ---
 title: "Chennai to Dhaka direct from 13 November: good news for Tamil Nadu students"
 description: "A direct Chennai–Dhaka flight five times a week from 13 November 2026 brings Bangladesh within about 2 hours 40 minutes of Tamil Nadu. What it changes for students."
+seo_description: "A direct Chennai–Dhaka flight, five times a week from 13 November 2026, puts Bangladesh about 2 hr 40 min from Tamil Nadu. What it changes for students."
 category: "Student life"
 country: bangladesh
 ---

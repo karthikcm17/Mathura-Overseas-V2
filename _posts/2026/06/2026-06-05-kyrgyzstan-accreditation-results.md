@@ -1,6 +1,7 @@
 ---
 title: "Kyrgyzstan accreditation results: four universities fully accredited, thirteen fail"
 description: "On 4 June 2026 Kyrgyzstan’s Ministry of Health announced the state accreditation results for medical universities. Which passed, which failed, and what to do now."
+seo_description: "On 4 June 2026 Kyrgyzstan's Health Ministry announced state accreditation results for medical universities. Which passed, which failed, what to do now."
 category: "Country guides"
 cover_stat: "4"
 cover_stat_label: "Kyrgyz universities fully accredited"

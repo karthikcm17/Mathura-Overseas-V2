@@ -1,6 +1,7 @@
 ---
 title: "FMGE June 2026 result: pass rate falls to about one in eight"
 description: "NBEMS declared the FMGE June 2026 result on 7 July. Only 4,635 candidates qualified. What the sharp drop means, and how to choose a university that prepares you."
+seo_description: "NBEMS declared the FMGE June 2026 result on 7 July. Only 4,635 candidates qualified. What the drop means, and how to pick a university that prepares you."
 category: "NMC rules"
 cover_stat: "1 in 8"
 cover_stat_label: "about one in eight passed FMGE June 2026"

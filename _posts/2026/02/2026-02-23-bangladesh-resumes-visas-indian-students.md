@@ -1,6 +1,7 @@
 ---
 title: "Bangladesh resumes visa services for Indians: an update for medical students"
 description: "Bangladesh resumed all visa services for Indian nationals on 20 February 2026, after a pause from 22 December 2025. What this means for MBBS admissions this year."
+seo_description: "Bangladesh resumed visa services for Indians on 20 February 2026, after a pause from 22 December 2025. What it means for MBBS admissions this year."
 category: "Country guides"
 country: bangladesh
 ---

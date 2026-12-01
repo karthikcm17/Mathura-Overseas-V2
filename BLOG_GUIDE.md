@@ -40,6 +40,7 @@ Not published on the website (listed under `exclude` in `_config.yml`).
    open `http://localhost:4000/blog-covers.html`, find the post, click **Download JPG**, and put the file in
    `assets/images/blog/covers/` without renaming it. (Skip this if the post has its own photo.)
 8. Commit and push when you are happy.
+   Bing (and so ChatGPT search) is told about the new post automatically after the push (IndexNow, see AI_SEARCH_GUIDE.md).
 9. Send the push alert yourself (below).
 
 ## Sharing (automatic)

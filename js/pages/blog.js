@@ -36,11 +36,11 @@
       li.hidden = !show;
       if (show) visible++; else rest++;
     });
-    // A month with nothing showing disappears, heading and all; the rest are numbered 01, 02, 03… as shown
+    // A month with nothing showing disappears, heading and all; the timeline line runs from its first to last dot
     months.forEach(function (m) {
-      var n = 0;
-      m.querySelectorAll('.blog-item').forEach(function (li) { if (!li.hidden) { n++; li.querySelector('.blog-item__num').textContent = (n < 10 ? '0' : '') + n; } });
-      m.hidden = n === 0;
+      var vis = Array.prototype.filter.call(m.querySelectorAll('.blog-item'), function (li) { return !li.hidden; });
+      m.hidden = vis.length === 0;
+      vis.forEach(function (li, i) { li.classList.toggle('is-first', i === 0); li.classList.toggle('is-last', i === vis.length - 1); });
     });
     if (feature) feature.hidden = filtering;
     if (latest) latest.hidden = filtering;

@@ -447,23 +447,38 @@ html.app-launch .app-welcome, html.app-launch .app-welcome[hidden] { display: gr
 @media (prefers-reduced-motion: reduce) { .scroll-hint__more, .scroll-hint__more .icon { animation: none !important; } }
 
 /* ==========================================================================
-   RELATED ARTICLES (_includes/related-reads.html) — short links to blog posts,
-   on country pages and university pages. Shows only when a post is tagged with that country / university.
+   BLOG COVER WALL + SECTION LABEL — used on blog.html ("Latest"), every article ("Keep reading"),
+   and every country / university page ("From our blog", _includes/related-reads.html).
+   Phones: a sideways swipe of covers · tablets: 2 per row · computers: 4 (or 3 with .blog-wall--3).
    ========================================================================== */
-.related-reads { max-width: 820px; }
-.related-reads__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-2); }
-.related-reads__head h2 { font-size: var(--fs-h3); }
-.related-reads__list { border-top: 1px solid var(--color-border); }
-.related-reads__list li { border-bottom: 1px solid var(--color-border); }
-.related-reads__list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title go" "meta go"; align-items: center; gap: .15rem var(--sp-3); padding: var(--sp-3) 0; }
-.related-reads__title { grid-area: title; font-weight: 700; line-height: 1.4; color: var(--color-primary-ink); transition: color var(--speed) var(--ease); }
-.related-reads__meta { grid-area: meta; font-size: var(--fs-xs); color: var(--color-text-muted); }
-.related-reads__go { grid-area: go; width: 18px; height: 18px; color: var(--color-primary); transition: transform var(--speed) var(--ease); }
-@media (hover: hover) {
-  .related-reads__list a:hover .related-reads__title { color: var(--color-blue); }
-  .related-reads__list a:hover .related-reads__go { transform: translateX(3px); }
-}
+/* "LATEST ————" : a small capital label with a rule running to the edge, like a magazine section */
+.blog-label { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); color: var(--color-primary); font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.blog-label::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--color-active); }
+.blog-label::after { content: ""; flex: 1; height: 1px; background: var(--color-border); }
 
+.blog-wall { display: flex; gap: var(--sp-3); overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding: var(--sp-1) var(--gutter) var(--sp-3);
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.blog-wall::-webkit-scrollbar { display: none; }
+.blog-tile { flex: 0 0 80%; display: grid; gap: var(--sp-2); scroll-snap-align: start; color: var(--color-text); }
+.blog-tile__cover { box-shadow: var(--shadow-md); transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease); }
+.blog-tile__meta { display: flex; gap: .55rem; align-items: baseline; font-size: var(--fs-xs); font-weight: 600; color: var(--color-text-muted); }
+.blog-tile__meta b { color: var(--color-status-ink); font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+@media (hover: hover) { .blog-tile:hover .blog-tile__cover { transform: translateY(-3px); box-shadow: var(--shadow-lg); } }
+
+@media (min-width: 768px) {
+  .blog-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); overflow: visible; margin-inline: 0; padding: 0; }
+}
+@media (min-width: 1024px) {
+  .blog-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .blog-wall--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); }
+}
+@media (prefers-reduced-motion: reduce) { .blog-tile__cover { transition: none; } }
+
+/* RELATED ARTICLES (_includes/related-reads.html): the label row with "All articles" on the right */
+.related-reads__head { display: flex; align-items: center; gap: var(--sp-4); }
+.related-reads__head .blog-label { flex: 1; }
+.related-reads__all { display: inline-flex; align-items: center; gap: .35rem; margin-bottom: var(--sp-4); color: var(--color-primary); font-size: var(--fs-sm); font-weight: 800; white-space: nowrap; }
+.related-reads__all .icon { width: 16px; height: 16px; }
 /* ==========================================================================
    BLOG COVER (_includes/blog-cover.html) — on blog.html, every post and the home page.
    Holds either the post's photo or the GENERATED COVER, drawn by js/blog-cover.js on a <canvas>.

@@ -24,12 +24,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>{{ page.seo_title | default: page.title }} | Mathura Overseas</title>
-<meta name="description" content="{{ page.description | strip_html | escape }}">
+{%- assign seo_t = page.seo_title | default: page.title -%}
+<title>{{ seo_t }}{% if seo_t.size <= 42 %} | Mathura Overseas{% endif %}</title>
+<meta name="description" content="{{ page.seo_description | default: page.description | strip_html | escape }}">
 <link rel="canonical" href="{{ full_url }}">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:title" content="{{ page.title | escape }}">
-<meta property="og:description" content="{{ page.description | strip_html | escape }}">
+<meta property="og:description" content="{{ page.seo_description | default: page.description | strip_html | escape }}">
 <meta property="og:url" content="{{ full_url }}">
 <meta property="og:image" content="https://mathuraoverseas.com/{{ cover }}">
 <meta property="og:image:width" content="1200">

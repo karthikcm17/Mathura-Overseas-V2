@@ -1,6 +1,7 @@
 ---
 title: "FMGE December 2025 result: 23.9% pass, and what it tells future students"
 description: "NBEMS declared the FMGE December 2025 result on 29 January 2026. Just under one in four candidates passed. Here is what the numbers mean if you are choosing a university now."
+seo_description: "NBEMS declared the FMGE December 2025 result on 29 January 2026. Just under one in four passed. What the numbers mean if you are choosing a university."
 category: "NMC rules"
 cover_stat: "23.9%"
 cover_stat_label: "passed FMGE December 2025"

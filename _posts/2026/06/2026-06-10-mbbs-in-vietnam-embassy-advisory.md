@@ -1,6 +1,7 @@
 ---
 title: "MBBS in Vietnam: what the Indian Embassy’s June 2026 advisory confirms"
 description: "The Embassy of India in Hanoi issued an advisory on medical education in Vietnam on 5 June 2026. The course structure, the internship and a new licensing exam from 2027."
+seo_description: "The Indian Embassy in Hanoi issued an advisory on medical education in Vietnam on 5 June 2026: course structure, internship and a new exam from 2027."
 category: "Country guides"
 country: vietnam
 university: "Dai Nam University"

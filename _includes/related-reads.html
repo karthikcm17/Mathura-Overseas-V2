@@ -2,7 +2,8 @@
 ============ RELATED ARTICLES (_includes/related-reads.html) — short links to blog posts about this country or university.
 Used on every country page and every university page (_layouts/university.html). It fills itself: a post shows here when
 its top block has  country: georgia  (country page) or  university: "UV Gullas College of Medicine"  (university page).
-No matching posts = nothing is shown at all. Up to 3, newest first. Styles: .related-reads in css/components.css
+No matching posts = nothing is shown at all. Up to 3 covers, newest first (the same look as "Keep reading" on articles).
+Styles: .related-reads, .blog-wall, .blog-tile, .blog-label in css/components.css · covers drawn by js/blog-cover.js (loaded here)
 Usage:  {% include related-reads.html country="georgia" %}   or   {% include related-reads.html university=page.uni_name %}
 {% endcomment -%}
 {%- if include.university -%}
@@ -11,16 +12,21 @@ Usage:  {% include related-reads.html country="georgia" %}   or   {% include rel
   {%- assign rr = site.posts | where: "country", include.country -%}
 {%- endif -%}
 {%- if rr.size > 0 %}
-  <section class="section section--tight">
+  <section class="section section--tight related-reads">
     <div class="container">
-      <div class="related-reads reveal">
-        <div class="related-reads__head"><h2>From our blog</h2><a href="blog.html" class="btn btn--link">All articles <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
-        <ul class="related-reads__list">
+      <div class="related-reads__head">
+        <h2 class="blog-label"><span>From our blog</span></h2>
+        <a href="blog.html" class="related-reads__all">All articles <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      </div>
+      <div class="blog-wall blog-wall--3">
 {%- for p in rr limit: 3 %}
-          <li><a href="{{ p.url | remove_first: '/' }}"><span class="related-reads__title">{{ p.title }}</span><span class="related-reads__meta"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time></span><svg class="icon related-reads__go" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></li>
+        <a class="blog-tile" href="{{ p.url | remove_first: '/' }}">
+          {% include blog-cover.html post=p class="blog-tile__cover" label=true %}
+          <span class="blog-tile__meta">{% if p.category %}<b>{{ p.category }}</b>{% endif %}<time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time></span>
+        </a>
 {%- endfor %}
-        </ul>
       </div>
     </div>
   </section>
+  <script src="js/blog-cover.js" defer></script>
 {%- endif %}

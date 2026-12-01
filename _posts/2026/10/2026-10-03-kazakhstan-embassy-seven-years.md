@@ -1,6 +1,7 @@
 ---
 title: "Kazakhstan: Indian Embassy tells students to plan for seven years"
 description: "On 1 October 2026 the Embassy of India in Astana advised students and parents to plan MBBS in Kazakhstan as a seven-year course. What it means for 2026–27 applicants."
+seo_description: "On 1 October 2026 the Indian Embassy in Astana advised planning MBBS in Kazakhstan as a seven-year course. What it means for 2026–27 applicants."
 category: "Country guides"
 country: kazakhstan
 ---

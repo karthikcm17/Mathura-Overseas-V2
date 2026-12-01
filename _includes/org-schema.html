@@ -1,0 +1,43 @@
+{%- comment -%}
+============ BUSINESS DATA FOR SEARCH ENGINES AND AI (_includes/org-schema.html)
+Invisible on the page. Google, Bing, ChatGPT, Gemini, Claude and Perplexity read it to know exactly who
+Mathura Overseas is, where it is, since when and who runs it. Filled from _data/business.yml — edit that file, not this.
+Used on: index.html, about-us.html, apply.html (inside <head>).
+{%- endcomment -%}
+{%- assign b = site.data.business -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["LocalBusiness", "EducationalOrganization"],
+  "@id": "https://mathuraoverseas.com/#organization",
+  "name": {{ b.name | jsonify }},
+  "alternateName": "Mathura Overseas MBBS Abroad Consultancy",
+  "description": {{ "MBBS abroad admissions consultancy in " | append: b.city | append: ", " | append: b.state | append: ", since " | append: b.founded | append: ". Free counselling, NMC-compliant university choices, visa and travel support for Indian students." | jsonify }},
+  "url": "https://mathuraoverseas.com/",
+  "logo": "https://mathuraoverseas.com/assets/images/apple-touch-icon.png",
+  "image": "https://mathuraoverseas.com/assets/images/og/home.jpg",
+  "telephone": {{ b.phone | jsonify }},
+  "email": {{ b.email | jsonify }},
+  "foundingDate": "{{ b.founded }}",
+  "founder": { "@type": "Person", "name": {{ b.founder | jsonify }} },
+  "parentOrganization": { "@type": "Organization", "name": {{ b.parent | jsonify }} },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": {{ b.locality | jsonify }},
+    "addressRegion": {{ b.state | jsonify }},
+    "postalCode": {{ b.pincode | jsonify }},
+    "addressCountry": {{ b.country | jsonify }}
+  },
+  "areaServed": [
+    { "@type": "City", "name": {{ b.city_official | jsonify }}, "alternateName": {{ b.city | jsonify }} },
+    { "@type": "State", "name": {{ b.state | jsonify }} },
+    { "@type": "Country", "name": "India" }
+  ],
+  "contactPoint": { "@type": "ContactPoint", "telephone": {{ b.phone | jsonify }}, "email": {{ b.email | jsonify }}, "contactType": "admissions", "areaServed": "IN" },
+  "knowsAbout": ["MBBS abroad admissions", "NEET UG", "NMC FMGL Regulations 2021", "FMGE", "Medical education in the Philippines", "Medical education in Uzbekistan", "Medical education in Georgia", "Medical education in Vietnam"],
+{%- if b.google_business_url != "" %}
+  "hasMap": {{ b.google_business_url | jsonify }},
+{%- endif %}
+  "sameAs": [{% for s in b.socials %}{{ s | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if b.google_business_url != "" %}, {{ b.google_business_url | jsonify }}{% endif %}]
+}
+</script>

@@ -1,0 +1,26 @@
+{%- comment -%}
+============ QUICK FACTS FOR SEARCH ENGINES AND AI (_includes/about-facts-schema.html) — about-us.html only.
+The same questions and answers as the "Quick facts" cards on the About page, in the format Google, Bing and
+AI assistants read. If you change an answer on the page, change it here too. Facts come from _data/business.yml.
+{%- endcomment -%}
+{%- assign b = site.data.business -%}
+{%- capture where_a %}{{ b.locality }}, {{ b.city }} ({{ b.city_official }}), {{ b.state }} {{ b.pincode }}. Families can meet us in person, and we guide students across Tamil Nadu and India by phone and WhatsApp.{% endcapture -%}
+{%- capture since_a %}Since {{ b.founded }}. {{ b.students_guided }} students guided into medical degrees abroad.{% endcapture -%}
+{%- capture who_a %}{{ b.founder }}. Mathura Overseas is part of {{ b.parent }}.{% endcapture -%}
+{%- capture reach_a %}Call or WhatsApp {{ b.phone }}, or email {{ b.email }}.{% endcapture -%}
+{%- capture countries_a %}{% for c in site.data.countries %}{{ c.name }}{% unless forloop.last %}{% if forloop.rindex == 2 %} and {% else %}, {% endif %}{% endunless %}{% endfor %}.{% endcapture -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Where is Mathura Overseas based?", "acceptedAnswer": { "@type": "Answer", "text": {{ where_a | jsonify }} } },
+    { "@type": "Question", "name": "Since when has Mathura Overseas guided MBBS abroad students?", "acceptedAnswer": { "@type": "Answer", "text": {{ since_a | jsonify }} } },
+    { "@type": "Question", "name": "Who founded Mathura Overseas?", "acceptedAnswer": { "@type": "Answer", "text": {{ who_a | jsonify }} } },
+    { "@type": "Question", "name": "Is counselling at Mathura Overseas free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Counselling is free, with no obligation, and every fee is given to you in writing." } },
+    { "@type": "Question", "name": "How does Mathura Overseas choose universities?", "acceptedAnswer": { "@type": "Answer", "text": "Each one is checked against NMC FMGL Regulations 2021, recognition, English teaching and its published fees before we recommend it." } },
+    { "@type": "Question", "name": "How do I contact Mathura Overseas?", "acceptedAnswer": { "@type": "Answer", "text": {{ reach_a | jsonify }} } },
+    { "@type": "Question", "name": "Which countries does Mathura Overseas guide students to?", "acceptedAnswer": { "@type": "Answer", "text": {{ countries_a | jsonify }} } }
+  ]
+}
+</script>
