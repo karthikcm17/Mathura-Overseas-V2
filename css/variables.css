@@ -72,7 +72,8 @@
   --shadow-lg: 0 16px 34px rgba(30,58,138,.16);
 
   /* Layout */
-  --content-width: 1180px;
+  /* --content-width: 1180px; */
+  --content-width: clamp(1180px, 88vw, 1520px);
   --gutter: 1.25rem;
   --header-h: 60px;
   --header-h-lg: 72px;
