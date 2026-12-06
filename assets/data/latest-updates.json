@@ -1,5 +1,45 @@
 [
-    {
+  {
+    "id": "mcc-pg-round3-choice-extended",
+    "date": "03 Dec 2026",
+    "cycle": "2026",
+    "cats": [
+      "pg",
+      "counselling",
+      "mcc"
+    ],
+    "title": "MCC extends PG Round 3 choice filling to 7 December; result date to change",
+    "summary": "MCC extended Round 3 choice filling to 11:00 AM on 7 December after a Madras High Court order. The 4 December result and 5–12 December reporting dates no longer hold, and new dates are awaited.",
+    "points": [
+      "Choice filling now closes at 11:00 AM on 7 Dec (earlier: 12 noon on 3 Dec). Round 3 registration is closed",
+      "MCC had not announced the new seat processing, result and reporting dates when we last checked (6 Dec). Joined-candidate verification (14 Dec) will also move",
+      "Stray Vacancy Round was set for 16–24 Dec with reporting till 31 Dec. It may shift once the revised notice is out",
+      "MCC Notice No. 15 (3 Dec) calls reports of a percentile reduction fake: no such decision has been taken"
+    ],
+    "source": "https://mcc.nic.in/pg-medical-counselling/",
+    "via": "MCC website and Future MBBS",
+    "important": true
+  },
+  {
+    "id": "mcc-pg-round3-seats",
+    "date": "30 Nov 2026",
+    "cycle": "2026",
+    "cats": [
+      "pg",
+      "counselling",
+      "mcc"
+    ],
+    "title": "MCC PG Round 3: 10,382 seats listed; High Court order restores one college's seats",
+    "summary": "MCC published the Round 3 vacancy list on 30 November. A Madras High Court order the same day returned Sri Venkateshwaraa Medical College's PG seats to the round.",
+    "points": [
+      "Round 3 clear vacancy list: 10,382 seats (MD/MS/DNB), plus 11 newly added seats",
+      "After the 30 Nov order, MCC added 100 All India Quota seats (90 self-financed, 10 NRI)",
+      "Round 3 registration was open 26 Nov – 1 Dec (till 4:00 PM)"
+    ],
+    "source": "https://mcc.nic.in/pg-medical-counselling/",
+    "via": "WhiteCoatGuru and Future MBBS"
+  },
+  {
     "id": "tn-pg-round2-result",
     "date": "24 Nov 2026",
     "cycle": "2026",
@@ -94,8 +134,9 @@
     "title": "MCC PG Round 2 final result out after a three-day hold",
     "summary": "MCC released the final Round 2 allotment on 20 November. The result had been put on hold on 17 November.",
     "points": [
-      "Round 2 reporting dates were revised after the delay. Check the MCC notice for the last date of joining",
-      "Round 3 is scheduled to start on 26 Nov (see the schedule notice of 16 Nov). It may move because of the Round 2 delay"
+      "About 20,707 seats allotted, including 9,650 upgrades (one report)",
+      "Reporting deadline: 25 Nov, 10:00 PM (as reported; see MCC's Round 2 reporting notice)",
+      "Round 3 registration opened on 26 Nov"
     ],
     "source": "https://mcc.nic.in",
     "via": "MCC notices and WhiteCoatGuru",
