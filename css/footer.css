@@ -51,14 +51,18 @@
 .site-footer__bottom a { color: #fff; }
 .site-footer__note { order: 3; flex-basis: 100%; font-size: .7rem; opacity: .75; }
 
-/* "Get the app" badge (only once play_store_url is set in _config.yml). Computers only: phones get the menu link
-   and the install banner instead, and it never shows inside the app. Google's official badge file, unaltered. */
+/* "Get the app" — install the website as an app (computers only; phones get the menu tile and the install banner).
+   Shown only while Chrome or Edge says this computer can install it: js/pwa.js adds "can-install" to <html>.
+   Hidden inside the installed app. The button is the shared white .btn--ondark. */
 .site-footer__app { display: none; }
 @media (min-width: 1024px) {
-  .site-footer__app { display: grid; justify-items: start; gap: var(--sp-2); margin-top: var(--sp-5); }
+  .can-install .site-footer__app { display: grid; justify-items: start; gap: var(--sp-2); margin-top: var(--sp-5); }
   .site-footer__app-label { font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
-  .site-footer__app a { display: block; border-radius: 8px; transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease); }
-  .site-footer__app a:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.3); }
-  .site-footer__app img { display: block; width: auto; height: 46px; }
 }
 .is-app .site-footer__app { display: none; }
+
+/* ---- Analytics card (_includes/analytics-consent.html, included by footer.html) ----
+   It reuses the alerts card (.push-prompt in components.css); only the icon colour and the "Details" link differ. */
+.push-prompt--consent .push-prompt__ico { background: linear-gradient(135deg, var(--icon-navy-a), var(--icon-navy-b)); }
+.push-prompt--consent .push-prompt__ico .icon { animation: none; }
+.push-prompt--consent .push-prompt__text a { color: var(--color-primary); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }

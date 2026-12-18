@@ -1,0 +1,18 @@
+<!-- ============ ANALYTICS CARD (_includes/analytics-consent.html) — included by footer.html on every page.
+     Asks once: "may we count this visit?" Google Analytics loads ONLY after "Allow" (js/analytics.js).
+     It exists only on the live site and only when google_analytics_id is filled in _config.yml.
+     Never on Apply (nothing may sit in front of the enquiry form), the offline page or the full-screen guide reader.
+     It reuses the alerts card's look (.push-prompt in css/components.css), so it needs no CSS of its own.
+     To change the words, edit the two lines inside <span class="push-prompt__text">. -->
+{%- if jekyll.environment == "production" and site.google_analytics_id and site.google_analytics_id != "" %}
+{%- unless page.path == "apply.html" or page.path == "offline.html" or page.hide_bottom_nav %}
+<aside class="push-prompt push-prompt--consent" id="gaConsent" aria-label="Visit statistics" hidden>
+  <span class="push-prompt__ico" aria-hidden="true"><svg class="icon"><use href="#i-shield-check"></use></svg></span>
+  <span class="push-prompt__text"><b>Help us improve this site?</b><span>Allow anonymous visit counts (Google Analytics). No ads, nothing sold. <a href="privacy-policy.html#cookies">Details</a></span></span>
+  <span class="push-prompt__actions">
+    <button type="button" class="push-prompt__later" data-ga-no>No thanks</button>
+    <button type="button" class="push-prompt__allow" data-ga-yes>Allow</button>
+  </span>
+</aside>
+{%- endunless %}
+{%- endif %}

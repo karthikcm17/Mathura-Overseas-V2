@@ -17,10 +17,22 @@
 <meta property="og:site_name" content="Mathura Overseas">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
+{%- comment %} Search-console ownership tags: only printed when the code is filled in _config.yml (ANALYTICS_SETUP.md). {% endcomment %}
+{%- if site.google_site_verification and site.google_site_verification != "" %}
+<meta name="google-site-verification" content="{{ site.google_site_verification }}">
+{%- endif %}
+{%- if site.bing_site_verification and site.bing_site_verification != "" %}
+<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">
+{%- endif %}
+{%- comment %} Google Analytics: js/analytics.js reads this ID. Only on the live site, so previews on your PC are never counted. {% endcomment %}
+{%- if jekyll.environment == "production" and site.google_analytics_id and site.google_analytics_id != "" %}
+<meta name="mo-ga" content="{{ site.google_analytics_id }}">
+{%- endif %}
 <link rel="icon" href="assets/images/favicon.png" sizes="32x32">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-<!-- App settings (name, icons, colours, shortcuts) for the Android app and "Add to Home screen" — see manifest.json -->
+<!-- App settings (name, icons, colours, shortcuts) used when a visitor installs the site from Chrome or Edge,
+     or adds it to the Home Screen on an iPhone — see manifest.json -->
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

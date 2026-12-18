@@ -1,6 +1,11 @@
 ---
 # SITEMAP — builds itself. Every published .html page is listed automatically when the site is built,
 # so a new country page appears here with no extra work. A page can stay out by adding  sitemap: false  to its top block.
+# LAST-CHANGED DATES (<lastmod>): Google trusts this date only if it is honest, so it is never invented.
+#   · Blog posts: their date, or their "updated:" line.
+#   · Any other page: add one line to its top block when you change its facts (fees, rules, dates), e.g.
+#       updated: 2026-12-18
+#     A page without that line is still listed, just without a date — that is fine.
 layout: null
 sitemap: false
 ---
@@ -8,7 +13,7 @@ sitemap: false
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for p in site.html_pages %}
 {%- unless p.sitemap == false or p.noindex %}
-  <url><loc>{{ site.url }}{{ p.url | replace: "/index.html", "/" }}</loc></url>
+  <url><loc>{{ site.url }}{{ p.url | replace: "/index.html", "/" }}</loc>{% if p.updated %}<lastmod>{{ p.updated | date: "%Y-%m-%d" }}</lastmod>{% endif %}</url>
 {%- endunless %}
 {%- endfor %}
 {%- comment %} Blog posts (_posts/) are not "pages" to Jekyll, so they are listed here, with their last-reviewed date. {% endcomment %}

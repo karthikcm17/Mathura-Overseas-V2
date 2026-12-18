@@ -24,9 +24,9 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function wa(text) { return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text); }
+  // Visit statistics: js/analytics.js counts it only if the visitor allowed analytics. The question itself is never sent.
   function track(name) {
-    if (window.dataLayer && window.dataLayer.push) window.dataLayer.push({ event: name });
-    else if (typeof window.gtag === 'function') window.gtag('event', name);
+    if (typeof window.MOTrack === 'function') window.MOTrack(name);
   }
 
   // ASSISTANT_URL lives in js/tools.js. Most pages don't load that file, so fetch it the first time the chat opens.

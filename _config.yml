@@ -7,16 +7,20 @@ title: Mathura Overseas
 # The live address. Used by sitemap.xml so Google gets full links. No slash at the end.
 url: "https://mathuraoverseas.com"
 
-# ANDROID APP — the "Get the app" links (footer badge on computers, phone menu, Android install banner).
-# Leave it EMPTY ("") until Google approves the app for production: everything stays hidden
-# (the links only appear when this holds a real play.google.com address).
-# On approval day:
-#   1. Paste the Play Store link between the quotes (exactly this form, with ?id=):
-#        play_store_url: "https://play.google.com/store/apps/details?id=com.mathuraoverseas.app"
-#   2. Download Google's official badge (play.google.com/intl/en_us/badges → the SVG with no padding)
-#      and save it as  assets/images/app/google-play-badge.svg  (Google requires its badge unaltered).
-#   3. Stop and restart "jekyll serve" (this file is only read at start), then commit and push.
-play_store_url: ""
+# ============ ANALYTICS & SEARCH CONSOLES (steps: ANALYTICS_SETUP.md) ============
+# GOOGLE ANALYTICS 4 — your Measurement ID: GA4 → Admin → Data streams → your website stream. It starts with G-.
+# Leave it "" to switch analytics off everywhere. When filled in, analytics runs:
+#   · only on the live website (never while you preview with "jekyll serve", so your own testing isn't counted)
+#   · only after a visitor taps "Allow" on the small card (your privacy policy promises to ask first)
+google_analytics_id: "G-Y53X55162N"
+
+# BING WEBMASTER TOOLS — only if Bing asked you to verify with an "HTML Meta Tag".
+# Paste ONLY the code inside content="…" (not the whole tag). Leave "" if you imported the site from
+# Google Search Console, or verified with the XML file or DNS — those need nothing here.
+bing_site_verification: ""
+
+# GOOGLE SEARCH CONSOLE — only for the "HTML tag" method. A "Domain" property verified through DNS needs nothing here.
+google_site_verification: ""
 
 # Pages are plain HTML documents: never wrap them in a theme layout.
 defaults:
@@ -36,12 +40,6 @@ defaults:
       permalink: /:title.html
       active: blog
 
-# Folders Jekyll would skip because their name starts with a dot, but that MUST be published.
-# .well-known/assetlinks.json proves to Android that the Play Store app and this website belong together.
-# Without this line the app opens with a browser address bar on top.
-include:
-  - .well-known
-
 # Files that live in the repository but must NOT be published on the website.
 exclude:
   - PAGE_TEMPLATE.html          # starting point for new pages, not a real page
@@ -53,7 +51,7 @@ exclude:
   - IMAGE_BRIEF.md
   - COUNTRY_PAGES_PLAN.md
   - GO_LIVE_CHECKLIST.md
-  - ANDROID_APP_SETUP.md
+  - ANALYTICS_SETUP.md          # Google Analytics, Search Console and Bing steps (for the team, not the website)
   - PUSH_SETUP.md
   - AI_SEARCH_GUIDE.md        # listings, reviews and AI-search checklist (for the team, not the website)
   - google-sheets-lead-script.gs

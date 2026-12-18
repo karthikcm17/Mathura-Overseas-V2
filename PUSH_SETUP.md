@@ -1,8 +1,8 @@
 # Mathura Overseas — push alerts (our own system)
 
 Alerts go out **only when you publish something** — nothing is sent on a timer.
-Alerts reach students on Android phones (in the app and in Chrome) and on computers (Chrome, Edge, Firefox).
-iPhones get them only if the student added the site to the Home Screen; plain Safari never shows a prompt.
+Alerts reach students on Android phones and on computers (Chrome, Edge, Firefox), both in the browser and in the
+app installed from the browser. iPhones get them only if the student added the site to the Home Screen; plain Safari never shows a prompt.
 
 **Running cost: ₹0.** Everything runs on Cloudflare's free plan (like Ask Mathura) and GitHub. No third-party
 alert company, so nobody can change the terms on us. This file stays in the repository but is not published.
@@ -65,10 +65,14 @@ Admin password: set
 3. Write a test, press **Send now**. Your phone shows it within seconds; tapping it opens the page you chose.
 4. Automatic alerts: add a test post to `latest-updates.json` (or fill in a round's dates in the tracker) and push. GitHub → **Actions → Push alerts** shows what was sent.
 
-## Step 8 — The Android app
-On PWABuilder (`ANDROID_APP_SETUP.md`, section 3), under **All settings**, turn on **Notification delegation** (it may be labelled "Notifications").
-The app then asks with Android's own "Allow notifications?" dialog, and alerts show with the app's name and icon.
-The first time the app opens, students see the welcome screen with **Turn on alerts**.
+## Step 8 — The installed app (from Chrome or Edge — no Play Store)
+Nothing to set up. Students install the website from the **Install the app** button (phone menu, the install banner,
+or the footer on a computer) or from the browser's own menu.
+- **Android and Windows:** alerts show with the app's name and icon, and the first time the app opens students see
+  the welcome screen with **Turn on alerts**. A student who already allowed alerts in Chrome keeps them after installing.
+- **iPhone / iPad:** the student taps **Share → Add to Home Screen**, opens the app from the Home Screen, then taps
+  **Turn on alerts**. This is Apple's rule: Safari alone can't receive alerts.
+- On `/admin`, people who subscribed from inside the installed app are counted under **app**, the rest under **website**.
 
 ---
 
