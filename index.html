@@ -9,16 +9,29 @@ active: home   # highlighted menu item: home, countries, planner, updates, guide
 <head>
 <meta charset="UTF-8">
 <title>MBBS Abroad Consultancy in Trichy | Mathura Overseas</title>
-<meta name="description" content="MBBS abroad consultancy in Trichy, Tamil Nadu, since 2014. NMC-compliant admissions to the Philippines, Uzbekistan, Vietnam and more. Free counselling.">
+<meta name="description" property="og:description" content="MBBS abroad consultancy in Trichy, Tamil Nadu, since 2014. NMC-compliant admissions to the Philippines, Uzbekistan, Vietnam and more. Free counselling.">
 <link rel="canonical" href="https://mathuraoverseas.com/">
 <meta property="og:title" content="MBBS Abroad Consultancy in Trichy | Mathura Overseas">
-<meta property="og:description" content="MBBS abroad consultancy in Trichy, Tamil Nadu, since 2014. NMC-compliant admissions to the Philippines, Uzbekistan, Vietnam and more. Free counselling.">
 <meta property="og:url" content="https://mathuraoverseas.com/">
 <meta property="og:image" content="https://mathuraoverseas.com/assets/images/og/home.jpg">
 {% include head.html font="async" %}
 <link rel="stylesheet" href="css/pages/home.css">
 <link rel="stylesheet" href="css/pages/home-sections.css">   <!-- universities section (the hm- classes); destination tiles are in components.css -->
 {% include org-schema.html %}
+<!-- The website itself (home page only): tells Google and Bing the site's name, so results show "Mathura Overseas"
+     instead of the web address, and links it to the business described above. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://mathuraoverseas.com/#website",
+  "name": "Mathura Overseas",
+  "alternateName": ["Mathura Overseas MBBS Abroad", "mathuraoverseas.com"],
+  "url": "https://mathuraoverseas.com/",
+  "inLanguage": "en-IN",
+  "publisher": { "@id": "https://mathuraoverseas.com/#organization" }
+}
+</script>
 </head>
 <body>
 

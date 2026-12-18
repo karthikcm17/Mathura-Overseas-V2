@@ -16,11 +16,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>{{ page.title }}</title>
-<meta name="description" content="{{ page.description | escape }}">
+{%- comment %} SEARCH TITLE: Google shows about 60 characters. Long titles drop " | Mathura Overseas" first (Google adds the
+     site name itself), then " & Admission", then " | Fees". The full title from the page's top block is still used for WhatsApp/Facebook. {% endcomment -%}
+{%- assign seo_t = page.title -%}
+{%- if seo_t.size > 60 %}{% assign seo_t = seo_t | remove: " | Mathura Overseas" %}{% endif -%}
+{%- if seo_t.size > 60 %}{% assign seo_t = seo_t | replace: " | Fees & Admission", " | Fees" %}{% endif -%}
+{%- if seo_t.size > 60 %}{% assign seo_t = seo_t | remove: " | Fees" %}{% endif %}
+<title>{{ seo_t }}</title>
+<meta name="description" property="og:description" content="{{ page.description | escape }}">
 <link rel="canonical" href="https://mathuraoverseas.com/{{ url }}">
 <meta property="og:title" content="{{ page.title | escape }}">
-<meta property="og:description" content="{{ page.description | escape }}">
 <meta property="og:url" content="https://mathuraoverseas.com/{{ url }}">
 <meta property="og:image" content="https://mathuraoverseas.com/{{ me.image }}">
 {% include head.html %}

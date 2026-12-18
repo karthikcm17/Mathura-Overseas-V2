@@ -1,7 +1,8 @@
 <!-- ============ SHARED <head> LINES (_includes/head.html) — fonts, the shared CSS files and app settings.
      Add or remove a SHARED stylesheet here once and every page follows. Page-only CSS stays in each page's own <head>.
      Each page still writes its own <title>, description, canonical and og: lines (they differ per page).
-     A page that must stay out of Google (e.g. 404.html) adds   noindex: true   to its top block. -->
+     A page that must stay out of Google (e.g. 404.html) adds   noindex: true   to its top block. Every other page tells
+     Google it may show large photo previews and full-length text snippets (helps Google Discover and AI answers). -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1E3A8A">
 <!-- App opening screen: decided here, before anything is drawn, so the home page never flashes first.
@@ -13,6 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Mathura Overseas">
 <meta name="format-detection" content="telephone=no">
 {% if page.noindex %}<meta name="robots" content="noindex, follow">
+{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 {% endif %}<meta property="og:type" content="{{ include.og_type | default: 'website' }}">
 <meta property="og:site_name" content="Mathura Overseas">
 <meta property="og:locale" content="en_IN">

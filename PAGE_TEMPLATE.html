@@ -3,7 +3,7 @@
 # 1. Save a copy with the new page's name, e.g. mbbs-in-mauritius.html (keep the mbbs-in-{country}.html pattern for countries).
 # 2. Set "active" below to the menu item this page belongs to: home, countries, planner, updates, guide, about, privacy.
 #    Country and university pages use: countries.  The header and tab bar highlight it automatically.
-# 3. Change <title>, the description and the two og: lines in <head>.
+# 3. Change <title>, the description (it is also the WhatsApp/Facebook preview text) and the og: lines in <head>.
 # 4. Put the page content inside <main>. Everything else (announcement bar, header, footer, tab bar, icons, shared
 #    scripts) comes from the _includes folder, so every page looks and behaves the same.
 # 5. Page-only styling goes in css/pages/<page>.css; page-only behaviour in js/pages/<page>.js.
@@ -16,9 +16,8 @@ active: countries
 <head>
 <meta charset="UTF-8">
 <title>PAGE TITLE | Mathura Overseas</title>
-<meta name="description" content="One-sentence description of this page for Google (about 150 characters).">
+<meta name="description" property="og:description" content="One-sentence description of this page for Google (about 150 characters).">
 <meta property="og:title" content="PAGE TITLE | Mathura Overseas">
-<meta property="og:description" content="One-sentence description of this page for Google (about 150 characters).">
 <meta property="og:image" content="https://mathuraoverseas.com/assets/images/og/home.jpg">
 {% include head.html %}
 <!-- PAGE-SPECIFIC CSS (create css/pages/<page>.css, then uncomment): <link rel="stylesheet" href="css/pages/PAGE.css"> -->
