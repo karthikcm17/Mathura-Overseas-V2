@@ -1,5 +1,6 @@
 ---
 title: "MCC stray round result: 3,108 seats allotted. Options if you missed out"
+seo_title: "MCC stray round 2026: 3,108 seats allotted, your options"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "MCC allotted 3,108 seats in the NEET UG 2026 stray vacancy round on 19 October. For students still without a seat, here is how to think about the next step calmly."
 seo_description: "MCC allotted 3,108 seats in the NEET UG 2026 stray vacancy round on 19 October. For students still without a seat, how to think about the next step."
 category: "NEET & admissions"

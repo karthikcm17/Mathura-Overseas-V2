@@ -1,5 +1,6 @@
 ---
 title: "NMC rules for MBBS abroad: the 2026 checklist every family should use"
+seo_title: "NMC rules for MBBS abroad: the 2026 checklist"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "Your foreign medical degree counts in India only if it meets NMC’s FMGL 2021 conditions. Here is the full checklist, in plain words, before you pay any fee."
 category: "NMC rules"
 ---

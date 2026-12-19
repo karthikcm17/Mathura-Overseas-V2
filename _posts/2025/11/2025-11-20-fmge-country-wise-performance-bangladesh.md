@@ -1,5 +1,6 @@
 ---
 title: "What country-wise FMGE results tell families, and what they do not"
+seo_title: "Country-wise FMGE results: what they really tell you"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "Recent country-wise FMGE data shows Bangladesh with one of the strongest pass rates among major destinations. How to use these figures wisely."
 category: "Country guides"
 country: bangladesh

@@ -1,5 +1,6 @@
 ---
 title: "MBBS in Russia: the English-medium question you must ask before you pay"
+seo_title: "MBBS in Russia: check English medium before you pay"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "Russian universities are well known in India, but NMC requires English for the whole course. Here is how to check that your six years really are in English."
 category: "Country guides"
 country: russia

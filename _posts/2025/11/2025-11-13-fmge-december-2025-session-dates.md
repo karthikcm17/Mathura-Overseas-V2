@@ -1,5 +1,6 @@
 ---
 title: "FMGE December 2025 session: exam on 17 January, registration from 14 November"
+seo_title: "FMGE December 2025: exam 17 Jan, registration 14 Nov"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "NBEMS has announced that the December 2025 FMGE session will be held on 17 January 2026, with registration from 14 November. Dates and a preparation plan."
 category: "NMC rules"
 ---

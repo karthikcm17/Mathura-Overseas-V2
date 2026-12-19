@@ -1,5 +1,6 @@
 ---
 title: "Planning MBBS abroad for 2026? Here is what to do this December"
+seo_title: "Planning MBBS abroad for 2026: what to do in December"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "December is the quiet month before NEET season. A short list of things families can do now that will make the 2026 admission year much easier."
 category: "NEET & admissions"
 ---

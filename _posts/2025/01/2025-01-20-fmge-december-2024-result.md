@@ -1,5 +1,6 @@
 ---
 title: "FMGE December 2024 result: what a 29% pass rate really tells us"
+seo_title: "FMGE December 2024 result: what 29% pass really means"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "NBEMS declared the FMGE December 2024 result on 19 January 2025. Around 13,000 candidates qualified. Here is how to read the number without panic."
 category: "NMC rules"
 cover_stat: "29%"

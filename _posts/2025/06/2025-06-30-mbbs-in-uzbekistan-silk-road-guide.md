@@ -1,5 +1,6 @@
 ---
 title: "MBBS in Uzbekistan: an honest guide to studying medicine on the Silk Road"
+seo_title: "MBBS in Uzbekistan: an honest guide for Indian students"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "Long-established government universities, historic cities and costs within reach. What makes Uzbekistan attractive, and the checks that matter most."
 category: "Country guides"
 country: uzbekistan

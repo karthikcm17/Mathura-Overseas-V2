@@ -1,5 +1,6 @@
 ---
 title: "MCC counselling 2026 has begun: how to run your India and abroad plans together"
+seo_title: "MCC counselling 2026: plan India and abroad together"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "MCC Round 1 registration opened on 5 August, about two months later than usual. How to keep your Indian counselling options open while preparing an MBBS abroad plan."
 seo_description: "MCC Round 1 registration opened on 5 August, about two months late. How to keep Indian counselling options open while preparing an MBBS abroad plan."
 category: "NEET & admissions"

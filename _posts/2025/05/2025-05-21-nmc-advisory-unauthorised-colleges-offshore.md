@@ -1,5 +1,6 @@
 ---
 title: "NMC warns against unauthorised colleges and offshore medical programmes"
+seo_title: "NMC warns on unauthorised colleges and offshore MBBS"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "An NMC advisory of 19 May 2025 cautions families against unapproved colleges and offshore programmes, and restates the rules for studying medicine abroad."
 category: "NMC rules"
 ---

@@ -169,7 +169,7 @@ active: countries   # highlighted menu item: home, countries, planner, updates, 
           <!-- No universities in the list (e.g. the Caribbean, whose page keeps its own school list): the tile opens the country page -->
           <a class="dx-tile" href="{{ c.page }}" data-order="{{ forloop.index }}" data-cost="{{ c.year_inr }}" data-hours="{{ c.hours_num | default: 99 }}">
 {%- endif %}
-            <div class="img-slot dx-tile__img" data-spec="destinations/{{ c.slug }}.jpg · 1200×675 px"><img src="assets/images/destinations/{{ c.slug }}.jpg" width="1200" height="675" alt="" loading="lazy"></div>
+            <div class="img-slot dx-tile__img" data-spec="destinations/{{ c.slug }}.jpg · 1200×675 px"><img src="assets/images/destinations/{{ c.slug }}.jpg" width="1200" height="675" alt="MBBS in {{ c.name | escape }}" loading="lazy"></div>
             <div class="dx-tile__body">
               <h3>{{ c.name | escape }}</h3>
               <p class="dx-tile__why">{{ c.why | first | escape }}</p>
@@ -217,7 +217,7 @@ active: countries   # highlighted menu item: home, countries, planner, updates, 
 {%- for u in list %}
 {%- capture link %}{% if u.page and u.page != "" %}{{ u.page }}{% else %}{{ c.page }}#universities{% endif %}{% endcapture %}
               <article class="dx-uni">
-                <div class="img-slot dx-uni__img" data-spec="{{ u.image | remove: 'assets/images/universities/' }}"><img src="{{ u.image }}" width="1200" height="750" alt="" loading="lazy"></div>
+                <div class="img-slot dx-uni__img" data-spec="{{ u.image | remove: 'assets/images/universities/' }}"><img src="{{ u.image }}" width="1200" height="750" alt="Campus of {{ u.name | escape }}" loading="lazy"></div>
                 <div class="dx-uni__text">
                   <span class="dx-uni__badge">{{ u.badge | escape }}</span>
                   <h4><a class="dx-uni__link" href="{{ link }}">{{ u.name | escape }}</a></h4>

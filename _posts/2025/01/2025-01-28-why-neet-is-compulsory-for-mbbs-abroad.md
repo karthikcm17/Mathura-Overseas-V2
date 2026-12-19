@@ -1,5 +1,6 @@
 ---
 title: "Why NEET is compulsory for MBBS abroad, and why it is valid for three years"
+seo_title: "Why NEET is compulsory for MBBS abroad (valid 3 years)"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "Many families still believe NEET is only for Indian colleges. Here is why it matters just as much for medicine abroad, and how the three-year window helps planning."
 seo_description: "Many families think NEET is only for Indian colleges. Why it matters just as much for medicine abroad, and how the three-year window helps planning."
 category: "NMC rules"

@@ -1,5 +1,6 @@
 ---
 title: "Hostel, food and homesickness: what nobody tells you about the first year abroad"
+seo_title: "First year abroad: hostel, food and homesickness"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "The first semester abroad is as much about adjusting to a new life as it is about anatomy. Practical advice for students and parents, from people who have seen it many times."
 seo_description: "The first semester abroad is as much about a new life as about anatomy. Practical advice on food, hostel and homesickness for students and parents."
 category: "Student life"

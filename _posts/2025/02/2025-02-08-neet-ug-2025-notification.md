@@ -1,5 +1,6 @@
 ---
 title: "NEET UG 2025 notification is out: exam on 4 May, registration till 7 March"
+seo_title: "NEET UG 2025 notification: exam 4 May, apply by 7 March"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "NTA released the NEET UG 2025 notification on 7 February. The exam is on 4 May in pen-and-paper mode. Key dates, and why MBBS-abroad aspirants should apply too."
 category: "NEET & admissions"
 ---

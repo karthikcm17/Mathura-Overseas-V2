@@ -1,5 +1,6 @@
 ---
 title: "JSS Mauritius welcomes its first MBBS students in February 2026"
+seo_title: "JSS Mauritius welcomes its first MBBS batch (Feb 2026)"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "JSS Academy of Higher Education & Research opened its Mauritius MBBS with a first batch in February 2026. What is promising, and what families should ask first."
 category: "Country guides"
 country: mauritius

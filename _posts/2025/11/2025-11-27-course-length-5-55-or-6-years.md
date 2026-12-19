@@ -1,5 +1,6 @@
 ---
 title: "Five, five and a half or six years? Understanding MBBS course lengths abroad"
+seo_title: "MBBS abroad course length: 5, 5.5 or 6 years?"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "MBBS abroad comes in different shapes depending on the country. Here is how course lengths compare, and how each one fits India’s 54-month rule."
 category: "Country guides"
 ---

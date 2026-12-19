@@ -1,5 +1,6 @@
 ---
 title: "Chennai to Dhaka direct from 13 November: good news for Tamil Nadu students"
+seo_title: "Chennai–Dhaka direct flight: good news for TN students"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "A direct Chennai–Dhaka flight five times a week from 13 November 2026 brings Bangladesh within about 2 hours 40 minutes of Tamil Nadu. What it changes for students."
 seo_description: "A direct Chennai–Dhaka flight, five times a week from 13 November 2026, puts Bangladesh about 2 hr 40 min from Tamil Nadu. What it changes for students."
 category: "Student life"

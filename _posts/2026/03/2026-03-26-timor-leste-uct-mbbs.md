@@ -1,5 +1,6 @@
 ---
 title: "MBBS in Timor-Leste: a closer look at Universidade Católica Timorense"
+seo_title: "MBBS in Timor-Leste: Universidade Católica Timorense"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "A newer destination with an Indian-style MBBS: what UCT in Dili offers, how it meets NMC’s rules on paper, and what a young programme still has to prove."
 category: "Country guides"
 country: timor-leste

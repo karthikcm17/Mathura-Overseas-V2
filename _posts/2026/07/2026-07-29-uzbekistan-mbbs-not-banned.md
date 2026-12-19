@@ -1,5 +1,6 @@
 ---
 title: "MBBS in Uzbekistan is not banned: the Embassy clarifies NMC’s April advisory"
+seo_title: "MBBS in Uzbekistan is not banned: Embassy clarifies"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "On 28 July 2026 the Embassy of India in Tashkent clarified that NMC’s April advisory on Uzbekistan is precautionary and not a ban. What families should take from it."
 seo_description: "On 28 July 2026 the Indian Embassy in Tashkent clarified that NMC's April advisory on Uzbekistan is precautionary, not a ban. What families should know."
 category: "NMC rules"

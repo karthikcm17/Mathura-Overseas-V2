@@ -1,5 +1,6 @@
 ---
 title: "Bangladesh unrest: an update for Indian medical students and their families"
+seo_title: "Bangladesh unrest: update for Indian medical students"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "Fresh unrest in Bangladesh in December 2025 led to visa suspensions on both sides. What we know about student safety, and what families should do now."
 category: "Student life"
 country: bangladesh

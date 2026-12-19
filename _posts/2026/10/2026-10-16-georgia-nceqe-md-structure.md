@@ -1,5 +1,6 @@
 ---
 title: "Georgia’s accreditation body confirms the MD structure and graduates’ rights"
+seo_title: "Georgia NCEQE confirms MD structure and graduate rights"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "On 14 October 2026 Georgia’s accreditation body NCEQE responded on the MD: at least six years, a full internship year, English throughout and equal rights for foreign graduates."
 seo_description: "On 14 October 2026 Georgia's NCEQE confirmed the MD: at least six years, a full internship year, English throughout and equal rights for foreign graduates."
 category: "NMC rules"

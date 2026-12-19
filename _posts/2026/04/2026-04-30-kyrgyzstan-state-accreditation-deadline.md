@@ -1,5 +1,6 @@
 ---
 title: "Kyrgyzstan makes state accreditation compulsory for medical universities"
+seo_title: "Kyrgyzstan makes state accreditation compulsory"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "Every medical university in Kyrgyzstan must pass state accreditation by 1 June 2026. What the new rules mean for Indian students planning admission this year."
 category: "Country guides"
 country: kyrgyzstan

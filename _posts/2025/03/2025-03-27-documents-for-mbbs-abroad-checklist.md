@@ -1,5 +1,6 @@
 ---
 title: "The MBBS-abroad document folder: what to prepare before the result"
+seo_title: "MBBS abroad documents: what to prepare in advance"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "Most admission delays come from missing documents, not from universities. Here is the folder every family should build while the student prepares for NEET."
 category: "Student life"
 ---

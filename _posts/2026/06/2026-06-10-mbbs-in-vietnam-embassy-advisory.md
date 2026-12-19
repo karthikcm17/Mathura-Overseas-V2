@@ -1,5 +1,6 @@
 ---
 title: "MBBS in Vietnam: what the Indian Embassy’s June 2026 advisory confirms"
+seo_title: "MBBS in Vietnam: Indian Embassy June 2026 advisory"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "The Embassy of India in Hanoi issued an advisory on medical education in Vietnam on 5 June 2026. The course structure, the internship and a new licensing exam from 2027."
 seo_description: "The Indian Embassy in Hanoi issued an advisory on medical education in Vietnam on 5 June 2026: course structure, internship and a new exam from 2027."
 category: "Country guides"

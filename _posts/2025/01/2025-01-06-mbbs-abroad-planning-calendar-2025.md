@@ -1,5 +1,6 @@
 ---
 title: "Planning MBBS abroad in 2025: a calm, month-by-month guide for families"
+seo_title: "MBBS abroad 2025: a month-by-month planning guide"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "From NEET registration to your first semester abroad, here is how a typical admission year unfolds, and what your family should be doing at each stage."
 category: "NEET & admissions"
 ---

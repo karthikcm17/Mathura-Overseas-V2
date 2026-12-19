@@ -1,5 +1,6 @@
 ---
 title: "Kyrgyzstan accreditation: an update on student transfers and the Embassy’s advice"
+seo_title: "Kyrgyzstan accreditation: student transfers update"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "After 13 universities failed state accreditation, students are being moved to accredited institutions. Where things stand in September 2026, and what new applicants should avoid."
 seo_description: "After 13 universities failed state accreditation, Kyrgyzstan is moving students to accredited ones. Where things stand in September 2026."
 category: "NMC rules"

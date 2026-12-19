@@ -1,5 +1,6 @@
 ---
 title: "NEET 2025 exam week: admit cards, city slips and a calm final checklist"
+seo_title: "NEET 2025 exam week: admit card and final checklist"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "With city details due by 26 April and admit cards by 1 May, here is a practical checklist for the final week before NEET UG 2025 on 4 May."
 category: "NEET & admissions"
 ---

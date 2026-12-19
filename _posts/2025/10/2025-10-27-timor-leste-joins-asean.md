@@ -1,5 +1,6 @@
 ---
 title: "Timor-Leste joins ASEAN: a quiet milestone for a new MBBS destination"
+seo_title: "Timor-Leste joins ASEAN: a new MBBS destination"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "On 26 October 2025, Timor-Leste became the 11th member of ASEAN. Why the country’s growing regional ties are relevant to Indian families considering UCT."
 category: "Country guides"
 country: timor-leste

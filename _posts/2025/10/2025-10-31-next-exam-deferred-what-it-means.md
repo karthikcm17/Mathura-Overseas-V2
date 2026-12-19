@@ -1,5 +1,6 @@
 ---
 title: "NExT has been deferred: what it means for students studying abroad"
+seo_title: "NExT deferred: what it means for students abroad"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "In late October 2025, it was reported that NMC has deferred the National Exit Test by three to four years, with mock tests first. What this means for FMGE."
 category: "NMC rules"
 ---

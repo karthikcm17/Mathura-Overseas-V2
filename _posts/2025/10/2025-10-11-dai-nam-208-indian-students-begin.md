@@ -1,5 +1,6 @@
 ---
 title: "208 Indian students begin medicine at Dai Nam University in Hanoi"
+seo_title: "208 Indian students begin medicine at Dai Nam, Hanoi"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "On 10 October 2025, Dai Nam University opened its English-taught medical programme with 208 Indian students. What the course looks like, and what to watch."
 category: "Student life"
 cover_stat: "208"

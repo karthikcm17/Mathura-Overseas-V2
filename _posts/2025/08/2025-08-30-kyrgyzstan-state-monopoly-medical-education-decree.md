@@ -1,5 +1,6 @@
 ---
 title: "Kyrgyzstan announces a state-led overhaul of medical education"
+seo_title: "Kyrgyzstan announces state-led medical education overhaul"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "On 28 August 2025, Kyrgyzstan’s President signed a decree establishing a state monopoly on training medical professionals. What it may mean for Indian students."
 category: "Country guides"
 country: kyrgyzstan

@@ -1,5 +1,6 @@
 ---
 title: "NMC advisory on MBBS in Uzbekistan: what the April 2026 alert says"
+seo_title: "NMC advisory on MBBS in Uzbekistan: April 2026 alert"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "On 1 April 2026 NMC issued an alert note on admissions to medical universities in Uzbekistan. Here is what it raises and the checks it asks students to make."
 category: "NMC rules"
 country: uzbekistan

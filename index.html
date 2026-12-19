@@ -215,7 +215,7 @@ active: home   # highlighted menu item: home, countries, planner, updates, guide
 {%- for slug in home_countries %}
 {%- assign c = site.data.countries | where: "slug", slug | first %}
         <a class="dx-tile reveal" href="{{ c.page }}">
-          <div class="img-slot dx-tile__img" data-spec="destinations/{{ slug }}.jpg · 1200×675 px"><img src="assets/images/destinations/{{ slug }}.jpg" width="1200" height="675" alt="" loading="lazy"></div>
+          <div class="img-slot dx-tile__img" data-spec="destinations/{{ slug }}.jpg · 1200×675 px"><img src="assets/images/destinations/{{ slug }}.jpg" width="1200" height="675" alt="MBBS in {{ c.name | escape }}" loading="lazy"></div>
           <div class="dx-tile__body">
             <h3>{{ c.name | escape }}</h3>
             <p class="dx-tile__why">{{ c.why | first | escape }}</p>

@@ -1,5 +1,6 @@
 ---
 title: "NMC draft keeps FMGE for foreign medical graduates until NExT arrives"
+seo_title: "NMC draft keeps FMGE until NExT arrives"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "A draft NMC amendment published in August 2026 retains FMGE as the qualifying exam for foreign medical graduates until NExT comes into force. What it means for you."
 seo_description: "A draft NMC amendment of August 2026 keeps FMGE as the qualifying exam for foreign medical graduates until NExT comes into force. What it means for you."
 category: "NMC rules"

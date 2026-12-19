@@ -1,5 +1,6 @@
 ---
 title: "Before you fly: a joining checklist for MBBS students heading abroad"
+seo_title: "Before you fly: MBBS abroad joining checklist"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "September and October are departure months. A practical checklist for documents, money, health and the first week after arrival, written for students and parents."
 seo_description: "September and October are departure months. A checklist for documents, money, health and the first week abroad, for students and parents."
 category: "Student life"

@@ -1,5 +1,6 @@
 ---
 title: "Not quite a government-seat score? A calm way to think about MBBS abroad"
+seo_title: "Below a government-seat score? MBBS abroad options"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "Every June, thousands of families face the same decision. Here is a clear-headed way to weigh another attempt, private colleges in India and MBBS abroad."
 category: "NEET & admissions"
 ---

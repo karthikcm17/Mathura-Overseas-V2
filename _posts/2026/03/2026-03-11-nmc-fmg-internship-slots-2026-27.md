@@ -1,5 +1,6 @@
 ---
 title: "NMC opens 43,250 internship slots for foreign medical graduates in 2026–27"
+seo_title: "NMC opens 43,250 FMG internship slots for 2026–27"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "An NMC circular of 10 March 2026 sets out 43,250 internship slots for foreign medical graduates across Indian medical colleges. How the slots are shared, and where."
 seo_description: "An NMC circular of 10 March 2026 sets 43,250 internship slots for foreign medical graduates across Indian medical colleges. How they are shared."
 category: "NMC rules"

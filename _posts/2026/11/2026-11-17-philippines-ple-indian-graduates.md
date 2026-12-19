@@ -1,5 +1,6 @@
 ---
 title: "Indian graduates can take the Philippine licensure exam: why it matters"
+seo_title: "Indian graduates can take the Philippine licensure exam"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "In November 2026 the Philippines confirmed that Indian graduates of its medical schools can take the Physician Licensure Examination and register to practise there."
 seo_description: "In November 2026 the Philippines confirmed Indian graduates of its medical schools can take the Physician Licensure Exam and register to practise there."
 category: "NMC rules"

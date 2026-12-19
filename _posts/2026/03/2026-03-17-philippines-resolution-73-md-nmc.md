@@ -1,5 +1,6 @@
 ---
 title: "Philippines House endorses its MD as NMC-compliant for Indian students"
+seo_title: "Philippines House endorses its MD as NMC-compliant"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "On 11 March 2026 the Philippine House of Representatives adopted Resolution No. 73, endorsing the MD from CHED-recognised schools as compliant with NMC rules."
 category: "NMC rules"
 country: philippines

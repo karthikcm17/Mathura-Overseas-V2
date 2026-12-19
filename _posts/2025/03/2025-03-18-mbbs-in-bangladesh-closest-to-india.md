@@ -1,5 +1,6 @@
 ---
 title: "MBBS in Bangladesh: the course that feels closest to studying in India"
+seo_title: "MBBS in Bangladesh: the course closest to India’s"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "Five years of study and a year of internship at the same college, patients like India’s, and a short journey home. What makes Bangladesh distinctive."
 category: "Country guides"
 country: bangladesh

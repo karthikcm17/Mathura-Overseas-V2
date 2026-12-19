@@ -1,5 +1,6 @@
 ---
 title: "Indian students in the Philippines raise concerns about course length"
+seo_title: "Indian students in Philippines raise course-length concerns"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "In late September 2025, a group of Indian medical students in the Philippines wrote to India’s Health Ministry and NMC about the MD course. A balanced look."
 category: "NMC rules"
 country: philippines

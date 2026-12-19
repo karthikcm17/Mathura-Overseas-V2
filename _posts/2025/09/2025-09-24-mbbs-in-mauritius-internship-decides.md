@@ -1,5 +1,6 @@
 ---
 title: "MBBS in Mauritius: why the internship decides which college is right"
+seo_title: "MBBS in Mauritius: why the internship decides the college"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "Mauritius offers English teaching and a familiar culture. But one rule matters more than any other when choosing a college there: where the internship happens."
 category: "Country guides"
 country: mauritius

@@ -9,7 +9,7 @@ Styles: .cover in css/components.css
 {%- assign bp = include.post -%}
 {%- assign bc_min = bp.content | number_of_words | divided_by: 200 | plus: 1 -%}
 {%- if bp.image -%}
-<span class="cover {{ include.class }}"><img src="{{ bp.image }}" width="1200" height="630" alt="{{ bp.image_alt | default: '' | escape }}" loading="{% if include.eager %}eager{% else %}lazy{% endif %}"></span>
+<span class="cover {{ include.class }}"><img src="{{ bp.image }}" width="1200" height="630" alt="{{ bp.image_alt | default: bp.title | escape }}" loading="{% if include.eager %}eager{% else %}lazy{% endif %}"></span>
 {%- else -%}
 <span class="cover {{ include.class }}"><canvas data-cover data-title="{{ bp.cover_title | default: bp.title | escape }}" data-cat="{{ bp.category | escape }}" data-cat-key="{{ bp.category | slugify }}"{% if bp.cover_stat %} data-stat="{{ bp.cover_stat | escape }}" data-stat-label="{{ bp.cover_stat_label | escape }}"{% endif %} data-date="{{ bp.date | date: '%b %Y' }}" data-read="{{ bc_min }} min"{% if include.label %} role="img" aria-label="{{ bp.title | escape }}"{% else %} aria-hidden="true"{% endif %}></canvas></span>
 {%- endif -%}

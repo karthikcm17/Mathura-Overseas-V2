@@ -1,5 +1,6 @@
 ---
 title: "MCC counselling 2025 begins on 21 July: how to plan India and abroad together"
+seo_title: "MCC counselling 2025 from 21 July: India and abroad plan"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "MCC has released the NEET UG 2025 counselling schedule, with Round 1 registration from 21 July and the academic session from 1 September. A practical plan for families."
 seo_description: "MCC's NEET UG 2025 counselling schedule: Round 1 registration from 21 July, academic session from 1 September. A practical plan for families."
 category: "NEET & admissions"

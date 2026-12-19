@@ -1,5 +1,6 @@
 ---
 title: "MBBS in Nepal 2026: thousands of foreign seats, and only a few filled"
+seo_title: "MBBS in Nepal 2026: many foreign seats, few filled"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "In 2026, Nepal reserved 2,428 undergraduate medical seats for foreign students and only 476 were filled. What that means for Indian students, and how admission works."
 seo_description: "In 2026 Nepal reserved 2,428 undergraduate medical seats for foreign students and only 476 were filled. What it means for Indian students."
 category: "Country guides"

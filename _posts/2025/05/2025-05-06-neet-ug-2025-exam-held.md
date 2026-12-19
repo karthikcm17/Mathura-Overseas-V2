@@ -1,5 +1,6 @@
 ---
 title: "NEET UG 2025 is done. Here is what MBBS-abroad families should do next"
+seo_title: "NEET UG 2025 is done: next steps for MBBS abroad"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "Over 22 lakh candidates sat NEET UG 2025 on 4 May. Results are expected in June. How to use the weeks in between wisely, without rushing any decision."
 category: "NEET & admissions"
 ---

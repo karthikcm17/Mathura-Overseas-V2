@@ -1,5 +1,6 @@
 ---
 title: "How to read an MBBS offer letter from abroad: seven things to check"
+seo_title: "How to read an MBBS offer letter: 7 things to check"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "A good admission letter answers the questions that matter for practising in India. A weak one leaves them out. Here is what to look for before you pay."
 category: "NMC rules"
 ---

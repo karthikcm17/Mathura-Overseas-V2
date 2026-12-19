@@ -1,5 +1,6 @@
 ---
 title: "NEET UG 2026 cancelled, re-exam on 21 June: what MBBS aspirants should do"
+seo_title: "NEET UG 2026 cancelled, re-exam 21 June: what to do"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "NTA cancelled the 3 May NEET UG exam over alleged irregularities and set a re-exam for 21 June. No fresh registration is needed. What it means for your plans."
 category: "NEET & admissions"
 ---

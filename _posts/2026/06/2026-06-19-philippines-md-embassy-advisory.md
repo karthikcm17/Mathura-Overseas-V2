@@ -1,5 +1,6 @@
 ---
 title: "Philippine MD and NMC: what the Indian Embassy’s 17 June advisory says"
+seo_title: "Philippine MD and NMC: Indian Embassy advisory, June"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "The Embassy of India in Manila issued an advisory on 17 June 2026 explaining the conditions an MD from the Philippines must meet for Indian students."
 category: "NMC rules"
 country: philippines

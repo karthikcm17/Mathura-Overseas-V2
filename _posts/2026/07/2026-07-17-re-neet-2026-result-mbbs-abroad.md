@@ -1,5 +1,6 @@
 ---
 title: "Re-NEET 2026 result: 11.21 lakh qualify. What your score means for MBBS abroad"
+seo_title: "Re-NEET 2026 result: what your score means for abroad"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "NTA declared the Re-NEET UG 2026 result on 16 July. 11.21 lakh candidates qualified. How the marks-to-rank picture changed, and how to plan India and abroad together."
 seo_description: "NTA declared the Re-NEET UG 2026 result on 16 July: 11.21 lakh qualified. How the marks-to-rank picture changed, and how to plan India and abroad together."
 category: "NEET & admissions"

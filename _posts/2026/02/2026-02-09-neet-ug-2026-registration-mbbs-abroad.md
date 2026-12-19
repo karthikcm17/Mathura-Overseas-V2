@@ -1,5 +1,6 @@
 ---
 title: "NEET UG 2026 registration is open: why MBBS abroad aspirants must apply too"
+seo_title: "NEET UG 2026 registration: why MBBS abroad students apply"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "NTA opened NEET UG 2026 registration on 8 February, with the exam on 3 May. If you are planning MBBS abroad, qualifying NEET is compulsory, not optional."
 category: "NEET & admissions"
 ---

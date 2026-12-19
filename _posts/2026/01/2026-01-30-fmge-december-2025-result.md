@@ -1,5 +1,6 @@
 ---
 title: "FMGE December 2025 result: 23.9% pass, and what it tells future students"
+seo_title: "FMGE December 2025 result: 23.9% pass, what it means"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "NBEMS declared the FMGE December 2025 result on 29 January 2026. Just under one in four candidates passed. Here is what the numbers mean if you are choosing a university now."
 seo_description: "NBEMS declared the FMGE December 2025 result on 29 January 2026. Just under one in four passed. What the numbers mean if you are choosing a university."
 category: "NMC rules"

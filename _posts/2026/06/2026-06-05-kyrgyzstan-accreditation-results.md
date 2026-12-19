@@ -1,5 +1,6 @@
 ---
 title: "Kyrgyzstan accreditation results: four universities fully accredited, thirteen fail"
+seo_title: "Kyrgyzstan accreditation results: 4 pass, 13 fail"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "On 4 June 2026 Kyrgyzstan’s Ministry of Health announced the state accreditation results for medical universities. Which passed, which failed, and what to do now."
 seo_description: "On 4 June 2026 Kyrgyzstan's Health Ministry announced state accreditation results for medical universities. Which passed, which failed, what to do now."
 category: "Country guides"

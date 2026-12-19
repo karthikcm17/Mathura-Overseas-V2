@@ -1,5 +1,6 @@
 ---
 title: "Timor-Leste’s UCT earns A-grade accreditation: what it means for Indian students"
+seo_title: "UCT Timor-Leste earns A-grade accreditation"   # shorter title for Google (about 60 characters); the page still shows "title"
 description: "Universidade Católica Timorense received A-grade accreditation from Timor-Leste’s national agency in March 2025. Why it matters for a young MBBS programme."
 category: "Country guides"
 country: timor-leste
